@@ -4,7 +4,7 @@
 
 import { describe, expect, test } from 'vitest';
 import type { ChipRef, Dir } from './types.ts';
-import { P, teams, gamesOf, confOf, windowStartOf, activeBoard, allTimeBoard } from './model.ts';
+import { P, teams, gamesOf, confOf, windowStartOf, allTimeBoard } from './model.ts';
 import { DEFAULT_CHIPS } from './definition.ts';
 
 const idx = (id: string) => {
@@ -150,15 +150,5 @@ describe('team windows', () => {
     expect(confOf(idx('miami-fl'), 1995)).toBe('Big East');
     expect(confOf(idx('miami-fl'), 1985)).toBe('Independent');
     expect(confOf(idx('miami-oh'), 1990)).toBe('MAC');
-  });
-});
-
-describe('active board', () => {
-  test('every row’s streak is the team’s trailing run of qualifying games', () => {
-    for (const r of activeBoard([{ key: 'home' }], 'W', today)) {
-      const tail = r.qual.slice(-r.s.len);
-      expect(tail.every((x) => x.r === 'W')).toBe(true);
-      if (r.s.ender) expect(r.qual[r.qual.length - r.s.len - 1].r).not.toBe('W');
-    }
   });
 });

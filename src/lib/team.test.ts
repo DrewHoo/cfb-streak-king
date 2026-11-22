@@ -12,6 +12,8 @@ const crowns = await mineCrowns('active');
 // a team's list as its page shows it: the list rule over its file
 const listed = new Map<number, ReturnType<typeof listCrowns>>();
 const of = (ti: number) => listed.get(ti) ?? listed.set(ti, listCrowns(crowns.get(ti) ?? [])).get(ti)!;
+// a team with a game ahead: none once the season's last game is played
+const playing = teamList().find((t) => upcomingOf(t).length);
 
 describe('team', () => {
   test('the season record counts this season only, straight up and against the spread', () => {
@@ -22,8 +24,8 @@ describe('team', () => {
     expect(r.cw + r.cl + r.cp).toBe(games.filter((g) => g.cover != null).length);
   });
 
-  test('the next game is the first one scheduled, past its date or not; a matchup falls back to it', () => {
-    const ti = teamList().find((t) => upcomingOf(t).length)!;
+  test.runIf(playing != null)('the next game is the first one scheduled, past its date or not; a matchup falls back to it', () => {
+    const ti = playing!;
     const next = nextGameOf(ti, today)!;
     expect(next).toBe(upcomingOf(ti)[0]);
     // a game played but not yet recorded is still the next one, not gone
@@ -70,7 +72,8 @@ describe('team', () => {
 
   test("a game puts on the line the streaks whose next qualifying game it is", () => {
     // a streak's next qualifying game may be a later one than the team's next game
-    const ti = teamList().find((t) => { const n = nextGameOf(t, today); return n && teamStreaks(t, today, of(t)).some((s) => s.next?.i === n.i); })!;
+    const ti = teamList().find((t) => { const n = nextGameOf(t, today); return n && teamStreaks(t, today, of(t)).some((s) => s.next?.i === n.i); });
+    if (ti == null) return; // nobody's next game carries a listed streak: the offseason, or a week of a game or two
     const next = nextGameOf(ti, today)!;
     const list = teamStreaks(ti, today, of(ti));
     const on = streaksOn(list, next);
@@ -79,8 +82,8 @@ describe('team', () => {
     for (const s of list) if (s.next && s.next.i !== next.i) expect(s.next.ep).toBeGreaterThanOrEqual(next.ep);
   });
 
-  test('the next qualifying game reads every chip, choice included; a chip read from the game itself has none', () => {
-    const ti = teamList().find((t) => upcomingOf(t).length)!;
+  test.runIf(playing != null)('the next qualifying game reads every chip, choice included; a chip read from the game itself has none', () => {
+    const ti = playing!;
     const ahead = upcomingOf(ti);
     expect(nextQualifying(ti, [], today)).toBe(ahead[0] ?? null); // past its date too: unrecorded, not gone
     const home = nextQualifying(ti, ['home'], today);

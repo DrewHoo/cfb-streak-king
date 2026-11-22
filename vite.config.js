@@ -60,7 +60,12 @@ export default defineConfig({
   // the worktrees under .claude/ carry their own copies of the suite. The
   // files that mine share one worker and one module cache, so the four-minute
   // mine runs once per suite, not once per file.
-  test: { testTimeout: 30000, exclude: ['**/node_modules/**', '**/.claude/**', '**/dist/**'], fileParallelism: false, isolate: false },
+  // PAYLOAD names another payload for the tests to read in place of the
+  // committed one: scripts/rehearse.mjs runs the live tests on the offseason.
+  test: {
+    testTimeout: 30000, exclude: ['**/node_modules/**', '**/.claude/**', '**/dist/**'], fileParallelism: false, isolate: false,
+    alias: process.env.PAYLOAD ? [{ find: /^.*\/data\/payload\.json$/, replacement: path.resolve(process.env.PAYLOAD) }] : [],
+  },
   // the data in its own chunk: a code-only deploy leaves the cached payload
   // alone, and the payload refresh leaves the cached code alone
   build: {

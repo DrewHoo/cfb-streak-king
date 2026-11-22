@@ -13,6 +13,8 @@ import { inSlate, seasonWeeks } from './lib/game.ts';
 import { CTX, LIST } from './lib/list.ts';
 import { FRONT, frontList } from './lib/front.ts';
 import { matchingGames } from './components/GamesPage.jsx';
+import { seriesOf } from './lib/series.ts';
+import { recText } from './lib/seriesWords.ts';
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 // jsdom has no matchMedia; useIsMobile only needs the shape
@@ -66,6 +68,7 @@ describe('prerender + hydrate', () => {
     const se = P.currentSeason;
     const crown = (chips, dir, len, extra = {}) => ({ chips, dir, scope: 'active', len, unsure: false, field: 130, rank: 1, tied: 1, second: 3, startSe: se - 3, endSe: se, live: true, also: 0, p: 0.5, n: 10000, hT: 10, nT: 20, gT: 20, ...extra });
     const [a, b, c, d, e] = playing;
+    // as many of the five as play this week: championship weekend has a handful of teams, and the offseason none
     return new Map([
       [a, [crown([], 'W', 40, { p: 0.4 })]],
       [b, [crown([], 'L', 25, { p: 0.4 })]],
@@ -73,7 +76,7 @@ describe('prerender + hydrate', () => {
       [d, [crown([], 'W', 6)]],
       // not on the line this week, however long
       [e, [crown(['postseason'], 'W', 90, { p: 0.3 })]],
-    ]);
+    ].filter(([ti]) => ti != null));
   };
 
   test('the front page hydrates without a mismatch, its rows in the prerender', async () => {
@@ -82,12 +85,12 @@ describe('prerender + hydrate', () => {
     expect(errors).toEqual([]);
     expect(html).toContain('<h1>Streak King</h1>');
     const rows = frontList(runs, Math.floor(Date.parse(P.builtAt) / 86400000), CTX, LIST, FRONT);
-    expect(rows.length).toBe(4);
+    expect(rows.length).toBe(Math.min(4, playing.length));
     // the claims are in the prerendered HTML, in order, and the frozen run isn't
     const claims = [...root.querySelectorAll('.fr-list .fr-txt > span')].map((e) => e.textContent);
     expect(claims.length).toBe(rows.length);
-    expect(claims[0]).toBe(`${teams[playing[0]].name} has won 40 straight games`);
-    expect(claims.some((c) => c.startsWith(teams[playing[4]].name))).toBe(false);
+    if (playing.length) expect(claims[0]).toBe(`${teams[playing[0]].name} has won 40 straight games`);
+    if (playing.length > 4) expect(claims.some((c) => c.startsWith(teams[playing[4]].name))).toBe(false);
     expect(root.querySelector('h2.fr-h').textContent).toMatch(/^On the line (in Week \d+|this week)$/);
     // the builder is a link away, and isn't on the page
     expect(root.querySelector('a.fr-build').getAttribute('href')).toBe('/build/');
@@ -299,22 +302,24 @@ describe('prerender + hydrate', () => {
     const { root, errors, unmount } = await hydrate({ series: { ti: al, oi: ut } }, '/team/alabama/vs/tennessee/');
     expect(errors).toEqual([]);
     expect(root.querySelector('h1').textContent).toBe('Alabama vs Tennessee all-time record');
+    // the record and the count are the series' own, whatever this season added: series.test holds them through 2025
+    const series = seriesOf(al, ut);
     const lead = root.querySelector('.ser-lead').textContent;
-    expect(lead).toMatch(/^Alabama leads Tennessee 60-41-7 in 109 games since their first meeting in 1901\./);
+    expect(lead.startsWith(`Alabama leads Tennessee ${recText(series.rec)} in ${series.games.length} games since their first meeting in 1901.`)).toBe(true);
     // the scoreboard: each team's wins beside its name, in the address's order
     expect([...root.querySelectorAll('.ser-side span')].map((e) => e.textContent)).toEqual(['Alabama', 'Tennessee']);
     expect(root.querySelector('.ser-mid').textContent).toBe('7 ties');
     // every game is a mark whose words carry the score; the running season's is a link to its game page, the older ones aren't
     const marks = [...root.querySelectorAll('.ser-grid .ser-mk')];
-    expect(marks.length).toBeGreaterThanOrEqual(109);
+    expect(marks.length).toBeGreaterThanOrEqual(series.games.length);
     expect(marks[0].tagName).toBe('SPAN');
     expect(marks[0].textContent).toMatch(/^1901: Alabama 6, Tennessee 6, a tie, (at|neutral)/);
     // the score as played, with the ruling beside it
     expect(marks.find((m) => m.textContent.startsWith('1993:')).textContent).toMatch(/Tennessee by forfeit/);
     expect(marks.find((m) => m.textContent.startsWith('2005:')).textContent).toMatch(/Alabama's win vacated/);
-    const links = root.querySelectorAll('.ser-grid a.ser-mk');
-    expect(links.length).toBe(1);
-    expect(links[0].getAttribute('href')).toMatch(new RegExp(`^/game/${P.currentSeason}-\\d\\d-\\d\\d/(alabama|tennessee)-(at|vs)-(alabama|tennessee)/$`));
+    const links = [...root.querySelectorAll('.ser-grid a.ser-mk')];
+    expect(links.length).toBe(series.games.filter((g) => g.se === P.currentSeason).length);
+    for (const a of links) expect(a.getAttribute('href')).toMatch(/^\/game\/\d{4}-\d\d-\d\d\/(alabama|tennessee)-(at|vs)-(alabama|tennessee)\/$/);
     expect(marks.find((m) => m.textContent.startsWith('1936:')).tagName).toBe('SPAN');
     // the line shows the last meeting at first, with its four-digit year, and the last mark is the one lit
     expect(root.querySelector('.ser-line .ser-ld').textContent).toMatch(/^\d{1,2}\/\d{1,2}\/20\d\d$/);

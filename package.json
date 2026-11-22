@@ -12,6 +12,7 @@
     "worker:dev": "pnpm exec wrangler dev -c workers/share/wrangler.jsonc --local --var ORIGIN:http://localhost:4173 --var NO_REPORT:1",
     "worker:deploy": "pnpm exec wrangler deploy -c workers/share/wrangler.jsonc",
     "test": "vitest run",
+    "test:live": "vitest run .live.test.",
     "typecheck": "tsc -p . && tsc -p tsconfig.worker.json",
     "check:receipts": "node scripts/data/check-receipts.mjs --offline data/ref",
     "coverage": "node scripts/data/coverage-report.mjs"

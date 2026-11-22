@@ -76,7 +76,16 @@ jobs:
       # The build first, since its mine feeds the tests (STREAK_MINED above);
       # a failing test still stops the commit and the upload.
       - run: pnpm run build
-      - run: pnpm test
+      # A push runs every test. A refresh changed only the data, so it runs
+      # the tests that hold for any week's data (*.live.test.*): the pages
+      # still agree with each other and with the schedule. A test that names a
+      # team's number is true of one week, and until 2026-11-22 a refresh ran
+      # those too: three of that autumn's seven failed refreshes were a test
+      # the weekend's games had made false, and two were pages that disagreed.
+      - if: github.event_name == 'push'
+        run: pnpm test
+      - if: github.event_name != 'push'
+        run: pnpm run test:live
       # No deploy takes the live site back to an older payload
       - run: node scripts/data/check-not-older-than-live.mjs
         env:

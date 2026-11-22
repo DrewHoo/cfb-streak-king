@@ -124,8 +124,10 @@ reported, never dropped.
 
 ## Validation
 
-`pnpm test` (Vitest) runs against the payload that ships, in CI after the
-season refresh: the known answers below through the client's own decode, a
+`pnpm test` (Vitest) runs against the payload that ships, on every push. A
+season refresh runs `pnpm run test:live`, the tests that hold for any week's
+data (`*.live.test.*`), so a weekend's results can't fail a test that named
+last week's number. The suite: the known answers below through the client's own decode, a
 sweep of every parameterless definition through the sentence builder, URL
 round-trips for every chip, crowns cross-checked against the boards, and a
 prerender-then-hydrate check that fails on any mismatch. `pnpm run typecheck`

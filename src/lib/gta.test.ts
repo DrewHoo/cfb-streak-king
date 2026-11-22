@@ -50,9 +50,11 @@ describe('gtaLedger', () => {
 });
 
 describe('San Diego State, the 0-7 that went around on release day', () => {
-  test('is 0-7 by next game whenever, 0-5 by release week', () => {
+  test('is 0-7 by next game whenever, 0-5 by release week, through Grand Theft Auto V', () => {
     const ti = teams.findIndex((t) => t.id === 'san-diego-state');
-    const rows = gtaLedger(gamesOf(ti)).filter((r) => r.next?.r);
+    // the seven releases before Grand Theft Auto VI, whose next games were all played by 2013: the eighth's is this
+    // season's, and the test said seven losses until the Saturday after the release, when San Diego State won
+    const rows = gtaLedger(gamesOf(ti)).slice(0, 7);
     expect(rows.map((r) => r.next!.r).join('')).toBe('LLLLLLL');
     expect(rows.filter((r) => r.inWeek)).toHaveLength(5);
   });

@@ -4,6 +4,8 @@ import { keyOf, keyString, gamePath, gameFromPath, gameKeyFromString, findGame, 
 import { completedWeeks } from './weeks.ts';
 
 const idx = (id: string) => teams.findIndex((t) => t.id === id);
+// a team with a game ahead: none once the season's last game is played
+const ahead = [...fbsNow].find((t) => upcomingOf(t).length);
 
 describe('a game’s key and address', () => {
   test('the address names the date and both teams, -at- or -vs- for a neutral site, and reads back', () => {
@@ -33,8 +35,8 @@ describe('a game’s key and address', () => {
     expect(scoreOf({ ti, row: g })).toEqual(g.home ? [g.us, g.them] : [g.them, g.us]);
   });
 
-  test('a scheduled game resolves to its schedule entry', () => {
-    const ti = [...fbsNow].find((t) => upcomingOf(t).length)!;
+  test.runIf(ahead != null)('a scheduled game resolves to its schedule entry', () => {
+    const ti = ahead!;
     const u = upcomingOf(ti)[0];
     const f = findGame(keyOf(ti, u));
     expect(f.played).toBeNull();
@@ -50,7 +52,7 @@ describe('a season’s weeks', () => {
     const done = completedWeeks().filter((w) => w.wk != null);
     for (const w of done) expect(weeks.find((x) => x.wk === w.wk)?.games.some((g) => g.played)).toBe(true);
     const scheduled = weeks.filter((w) => w.games.some((g) => g.scheduled));
-    expect(scheduled.length).toBeGreaterThan(0);
+    expect(scheduled.length > 0).toBe(ahead != null);
     // every game once, in date order, with a score or a line
     for (const w of weeks) {
       const keys = new Set(w.games.map((g) => keyString(g.key)));
