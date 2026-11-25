@@ -64,6 +64,17 @@ for the search wording).
   from the same function, so they change with it.
 - The next meeting follows the lead when there is one, worded like a game page's h1
   ("BYU at Utah", the date, the line) instead of `NextRow` from one side.
+- What the rivalry is called (added 2026-11-25, Drew: "Alabama vs Auburn must include the
+  word Iron Bowl on there somewhere"). Over the h1 sits the rivalry's name, "Iron Bowl",
+  or with no name its trophy, "Paul Bunyan's Axe". Under the lead, in small print, is what
+  that line didn't say: "Also called Red River Shootout and Red River Showdown. Trophy:
+  Golden Hat." The title carries the name in parentheses ("Alabama vs Auburn (Iron Bowl)
+  all-time record: …"), and the description and the `llms.txt` line lead with it. The
+  names are Wikipedia's: the rivalry list's name and trophy columns, and the names each
+  rivalry article's lead gives after "known as". `build-rivalry-names.mjs` reads them,
+  `data/ref/rivalry-names.json` has each with the line it came from, and
+  `data/ref/rivalry-rulings.json` holds the few rulings. 141 pairs have one. A pair with
+  neither shows nothing.
 
 ### 2. Games: the winner's mark, and the only list of games
 

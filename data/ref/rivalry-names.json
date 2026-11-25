@@ -1,0 +1,1829 @@
+{
+ "source": "Wikipedia: the list of NCAA college football rivalry games (name | trophy | team | team) and each rivalry article's lead sentence, quoted",
+ "rows": [
+  {
+   "a": "air-force",
+   "b": "colorado-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Ram–Falcon Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Air Force–Colorado State | Ram–Falcon Trophy | Air Force | Colorado State"
+   }
+  },
+  {
+   "a": "air-force",
+   "b": "hawaii",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Kuter Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Air Force–Hawaii | Kuter Trophy | Air Force | Hawaii"
+   }
+  },
+  {
+   "a": "akron",
+   "b": "kent-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Wagon Wheel",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Akron–Kent State | Wagon Wheel | Akron | Kent State"
+   }
+  },
+  {
+   "a": "alabama",
+   "b": "auburn",
+   "name": {
+    "text": "Iron Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iron Bowl | James E. Foy, V-ODK Sportsmanship Trophy | Alabama | Auburn"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "James E. Foy, V-ODK Sportsmanship Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iron Bowl | James E. Foy, V-ODK Sportsmanship Trophy | Alabama | Auburn"
+   }
+  },
+  {
+   "a": "alabama",
+   "b": "lsu",
+   "name": {
+    "text": "First Saturday in November",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384394133",
+    "quote": "The Alabama–LSU football rivalry, also known as the \"First Saturday in November\" and the \"Saban Bowl\" (as both schools's football teams had Nick Saban as head coach), is an American college football rivalry between the Alabama Crimson Tide football team of the University of Alabama and the LSU Tigers football team of Louisiana State University."
+   },
+   "aka": [
+    {
+     "text": "Saban Bowl",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1384394133",
+     "quote": "The Alabama–LSU football rivalry, also known as the \"First Saturday in November\" and the \"Saban Bowl\" (as both schools's football teams had Nick Saban as head coach), is an American college football rivalry between the Alabama Crimson Tide football team of the University of Alabama and the LSU Tigers football team of Louisiana State University."
+    }
+   ],
+   "trophy": null
+  },
+  {
+   "a": "alabama",
+   "b": "mississippi-state",
+   "name": {
+    "text": "Battle for Highway 82",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for Highway 82 |  | Alabama | Mississippi State"
+   },
+   "aka": [
+    {
+     "text": "90 Mile Drive",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1378366269",
+     "quote": "The Alabama–Mississippi State football rivalry, also known as the 90 Mile Drive or the Battle for [[U.S."
+    }
+   ],
+   "trophy": null
+  },
+  {
+   "a": "alabama",
+   "b": "tennessee",
+   "name": {
+    "text": "Third Saturday in October",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Third Saturday in October |  | Alabama | Tennessee"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "appalachian-state",
+   "b": "georgia-southern",
+   "name": {
+    "text": "Deeper than Hate",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Deeper than Hate |  | Appalachian State | Georgia Southern"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "appalachian-state",
+   "b": "marshall",
+   "name": {
+    "text": "The Old Mountain Feud",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "The Old Mountain Feud |  | Appalachian State | Marshall"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "arizona",
+   "b": "arizona-state",
+   "name": {
+    "text": "Duel in the Desert",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Duel in the Desert | Territorial Cup | Arizona | Arizona State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Territorial Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Duel in the Desert | Territorial Cup | Arizona | Arizona State"
+   }
+  },
+  {
+   "a": "arkansas-state",
+   "b": "memphis",
+   "name": {
+    "text": "Paint Bucket Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Paint Bucket Bowl |  | Arkansas State | Memphis"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "arkansas",
+   "b": "lsu",
+   "name": {
+    "text": "Battle for the Boot",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382521389",
+    "quote": "The Arkansas–LSU football rivalry, formally known as the Battle for the Boot but more recently sometimes informally called the Battle for the Golden Boot, is an American college football rivalry between the Razorbacks of the University of Arkansas and Tigers of Louisiana State University."
+   },
+   "aka": [
+    {
+     "text": "Battle for the Golden Boot",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1382521389",
+     "quote": "The Arkansas–LSU football rivalry, formally known as the Battle for the Boot but more recently sometimes informally called the Battle for the Golden Boot, is an American college football rivalry between the Razorbacks of the University of Arkansas and Tigers of Louisiana State University."
+    }
+   ],
+   "trophy": {
+    "text": "Golden Boot",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Arkansas–LSU | Golden Boot | Arkansas | LSU"
+   }
+  },
+  {
+   "a": "arkansas",
+   "b": "missouri",
+   "name": {
+    "text": "Battle Line Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle Line Rivalry | Battle Line Trophy | Arkansas | Missouri"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Battle Line Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle Line Rivalry | Battle Line Trophy | Arkansas | Missouri"
+   }
+  },
+  {
+   "a": "arkansas",
+   "b": "texas-am",
+   "name": {
+    "text": "The Southwest Classic",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381350614",
+    "quote": "The rivalry was renewed as a neutral-site out-of-conference contest (and branded as The Southwest Classic) in 2009; in 2012 it once again became a conference rivalry when Texas A&M also joined the Southeastern Conference."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Southwest Classic Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Arkansas–Texas A&M | Southwest Classic Trophy | Arkansas | Texas A&M"
+   }
+  },
+  {
+   "a": "auburn",
+   "b": "georgia",
+   "name": {
+    "text": "Deep South's Oldest Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Deep South's Oldest Rivalry |  | Auburn | Georgia"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "auburn",
+   "b": "lsu",
+   "name": {
+    "text": "Tiger Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Tiger Bowl |  | Auburn | LSU"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "ball-state",
+   "b": "northern-illinois",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Bronze Stalk Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Ball State–Northern Illinois | Bronze Stalk Trophy | Ball State | Northern Illinois"
+   }
+  },
+  {
+   "a": "baylor",
+   "b": "tcu",
+   "name": {
+    "text": "Bluebonnet Battle",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bluebonnet Battle | Bluebonnet Shield | Baylor | TCU"
+   },
+   "aka": [
+    {
+     "text": "The Revivalry",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1381081362",
+     "quote": "The Baylor–TCU football rivalry, known as The Bluebonnet Battle and The Revivalry, is an American college football rivalry between the Baylor Bears and TCU Horned Frogs."
+    }
+   ],
+   "trophy": {
+    "text": "Bluebonnet Shield",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bluebonnet Battle | Bluebonnet Shield | Baylor | TCU"
+   }
+  },
+  {
+   "a": "baylor",
+   "b": "texas-am",
+   "name": {
+    "text": "Battle of the Brazos",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of the Brazos |  | Baylor | Texas A&M"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "boise-state",
+   "b": "fresno-state",
+   "name": {
+    "text": "Battle of the Milk Can",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382363632",
+    "quote": "The Boise State–Fresno State football rivalry, commonly associated with the Battle of the Milk Can, is an American college football rivalry between the Boise State Broncos and the Fresno State Bulldogs."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Milk Can",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Boise State–Fresno State | Milk Can | Boise State | Fresno State"
+   }
+  },
+  {
+   "a": "boston-college",
+   "b": "clemson",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "O'Rourke–McFadden Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Boston College–Clemson | O'Rourke–McFadden Trophy | Boston College | Clemson"
+   }
+  },
+  {
+   "a": "boston-college",
+   "b": "notre-dame",
+   "name": {
+    "text": "Holy War",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1366961239",
+    "quote": "The Frank Leahy Memorial Bowl, more commonly known as the Holy War, is an American rivalry between the Boston College Eagles and University of Notre Dame Fighting Irish, a technical nonconference rivalry in college football, but in most sports an Atlantic Coast Conference rivalry."
+   },
+   "aka": [
+    {
+     "text": "Frank Leahy Memorial Bowl",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+     "quote": "Frank Leahy Memorial Bowl | Ireland Trophy | Boston College | Notre Dame"
+    }
+   ],
+   "trophy": {
+    "text": "Ireland Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Frank Leahy Memorial Bowl | Ireland Trophy | Boston College | Notre Dame"
+   }
+  },
+  {
+   "a": "boston-college",
+   "b": "umass",
+   "name": {
+    "text": "The Battle of the Bay State",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1378843202",
+    "quote": "The latest series has been dubbed The Battle of the Bay State."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "bowling-green",
+   "b": "kent-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Anniversary Award",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bowling Green–Kent State | Anniversary Award | Bowling Green | Kent State"
+   }
+  },
+  {
+   "a": "bowling-green",
+   "b": "toledo",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Battle of I-75 Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bowling Green–Toledo | Battle of I-75 Trophy | Bowling Green | Toledo"
+   }
+  },
+  {
+   "a": "byu",
+   "b": "utah",
+   "name": {
+    "text": "Holy War",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Holy War |  | BYU | Utah"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "byu",
+   "b": "utah-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "The Old Wagon Wheel",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "BYU–Utah State | The Old Wagon Wheel | BYU | Utah State"
+   }
+  },
+  {
+   "a": "california",
+   "b": "stanford",
+   "name": {
+    "text": "Big Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Big Game | The Axe | California | Stanford"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Axe",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Big Game | The Axe | California | Stanford"
+   }
+  },
+  {
+   "a": "california",
+   "b": "usc",
+   "name": {
+    "text": "Weekender",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1373617629",
+    "quote": "The California–USC football rivalry, also known as the Weekender, is an American college football rivalry between the California Golden Bears and USC Trojans."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "central-michigan",
+   "b": "western-michigan",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Victory Cannon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Central Michigan–Western Michigan | Victory Cannon | Central Michigan | Western Michigan"
+   }
+  },
+  {
+   "a": "cincinnati",
+   "b": "louisville",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "The Keg of Nails",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Cincinnati–Louisville | The Keg of Nails | Cincinnati | Louisville"
+   }
+  },
+  {
+   "a": "cincinnati",
+   "b": "miami-oh",
+   "name": {
+    "text": "Battle for the Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | Victory Bell | Cincinnati | Miami (OH)"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Victory Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | Victory Bell | Cincinnati | Miami (OH)"
+   }
+  },
+  {
+   "a": "clemson",
+   "b": "nc-state",
+   "name": {
+    "text": "Textile Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Textile Bowl | Textile Bowl | Clemson | NC State"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "clemson",
+   "b": "south-carolina",
+   "name": {
+    "text": "Palmetto Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Palmetto Bowl |  | Clemson | South Carolina"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "colorado-state",
+   "b": "wyoming",
+   "name": {
+    "text": "Border War",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Border War | Bronze Boot | Colorado State | Wyoming"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Bronze Boot",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Border War | Bronze Boot | Colorado State | Wyoming"
+   }
+  },
+  {
+   "a": "colorado",
+   "b": "colorado-state",
+   "name": {
+    "text": "Rocky Mountain Showdown",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rocky Mountain Showdown | Centennial Cup | Colorado | Colorado State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Centennial Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rocky Mountain Showdown | Centennial Cup | Colorado | Colorado State"
+   }
+  },
+  {
+   "a": "colorado",
+   "b": "utah",
+   "name": {
+    "text": "Rumble in the Rockies",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rumble in the Rockies |  | Colorado | Utah"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "duke",
+   "b": "north-carolina",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Victory Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Duke–North Carolina | Victory Bell | Duke | North Carolina"
+   }
+  },
+  {
+   "a": "east-carolina",
+   "b": "marshall",
+   "name": {
+    "text": "Honor Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1370083593",
+    "quote": "The East Carolina–Marshall football rivalry, referred to by some fans and media as the Honor Game or the Emotional Rivalry, is a college football rivalry game between two public universities, East Carolina University Pirates and the Marshall University Thundering Herd."
+   },
+   "aka": [
+    {
+     "text": "Emotional Rivalry",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1370083593",
+     "quote": "The East Carolina–Marshall football rivalry, referred to by some fans and media as the Honor Game or the Emotional Rivalry, is a college football rivalry game between two public universities, East Carolina University Pirates and the Marshall University Thundering Herd."
+    }
+   ],
+   "trophy": null
+  },
+  {
+   "a": "east-carolina",
+   "b": "nc-state",
+   "name": {
+    "text": "Battle for the Barrel",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1373368051",
+    "quote": "The East Carolina–NC State rivalry, also known as the Battle for the Barrel, is a rivalry between East Carolina University and North Carolina State University."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Victory Barrel",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "East Carolina–NC State | Victory Barrel | East Carolina | NC State"
+   }
+  },
+  {
+   "a": "florida-atlantic",
+   "b": "florida-international",
+   "name": {
+    "text": "Shula Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Shula Bowl | Don Shula Award | Florida Atlantic | FIU"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Don Shula Award",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Shula Bowl | Don Shula Award | Florida Atlantic | FIU"
+   }
+  },
+  {
+   "a": "florida-state",
+   "b": "miami-fl",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Florida Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Florida State–Miami | Florida Cup | Florida State | Miami (FL)"
+   }
+  },
+  {
+   "a": "florida-state",
+   "b": "virginia",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Jefferson–Eppes Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Florida State–Virginia | Jefferson–Eppes Trophy | Florida State | Virginia"
+   }
+  },
+  {
+   "a": "florida",
+   "b": "florida-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Makala Trophy, Florida Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Florida–Florida State | Makala Trophy, Florida Cup | Florida | Florida State"
+   }
+  },
+  {
+   "a": "florida",
+   "b": "georgia",
+   "name": {
+    "text": "World's Largest Outdoor Cocktail Party",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383956182",
+    "quote": "The game attracts huge crowds to Jacksonville, and the associated tailgating and other events earned it the nickname of the \"World's Largest Outdoor Cocktail Party\", although that name hasn't been officially used since 2006, as the schools and the SEC did not want to be seen as promoting excessive alcohol consumption."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Okefenokee Oar",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Florida–Georgia | Okefenokee Oar | Florida | Georgia"
+   }
+  },
+  {
+   "a": "florida",
+   "b": "miami-fl",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Florida Cup, Seminole War Canoe",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Florida–Miami | Florida Cup, Seminole War Canoe | Florida | Miami (FL)"
+   }
+  },
+  {
+   "a": "fresno-state",
+   "b": "hawaii",
+   "name": {
+    "text": "Battle for the Golden Screwdriver",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1370008265",
+    "quote": "Also nicknamed the Battle for the Golden Screwdriver, it is Hawaii's most-played rivalry series."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Golden Screwdriver",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Fresno State–Hawaii | Golden Screwdriver | Fresno State | Hawaii"
+   }
+  },
+  {
+   "a": "fresno-state",
+   "b": "san-diego-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Oil Can",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Fresno State–San Diego State | Oil Can | Fresno State | San Diego State"
+   }
+  },
+  {
+   "a": "fresno-state",
+   "b": "san-jose-state",
+   "name": {
+    "text": "Battle for the Valley",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Valley | Valley Trophy | Fresno State | San José State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Valley Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Valley | Valley Trophy | Fresno State | San José State"
+   }
+  },
+  {
+   "a": "georgia-southern",
+   "b": "georgia-state",
+   "name": {
+    "text": "Georgia Grown Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Georgia Grown Bowl |  | Georgia Southern | Georgia State"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "georgia-tech",
+   "b": "vanderbilt",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Gold Cowbell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Georgia Tech–Vanderbilt | Gold Cowbell | Georgia Tech | Vanderbilt"
+   }
+  },
+  {
+   "a": "georgia-tech",
+   "b": "virginia-tech",
+   "name": {
+    "text": "Techmo Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Techmo Bowl |  | Georgia Tech | Virginia Tech"
+   },
+   "aka": [
+    {
+     "text": "Battle of the Techs",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383300267",
+     "quote": "The Georgia Tech–Virginia Tech football rivalry, also known as the TechMo Bowl and Battle of the Techs, is an American college football rivalry between the Georgia Tech Yellow Jackets and Virginia Tech Hokies."
+    }
+   ],
+   "trophy": null
+  },
+  {
+   "a": "georgia",
+   "b": "georgia-tech",
+   "name": {
+    "text": "Clean, Old-Fashioned Hate",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Clean, Old-Fashioned Hate | Governor's Cup | Georgia | Georgia Tech"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Governor's Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Clean, Old-Fashioned Hate | Governor's Cup | Georgia | Georgia Tech"
+   }
+  },
+  {
+   "a": "hawaii",
+   "b": "san-jose-state",
+   "name": {
+    "text": "Dick Tomey Legacy Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Dick Tomey Legacy Game | Dick Tomey Legacy Trophy | Hawaii | San José State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Dick Tomey Legacy Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Dick Tomey Legacy Game | Dick Tomey Legacy Trophy | Hawaii | San José State"
+   }
+  },
+  {
+   "a": "hawaii",
+   "b": "wyoming",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Paniolo Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Hawaii–Wyoming | Paniolo Trophy | Hawaii | Wyoming"
+   }
+  },
+  {
+   "a": "houston",
+   "b": "rice",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Bayou Bucket",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Houston–Rice | Bayou Bucket | Houston | Rice"
+   }
+  },
+  {
+   "a": "illinois",
+   "b": "missouri",
+   "name": {
+    "text": "Arch Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Arch Rivalry | Arch Rivalry Trophy | Illinois | Missouri"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Arch Rivalry Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Arch Rivalry | Arch Rivalry Trophy | Illinois | Missouri"
+   }
+  },
+  {
+   "a": "illinois",
+   "b": "northwestern",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Land of Lincoln Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Illinois–Northwestern | Land of Lincoln Trophy | Illinois | Northwestern"
+   }
+  },
+  {
+   "a": "illinois",
+   "b": "ohio-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Illibuck",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Illinois–Ohio State | Illibuck | Illinois | Ohio State"
+   }
+  },
+  {
+   "a": "illinois",
+   "b": "purdue",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Purdue Cannon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Illinois–Purdue | Purdue Cannon | Illinois | Purdue"
+   }
+  },
+  {
+   "a": "indiana",
+   "b": "kentucky",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "The Bourbon Barrel",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Indiana–Kentucky | The Bourbon Barrel | Indiana | Kentucky"
+   }
+  },
+  {
+   "a": "indiana",
+   "b": "michigan-state",
+   "name": {
+    "text": "Battle for the Old Brass Spittoon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1366961532",
+    "quote": "The Battle for the Old Brass Spittoon is an American college football rivalry between the Indiana Hoosiers and Michigan State Spartans."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Old Brass Spittoon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Indiana–Michigan State | Old Brass Spittoon | Indiana | Michigan State"
+   }
+  },
+  {
+   "a": "indiana",
+   "b": "purdue",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Old Oaken Bucket",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Indiana–Purdue | Old Oaken Bucket | Indiana | Purdue"
+   }
+  },
+  {
+   "a": "iowa-state",
+   "b": "kansas-state",
+   "name": {
+    "text": "Farmageddon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Farmageddon |  | Iowa State | Kansas State"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "iowa-state",
+   "b": "missouri",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Telephone Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iowa State–Missouri | Telephone Trophy | Iowa State | Missouri"
+   }
+  },
+  {
+   "a": "iowa-state",
+   "b": "nebraska",
+   "name": {
+    "text": "Big Red Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1366961647",
+    "quote": "The Iowa State–Nebraska football rivalry, occasionally referred to as the Big Red Rivalry, was an American college football rivalry between the Iowa State Cyclones and Nebraska Cornhuskers."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "iowa",
+   "b": "iowa-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Cy-Hawk Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iowa–Iowa State | Cy-Hawk Trophy | Iowa | Iowa State"
+   }
+  },
+  {
+   "a": "iowa",
+   "b": "minnesota",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Floyd of Rosedale",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iowa–Minnesota | Floyd of Rosedale | Iowa | Minnesota"
+   }
+  },
+  {
+   "a": "iowa",
+   "b": "nebraska",
+   "name": {
+    "text": "Heroes Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1368640844",
+    "quote": "The Iowa–Nebraska football rivalry, also known as the Heroes Game, is an American college football rivalry between the Iowa Hawkeyes and Nebraska Cornhuskers."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Heroes Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iowa–Nebraska | Heroes Trophy | Iowa | Nebraska"
+   }
+  },
+  {
+   "a": "iowa",
+   "b": "wisconsin",
+   "name": {
+    "text": "Battle for the Heartland",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383102826",
+    "quote": "The Iowa–Wisconsin football rivalry, also known as the Battle for the Heartland, is an American college football rivalry between the Iowa Hawkeyes and Wisconsin Badgers."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Heartland Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Iowa–Wisconsin | Heartland Trophy | Iowa | Wisconsin"
+   }
+  },
+  {
+   "a": "jacksonville-state",
+   "b": "troy",
+   "name": {
+    "text": "Battle for the Ol' School Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Ol' School Bell | Ol' School Bell | Jacksonville State | Troy"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Ol' School Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Ol' School Bell | Ol' School Bell | Jacksonville State | Troy"
+   }
+  },
+  {
+   "a": "james-madison",
+   "b": "liberty",
+   "name": {
+    "text": "Battle of the Blue Ridge",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of the Blue Ridge |  | James Madison | Liberty"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "james-madison",
+   "b": "old-dominion",
+   "name": {
+    "text": "Royal Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Royal Rivalry | Royal Rivalry Trophy | James Madison | Old Dominion"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Royal Rivalry Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Royal Rivalry | Royal Rivalry Trophy | James Madison | Old Dominion"
+   }
+  },
+  {
+   "a": "kansas",
+   "b": "kansas-state",
+   "name": {
+    "text": "Sunflower Showdown",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Sunflower Showdown | Governor's Cup | Kansas | Kansas State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Governor's Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Sunflower Showdown | Governor's Cup | Kansas | Kansas State"
+   }
+  },
+  {
+   "a": "kansas",
+   "b": "missouri",
+   "name": {
+    "text": "Border War",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Border War | Indian War Drum; Lamar Hunt Trophy | Kansas | Missouri"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Indian War Drum; Lamar Hunt Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Border War | Indian War Drum; Lamar Hunt Trophy | Kansas | Missouri"
+   }
+  },
+  {
+   "a": "kentucky",
+   "b": "louisville",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Governor's Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Kentucky–Louisville | Governor's Cup | Kentucky | Louisville"
+   }
+  },
+  {
+   "a": "louisiana-tech",
+   "b": "southern-miss",
+   "name": {
+    "text": "Rivalry in Dixie",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rivalry in Dixie |  | Louisiana Tech | Southern Miss"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "louisiana",
+   "b": "louisiana-monroe",
+   "name": {
+    "text": "Battle on the Bayou",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle on the Bayou | Wooden Boot | Louisiana | Louisiana–Monroe"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Wooden Boot",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle on the Bayou | Wooden Boot | Louisiana | Louisiana–Monroe"
+   }
+  },
+  {
+   "a": "louisville",
+   "b": "miami-fl",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Schnellenberger Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Louisville–Miami | Schnellenberger Trophy | Louisville | Miami (FL)"
+   }
+  },
+  {
+   "a": "lsu",
+   "b": "mississippi-state",
+   "name": {
+    "text": "Cowbells vs. Cajuns",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380989496",
+    "quote": "The LSU–Mississippi State football rivalry, sometimes informally known as Cowbells vs. Cajuns, is an American college football rivalry between the LSU Tigers and Mississippi State Bulldogs."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "lsu",
+   "b": "ole-miss",
+   "name": {
+    "text": "Magnolia Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Magnolia Bowl | Magnolia Bowl Trophy | LSU | Ole Miss"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Magnolia Bowl Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Magnolia Bowl | Magnolia Bowl Trophy | LSU | Ole Miss"
+   }
+  },
+  {
+   "a": "lsu",
+   "b": "tulane",
+   "name": {
+    "text": "Battle for the Rag",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Rag | Tiger Rag | LSU | Tulane"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Tiger Rag",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Rag | Tiger Rag | LSU | Tulane"
+   }
+  },
+  {
+   "a": "marshall",
+   "b": "ohio",
+   "name": {
+    "text": "Battle for the Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | The Bell | Marshall | Ohio"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | The Bell | Marshall | Ohio"
+   }
+  },
+  {
+   "a": "marshall",
+   "b": "west-virginia",
+   "name": {
+    "text": "Friends of Coal Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Friends of Coal Bowl |  | Marshall | West Virginia"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "maryland",
+   "b": "navy",
+   "name": {
+    "text": "Crab Bowl Classic",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Crab Bowl Classic | Crab Bowl Trophy | Maryland | Navy"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Crab Bowl Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Crab Bowl Classic | Crab Bowl Trophy | Maryland | Navy"
+   }
+  },
+  {
+   "a": "memphis",
+   "b": "ole-miss",
+   "name": {
+    "text": "Mid–South Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Mid–South Rivalry |  | Memphis | Ole Miss"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "memphis",
+   "b": "southern-miss",
+   "name": {
+    "text": "Black and Blue Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Black and Blue Bowl |  | Memphis | Southern Miss"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "memphis",
+   "b": "uab",
+   "name": {
+    "text": "Battle for the Bones",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bones | The Bones | Memphis | UAB"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Bones",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bones | The Bones | Memphis | UAB"
+   }
+  },
+  {
+   "a": "miami-oh",
+   "b": "ohio",
+   "name": {
+    "text": "Battle of the Bricks",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of the Bricks |  | Miami (OH) | Ohio"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "michigan-state",
+   "b": "notre-dame",
+   "name": {
+    "text": "Battle for the Megaphone",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1375874398",
+    "quote": "The Battle for the Megaphone is an American college football rivalry between the Michigan State Spartans and Notre Dame Fighting Irish."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Megaphone Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Michigan State–Notre Dame | Megaphone Trophy | Michigan State | Notre Dame"
+   }
+  },
+  {
+   "a": "michigan-state",
+   "b": "penn-state",
+   "name": {
+    "text": "Battle for the Land Grant",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Land Grant | Land Grant Trophy | Michigan State | Penn State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Land Grant Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Land Grant | Land Grant Trophy | Michigan State | Penn State"
+   }
+  },
+  {
+   "a": "michigan",
+   "b": "michigan-state",
+   "name": {
+    "text": "Battle for the Paul Bunyan Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1384624573",
+    "quote": "The Battle for the Paul Bunyan Trophy is an American college football rivalry between the Michigan Wolverines and the Michigan State Spartans."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Paul Bunyan Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Michigan–Michigan State | Paul Bunyan Trophy | Michigan | Michigan State"
+   }
+  },
+  {
+   "a": "michigan",
+   "b": "minnesota",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Little Brown Jug",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Michigan–Minnesota | Little Brown Jug | Michigan | Minnesota"
+   }
+  },
+  {
+   "a": "michigan",
+   "b": "northwestern",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "George Jewett Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1377274891",
+    "quote": "The George Jewett Trophy is an American college football rivalry trophy awarded to the winner of the Michigan–Northwestern football game."
+   }
+  },
+  {
+   "a": "michigan",
+   "b": "ohio-state",
+   "name": {
+    "text": "The Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "The Game |  | Michigan | Ohio State"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "middle-tennessee",
+   "b": "troy",
+   "name": {
+    "text": "Battle for the Palladium",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Palladium | The Palladium Trophy | Middle Tennessee | Troy"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Palladium Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Palladium | The Palladium Trophy | Middle Tennessee | Troy"
+   }
+  },
+  {
+   "a": "middle-tennessee",
+   "b": "western-kentucky",
+   "name": {
+    "text": "100 Miles of Hate",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "100 Miles of Hate |  | Middle Tennessee | Western Kentucky"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "minnesota",
+   "b": "nebraska",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "$5 Bits of Broken Chair Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Minnesota–Nebraska | $5 Bits of Broken Chair Trophy | Minnesota | Nebraska"
+   }
+  },
+  {
+   "a": "minnesota",
+   "b": "penn-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Governor's Victory Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Minnesota–Penn State | Governor's Victory Bell | Minnesota | Penn State"
+   }
+  },
+  {
+   "a": "minnesota",
+   "b": "wisconsin",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Paul Bunyan's Axe",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Minnesota–Wisconsin | Paul Bunyan's Axe | Minnesota | Wisconsin"
+   }
+  },
+  {
+   "a": "mississippi-state",
+   "b": "ole-miss",
+   "name": {
+    "text": "Egg Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Egg Bowl | Golden Egg Trophy | Mississippi State | Ole Miss"
+   },
+   "aka": [
+    {
+     "text": "Battle for the Golden Egg",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1379416281",
+     "quote": "The Egg Bowl (traditionally named the Battle for the Golden Egg) is an American college football rivalry game played annually between Southeastern Conference members Mississippi State University and Ole Miss (The University of Mississippi)."
+    }
+   ],
+   "trophy": {
+    "text": "Golden Egg Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Egg Bowl | Golden Egg Trophy | Mississippi State | Ole Miss"
+   }
+  },
+  {
+   "a": "missouri",
+   "b": "nebraska",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Victory Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Missouri–Nebraska | Victory Bell | Missouri | Nebraska"
+   }
+  },
+  {
+   "a": "missouri",
+   "b": "oklahoma",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Tiger–Sooner Peace Pipe",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Missouri–Oklahoma | Tiger–Sooner Peace Pipe | Missouri | Oklahoma"
+   }
+  },
+  {
+   "a": "navy",
+   "b": "notre-dame",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Rip Miller Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Navy–Notre Dame | Rip Miller Trophy | Navy | Notre Dame"
+   }
+  },
+  {
+   "a": "navy",
+   "b": "smu",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Gansz Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Navy–SMU | Gansz Trophy | Navy | SMU"
+   }
+  },
+  {
+   "a": "nebraska",
+   "b": "wisconsin",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Freedom Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Nebraska–Wisconsin | Freedom Trophy | Nebraska | Wisconsin"
+   }
+  },
+  {
+   "a": "nevada",
+   "b": "unlv",
+   "name": {
+    "text": "Battle for Nevada",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for Nevada | Fremont Cannon | Nevada | UNLV"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Fremont Cannon",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for Nevada | Fremont Cannon | Nevada | UNLV"
+   }
+  },
+  {
+   "a": "new-mexico-state",
+   "b": "utep",
+   "name": {
+    "text": "Battle of I-10",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of I-10 | Silver Spade | New Mexico State | UTEP"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Silver Spade",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of I-10 | Silver Spade | New Mexico State | UTEP"
+   }
+  },
+  {
+   "a": "new-mexico",
+   "b": "new-mexico-state",
+   "name": {
+    "text": "Rio Grande Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rio Grande Rivalry | The Roaster | New Mexico | New Mexico State"
+   },
+   "aka": [
+    {
+     "text": "Battle of I-25",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1381263717",
+     "quote": "The New Mexico–New Mexico State football rivalry, known as the Battle of I-25 and the Rio Grande Rivalry in all sports, is an annual football game between the University of New Mexico and New Mexico State University."
+    }
+   ],
+   "trophy": {
+    "text": "The Roaster",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rio Grande Rivalry | The Roaster | New Mexico | New Mexico State"
+   }
+  },
+  {
+   "a": "north-carolina",
+   "b": "south-carolina",
+   "name": {
+    "text": "Battle of the Carolinas",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of the Carolinas |  | North Carolina | South Carolina"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "north-carolina",
+   "b": "virginia",
+   "name": {
+    "text": "South's Oldest Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "South's Oldest Rivalry |  | North Carolina | Virginia"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "north-texas",
+   "b": "smu",
+   "name": {
+    "text": "Safeway Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Safeway Bowl |  | North Texas | SMU"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "notre-dame",
+   "b": "purdue",
+   "name": {
+    "text": "Battle for the Shillelagh Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383644992",
+    "quote": "The Battle for the Shillelagh Trophy is an American college football rivalry between the Notre Dame Fighting Irish football team of the University of Notre Dame and Purdue Boilermakers football of Purdue University."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Shillelagh Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Notre Dame–Purdue | Shillelagh Trophy | Notre Dame | Purdue"
+   }
+  },
+  {
+   "a": "notre-dame",
+   "b": "stanford",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Legends Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Notre Dame–Stanford | Legends Trophy | Notre Dame | Stanford"
+   }
+  },
+  {
+   "a": "notre-dame",
+   "b": "usc",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Jeweled Shillelagh",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Notre Dame–USC | Jeweled Shillelagh | Notre Dame | USC"
+   }
+  },
+  {
+   "a": "oklahoma-state",
+   "b": "tulsa",
+   "name": {
+    "text": "Turnpike Classic",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1374437591",
+    "quote": "The Oklahoma State–Tulsa football rivalry (also known as the Turnpike Classic) is a college football rivalry game between Oklahoma State and Tulsa."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "oklahoma",
+   "b": "oklahoma-state",
+   "name": {
+    "text": "Bedlam Series",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bedlam Series | Bedlam Bell | Oklahoma | Oklahoma State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Bedlam Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bedlam Series | Bedlam Bell | Oklahoma | Oklahoma State"
+   }
+  },
+  {
+   "a": "oklahoma",
+   "b": "texas",
+   "name": {
+    "text": "Red River Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Red River Rivalry | Golden Hat | Oklahoma | Texas"
+   },
+   "aka": [
+    {
+     "text": "Red River Shootout",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383754761",
+     "quote": "The rivalry is commonly referred to as the Red River Shootout, the Red River Rivalry, or the Red River Showdown."
+    },
+    {
+     "text": "Red River Showdown",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1383754761",
+     "quote": "The rivalry is commonly referred to as the Red River Shootout, the Red River Rivalry, or the Red River Showdown."
+    }
+   ],
+   "trophy": {
+    "text": "Golden Hat",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Red River Rivalry | Golden Hat | Oklahoma | Texas"
+   }
+  },
+  {
+   "a": "ole-miss",
+   "b": "vanderbilt",
+   "name": {
+    "text": "Khaki Bowl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1382528262",
+    "quote": "The Ole Miss–Vanderbilt football rivalry, also known as the Khaki Bowl, is an American college football rivalry between the Ole Miss Rebels football team of the University of Mississippi and Vanderbilt Commodores football team of Vanderbilt University."
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "oregon-state",
+   "b": "washington-state",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "No Name Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Oregon State–Washington State | No Name Trophy | Oregon State | Washington State"
+   }
+  },
+  {
+   "a": "oregon",
+   "b": "oregon-state",
+   "name": {
+    "text": "Civil War",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383188774",
+    "quote": "The Oregon–Oregon State football rivalry, officially known as the Oregon–Oregon State Rivalry Series and also known as the Civil War, is an American college football rivalry game played almost annually in the state of Oregon between the Ducks of the University of Oregon in Eugene and the Beavers of Oregon State University in Corvallis."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Platypus Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Oregon–Oregon State | Platypus Trophy | Oregon | Oregon State"
+   }
+  },
+  {
+   "a": "penn-state",
+   "b": "pittsburgh",
+   "name": {
+    "text": "Keystone Classic",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Keystone Classic |  | Penn State | Pittsburgh"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "pittsburgh",
+   "b": "west-virginia",
+   "name": {
+    "text": "Backyard Brawl",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Backyard Brawl |  | Pittsburgh | West Virginia"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "rice",
+   "b": "smu",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Mayor's Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Rice–SMU | Mayor's Cup | Rice | SMU"
+   }
+  },
+  {
+   "a": "san-jose-state",
+   "b": "stanford",
+   "name": {
+    "text": "Bill Walsh Legacy Game",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bill Walsh Legacy Game |  | San José State | Stanford"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "smu",
+   "b": "tcu",
+   "name": {
+    "text": "Battle for the Iron Skillet",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Iron Skillet | Iron Skillet | SMU | TCU"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Iron Skillet",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Iron Skillet | Iron Skillet | SMU | TCU"
+   }
+  },
+  {
+   "a": "south-alabama",
+   "b": "troy",
+   "name": {
+    "text": "Battle for the Belt",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Belt | The Belt | South Alabama | Troy"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Belt",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Belt | The Belt | South Alabama | Troy"
+   }
+  },
+  {
+   "a": "south-florida",
+   "b": "ucf",
+   "name": {
+    "text": "War on I–4",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "War on I–4 | War on I–4 Trophy | South Florida | UCF"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "War on I–4 Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "War on I–4 | War on I–4 Trophy | South Florida | UCF"
+   }
+  },
+  {
+   "a": "southern-miss",
+   "b": "tulane",
+   "name": {
+    "text": "Battle for the Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | The Bell | Southern Miss | Tulane"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "The Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle for the Bell | The Bell | Southern Miss | Tulane"
+   }
+  },
+  {
+   "a": "syracuse",
+   "b": "west-virginia",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Ben Schwartzwalder Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Syracuse–West Virginia | Ben Schwartzwalder Trophy | Syracuse | West Virginia"
+   }
+  },
+  {
+   "a": "tcu",
+   "b": "texas-tech",
+   "name": {
+    "text": "West Texas Championship – Battle for the Saddle Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381081791",
+    "quote": "This football game is known as the West Texas Championship – Battle for the Saddle Trophy."
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Saddle Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "TCU–Texas Tech | Saddle Trophy | TCU | Texas Tech"
+   }
+  },
+  {
+   "a": "texas-state",
+   "b": "utsa",
+   "name": {
+    "text": "I-35 Rivalry",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "I-35 Rivalry |  | Texas State | UTSA"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "texas",
+   "b": "texas-am",
+   "name": {
+    "text": "Lone Star Showdown",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Lone Star Showdown |  | Texas | Texas A&M"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "texas",
+   "b": "texas-tech",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Chancellor's Spurs",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Texas–Texas Tech | Chancellor's Spurs | Texas | Texas Tech"
+   }
+  },
+  {
+   "a": "ucla",
+   "b": "usc",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Victory Bell",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "UCLA–USC | Victory Bell | UCLA | USC"
+   }
+  },
+  {
+   "a": "uconn",
+   "b": "umass",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Southwick Jug",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "UConn–UMass | Southwick Jug | UConn | UMass"
+   }
+  },
+  {
+   "a": "utah-state",
+   "b": "wyoming",
+   "name": {
+    "text": "Bridger's Battle",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bridger's Battle | Bridger Rifle | Utah State | Wyoming"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Bridger Rifle",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Bridger's Battle | Bridger Rifle | Utah State | Wyoming"
+   }
+  },
+  {
+   "a": "utah",
+   "b": "utah-state",
+   "name": {
+    "text": "Battle of the Brothers",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Battle of the Brothers |  | Utah | Utah State"
+   },
+   "aka": [],
+   "trophy": null
+  },
+  {
+   "a": "virginia-tech",
+   "b": "west-virginia",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Black Diamond Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Virginia Tech–West Virginia | Black Diamond Trophy | Virginia Tech | West Virginia"
+   }
+  },
+  {
+   "a": "virginia",
+   "b": "virginia-tech",
+   "name": null,
+   "aka": [],
+   "trophy": {
+    "text": "Commonwealth Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Virginia–Virginia Tech | Commonwealth Cup | Virginia | Virginia Tech"
+   }
+  },
+  {
+   "a": "washington",
+   "b": "washington-state",
+   "name": {
+    "text": "Apple Cup",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Apple Cup | Apple Cup Trophy | Washington | Washington State"
+   },
+   "aka": [],
+   "trophy": {
+    "text": "Apple Cup Trophy",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387155842",
+    "quote": "Apple Cup | Apple Cup Trophy | Washington | Washington State"
+   }
+  }
+ ]
+}

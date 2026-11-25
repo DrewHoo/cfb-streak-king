@@ -1,6 +1,7 @@
 // A series: "Alabama vs Tennessee all-time record" (specs/series-page.spec.md).
 // The page is the series', not either team's: every fact names its team with
-// a word or a mark, and the address only decides who's on the left. The
+// a word or a mark, and the address only decides who's on the left. What the
+// rivalry is called over the h1 ("Iron Bowl", rivalry.ts), the
 // record as a scoreboard, every game as the winner's mark on a calendar (a
 // row per decade, a slot per season), the record at each site, and the
 // longest run each way. A mark shows its game in the line above the grid; one
@@ -11,7 +12,8 @@
 import { useMemo, useRef, useState } from 'react';
 import { P, teams } from '../lib/model.ts';
 import { seriesOf } from '../lib/series.ts';
-import { seriesH1, seriesLead } from '../lib/seriesWords.ts';
+import { seriesH1, seriesLead, seriesKicker, seriesAlso } from '../lib/seriesWords.ts';
+import { rivalryOf } from '../lib/rivalry.ts';
 import { fullDate, dayOf, monthDay, kickOf, spreadText } from '../lib/format.ts';
 import { keyOf } from '../lib/game.ts';
 import { hrefOf, gameUrl, teamUrl } from '../lib/url.ts';
@@ -190,6 +192,9 @@ export function SeriesPage({ ti, oi, isMobile, copied, on, nav }) {
   const t = teams[ti], o = teams[oi];
   const last = s.games[s.games.length - 1];
   const lead = seriesLead(t.name, o.name, s.rec, s.games.length, s.since, s.now, last);
+  // what the rivalry is called: its name (or its trophy) over the h1, the rest under the lead
+  const rivalry = rivalryOf(t.id, o.id);
+  const kicker = seriesKicker(rivalry), also = seriesAlso(rivalry);
   const [w, l, ties] = s.rec;
   const side = (x) => (
     <a className="ser-side" href={hrefOf(BASE, teamUrl(x))} onClick={(e) => { e.preventDefault(); on.team(x); }}>
@@ -208,6 +213,7 @@ export function SeriesPage({ ti, oi, isMobile, copied, on, nav }) {
         <NavIcons here="series" nav={nav} onShare={() => on.share(ti, oi)} shareLabel={`Share ${t.name} vs ${o.name}`} copied={copied} isMobile={isMobile} />
       </div>
 
+      {kicker && <p className="ser-kick">{kicker}</p>}
       <h1 className="ser-h1">{seriesH1(t.name, o.name)}</h1>
       <div className="ser-score">
         {side(ti)}
@@ -217,6 +223,7 @@ export function SeriesPage({ ti, oi, isMobile, copied, on, nav }) {
         {side(oi)}
       </div>
       <p className="landing-line ser-lead">{lead}</p>
+      {also && <p className="landing-line ser-also">{also}</p>}
       {s.next && <NextMeeting ti={ti} oi={oi} u={s.next} onGame={on.game} />}
 
       <Games ti={ti} oi={oi} s={s} onGame={on.game} />

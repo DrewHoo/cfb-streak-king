@@ -18,8 +18,30 @@ const games = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'game' : 
 /** The h1, the question as people search it. */
 export const seriesH1 = (name: string, opp: string) => `${name} vs ${opp} all-time record`;
 
-/** The <title> before the site's name. */
-export const seriesTitle = (name: string, opp: string, rec: Rec, since: number) => `${seriesH1(name, opp)}: ${recSentence(name, opp, rec)} since ${since}`;
+/** What a rivalry is called (rivalry.ts); the caller looks it up. */
+export interface Named { name?: string; aka?: string[]; trophy?: string }
+
+/**
+ * The line over the h1: the rivalry's name, "Iron Bowl", or with no name its
+ * trophy, "Paul Bunyan's Axe". Two trophies ("Makala Trophy, Florida Cup")
+ * aren't what anyone calls the game, so they stay under the lead. Null with neither.
+ */
+export const seriesKicker = (r: Named | null) => r?.name ?? (r?.trophy && !/[,;]/.test(r.trophy) ? r.trophy : null);
+
+/** Under the lead, what the kicker didn't say: "Also called Red River Shootout and Red River Showdown. Trophy: Golden Hat." */
+export function seriesAlso(r: Named | null): string | null {
+  if (!r) return null;
+  const aka = r.aka ?? [];
+  const names = aka.length > 2 ? `${aka.slice(0, -1).join(', ')} and ${aka[aka.length - 1]}` : aka.join(' and ');
+  const parts = [names && `Also called ${names}.`, r.trophy && r.trophy !== seriesKicker(r) && `Trophy: ${r.trophy}.`].filter(Boolean);
+  return parts.length ? parts.join(' ') : null;
+}
+
+/** The <title> before the site's name: "Alabama vs Auburn (Iron Bowl) all-time record: Alabama leads Auburn 52-37-1 since 1893". */
+export function seriesTitle(name: string, opp: string, rec: Rec, since: number, r: Named | null = null): string {
+  const k = seriesKicker(r);
+  return `${name} vs ${opp}${k ? ` (${k})` : ''} all-time record: ${recSentence(name, opp, rec)} since ${since}`;
+}
 
 // the leader first from either side: "Alabama leads Tennessee 61-39-7" on both
 // pages, and a tie in the page's order, "Army and Navy are tied 55-55-7"
@@ -54,5 +76,8 @@ export function seriesLead(name: string, opp: string, rec: Rec, n: number, since
   return `${head} ${tail}`;
 }
 
-/** The meta description: the lead, then what the page has. */
-export const seriesDescription = (lead: string, name: string, opp: string) => `${lead} Every ${name}-${opp} game, the record at each site and the longest streaks each way.`;
+/** The meta description: the rivalry's name, the lead, then what the page has. */
+export function seriesDescription(lead: string, name: string, opp: string, r: Named | null = null): string {
+  const k = seriesKicker(r);
+  return `${k ? `${k}: ` : ''}${lead} Every ${name}-${opp} game, the record at each site and the longest streaks each way.`;
+}

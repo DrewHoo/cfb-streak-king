@@ -1,0 +1,42 @@
+{
+ "about": "Rulings on build-rivalry-names.mjs's reading of Wikipedia: a name dropped, a trophy respelled, which of two names leads. The build fails on a row that matches nothing.",
+ "drop": [
+  {
+   "a": "akron",
+   "b": "kent-state",
+   "text": "Blue and Gold Wagon Wheel",
+   "why": "The trophy's first name, not the rivalry's.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1381833248",
+   "quote": "The Blue and Gold Wagon Wheel, now known simply as the Wagon Wheel, is awarded to the winner of the annual college rivalries game"
+  },
+  {
+   "a": "michigan",
+   "b": "northwestern",
+   "text": "George Jewett Trophy",
+   "why": "The article is the trophy's, so its subject is the trophy and not a name for the series.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1377274891",
+   "quote": "The George Jewett Trophy is an American college football rivalry trophy awarded to the winner of the Michigan–Northwestern football game."
+  }
+ ],
+ "trophy": [
+  {
+   "a": "michigan",
+   "b": "northwestern",
+   "from": "George Jewitt Trophy",
+   "text": "George Jewett Trophy",
+   "why": "The list misspells Jewett.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1377274891",
+   "quote": "The George Jewett Trophy is an American college football rivalry trophy awarded to the winner of the Michigan–Northwestern football game."
+  }
+ ],
+ "set": [
+  {
+   "a": "boston-college",
+   "b": "notre-dame",
+   "name": "Holy War",
+   "why": "The list gives the formal name; the article says which one people use.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1366961239",
+   "quote": "The Frank Leahy Memorial Bowl, more commonly known as the Holy War, is an American rivalry"
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+{
+ "air-force|colorado-state": {
+  "trophy": "Ram–Falcon Trophy"
+ },
+ "air-force|hawaii": {
+  "trophy": "Kuter Trophy"
+ },
+ "akron|kent-state": {
+  "trophy": "Wagon Wheel"
+ },
+ "alabama|auburn": {
+  "name": "Iron Bowl",
+  "trophy": "James E. Foy, V-ODK Sportsmanship Trophy"
+ },
+ "alabama|lsu": {
+  "name": "First Saturday in November",
+  "aka": [
+   "Saban Bowl"
+  ]
+ },
+ "alabama|mississippi-state": {
+  "name": "Battle for Highway 82",
+  "aka": [
+   "90 Mile Drive"
+  ]
+ },
+ "alabama|tennessee": {
+  "name": "Third Saturday in October"
+ },
+ "appalachian-state|georgia-southern": {
+  "name": "Deeper than Hate"
+ },
+ "appalachian-state|marshall": {
+  "name": "The Old Mountain Feud"
+ },
+ "arizona|arizona-state": {
+  "name": "Duel in the Desert",
+  "trophy": "Territorial Cup"
+ },
+ "arkansas-state|memphis": {
+  "name": "Paint Bucket Bowl"
+ },
+ "arkansas|lsu": {
+  "name": "Battle for the Boot",
+  "aka": [
+   "Battle for the Golden Boot"
+  ],
+  "trophy": "Golden Boot"
+ },
+ "arkansas|missouri": {
+  "name": "Battle Line Rivalry",
+  "trophy": "Battle Line Trophy"
+ },
+ "arkansas|texas-am": {
+  "name": "The Southwest Classic",
+  "trophy": "Southwest Classic Trophy"
+ },
+ "auburn|georgia": {
+  "name": "Deep South's Oldest Rivalry"
+ },
+ "auburn|lsu": {
+  "name": "Tiger Bowl"
+ },
+ "ball-state|northern-illinois": {
+  "trophy": "Bronze Stalk Trophy"
+ },
+ "baylor|tcu": {
+  "name": "Bluebonnet Battle",
+  "aka": [
+   "The Revivalry"
+  ],
+  "trophy": "Bluebonnet Shield"
+ },
+ "baylor|texas-am": {
+  "name": "Battle of the Brazos"
+ },
+ "boise-state|fresno-state": {
+  "name": "Battle of the Milk Can",
+  "trophy": "Milk Can"
+ },
+ "boston-college|clemson": {
+  "trophy": "O'Rourke–McFadden Trophy"
+ },
+ "boston-college|notre-dame": {
+  "name": "Holy War",
+  "aka": [
+   "Frank Leahy Memorial Bowl"
+  ],
+  "trophy": "Ireland Trophy"
+ },
+ "boston-college|umass": {
+  "name": "The Battle of the Bay State"
+ },
+ "bowling-green|kent-state": {
+  "trophy": "Anniversary Award"
+ },
+ "bowling-green|toledo": {
+  "trophy": "Battle of I-75 Trophy"
+ },
+ "byu|utah": {
+  "name": "Holy War"
+ },
+ "byu|utah-state": {
+  "trophy": "The Old Wagon Wheel"
+ },
+ "california|stanford": {
+  "name": "Big Game",
+  "trophy": "The Axe"
+ },
+ "california|usc": {
+  "name": "Weekender"
+ },
+ "central-michigan|western-michigan": {
+  "trophy": "Victory Cannon"
+ },
+ "cincinnati|louisville": {
+  "trophy": "The Keg of Nails"
+ },
+ "cincinnati|miami-oh": {
+  "name": "Battle for the Bell",
+  "trophy": "Victory Bell"
+ },
+ "clemson|nc-state": {
+  "name": "Textile Bowl"
+ },
+ "clemson|south-carolina": {
+  "name": "Palmetto Bowl"
+ },
+ "colorado-state|wyoming": {
+  "name": "Border War",
+  "trophy": "Bronze Boot"
+ },
+ "colorado|colorado-state": {
+  "name": "Rocky Mountain Showdown",
+  "trophy": "Centennial Cup"
+ },
+ "colorado|utah": {
+  "name": "Rumble in the Rockies"
+ },
+ "duke|north-carolina": {
+  "trophy": "Victory Bell"
+ },
+ "east-carolina|marshall": {
+  "name": "Honor Game",
+  "aka": [
+   "Emotional Rivalry"
+  ]
+ },
+ "east-carolina|nc-state": {
+  "name": "Battle for the Barrel",
+  "trophy": "Victory Barrel"
+ },
+ "florida-atlantic|florida-international": {
+  "name": "Shula Bowl",
+  "trophy": "Don Shula Award"
+ },
+ "florida-state|miami-fl": {
+  "trophy": "Florida Cup"
+ },
+ "florida-state|virginia": {
+  "trophy": "Jefferson–Eppes Trophy"
+ },
+ "florida|florida-state": {
+  "trophy": "Makala Trophy, Florida Cup"
+ },
+ "florida|georgia": {
+  "name": "World's Largest Outdoor Cocktail Party",
+  "trophy": "Okefenokee Oar"
+ },
+ "florida|miami-fl": {
+  "trophy": "Florida Cup, Seminole War Canoe"
+ },
+ "fresno-state|hawaii": {
+  "name": "Battle for the Golden Screwdriver",
+  "trophy": "Golden Screwdriver"
+ },
+ "fresno-state|san-diego-state": {
+  "trophy": "Oil Can"
+ },
+ "fresno-state|san-jose-state": {
+  "name": "Battle for the Valley",
+  "trophy": "Valley Trophy"
+ },
+ "georgia-southern|georgia-state": {
+  "name": "Georgia Grown Bowl"
+ },
+ "georgia-tech|vanderbilt": {
+  "trophy": "Gold Cowbell"
+ },
+ "georgia-tech|virginia-tech": {
+  "name": "Techmo Bowl",
+  "aka": [
+   "Battle of the Techs"
+  ]
+ },
+ "georgia|georgia-tech": {
+  "name": "Clean, Old-Fashioned Hate",
+  "trophy": "Governor's Cup"
+ },
+ "hawaii|san-jose-state": {
+  "name": "Dick Tomey Legacy Game",
+  "trophy": "Dick Tomey Legacy Trophy"
+ },
+ "hawaii|wyoming": {
+  "trophy": "Paniolo Trophy"
+ },
+ "houston|rice": {
+  "trophy": "Bayou Bucket"
+ },
+ "illinois|missouri": {
+  "name": "Arch Rivalry",
+  "trophy": "Arch Rivalry Trophy"
+ },
+ "illinois|northwestern": {
+  "trophy": "Land of Lincoln Trophy"
+ },
+ "illinois|ohio-state": {
+  "trophy": "Illibuck"
+ },
+ "illinois|purdue": {
+  "trophy": "Purdue Cannon"
+ },
+ "indiana|kentucky": {
+  "trophy": "The Bourbon Barrel"
+ },
+ "indiana|michigan-state": {
+  "name": "Battle for the Old Brass Spittoon",
+  "trophy": "Old Brass Spittoon"
+ },
+ "indiana|purdue": {
+  "trophy": "Old Oaken Bucket"
+ },
+ "iowa-state|kansas-state": {
+  "name": "Farmageddon"
+ },
+ "iowa-state|missouri": {
+  "trophy": "Telephone Trophy"
+ },
+ "iowa-state|nebraska": {
+  "name": "Big Red Rivalry"
+ },
+ "iowa|iowa-state": {
+  "trophy": "Cy-Hawk Trophy"
+ },
+ "iowa|minnesota": {
+  "trophy": "Floyd of Rosedale"
+ },
+ "iowa|nebraska": {
+  "name": "Heroes Game",
+  "trophy": "Heroes Trophy"
+ },
+ "iowa|wisconsin": {
+  "name": "Battle for the Heartland",
+  "trophy": "Heartland Trophy"
+ },
+ "jacksonville-state|troy": {
+  "name": "Battle for the Ol' School Bell",
+  "trophy": "Ol' School Bell"
+ },
+ "james-madison|liberty": {
+  "name": "Battle of the Blue Ridge"
+ },
+ "james-madison|old-dominion": {
+  "name": "Royal Rivalry",
+  "trophy": "Royal Rivalry Trophy"
+ },
+ "kansas|kansas-state": {
+  "name": "Sunflower Showdown",
+  "trophy": "Governor's Cup"
+ },
+ "kansas|missouri": {
+  "name": "Border War",
+  "trophy": "Indian War Drum; Lamar Hunt Trophy"
+ },
+ "kentucky|louisville": {
+  "trophy": "Governor's Cup"
+ },
+ "louisiana-tech|southern-miss": {
+  "name": "Rivalry in Dixie"
+ },
+ "louisiana|louisiana-monroe": {
+  "name": "Battle on the Bayou",
+  "trophy": "Wooden Boot"
+ },
+ "louisville|miami-fl": {
+  "trophy": "Schnellenberger Trophy"
+ },
+ "lsu|mississippi-state": {
+  "name": "Cowbells vs. Cajuns"
+ },
+ "lsu|ole-miss": {
+  "name": "Magnolia Bowl",
+  "trophy": "Magnolia Bowl Trophy"
+ },
+ "lsu|tulane": {
+  "name": "Battle for the Rag",
+  "trophy": "Tiger Rag"
+ },
+ "marshall|ohio": {
+  "name": "Battle for the Bell",
+  "trophy": "The Bell"
+ },
+ "marshall|west-virginia": {
+  "name": "Friends of Coal Bowl"
+ },
+ "maryland|navy": {
+  "name": "Crab Bowl Classic",
+  "trophy": "Crab Bowl Trophy"
+ },
+ "memphis|ole-miss": {
+  "name": "Mid–South Rivalry"
+ },
+ "memphis|southern-miss": {
+  "name": "Black and Blue Bowl"
+ },
+ "memphis|uab": {
+  "name": "Battle for the Bones",
+  "trophy": "The Bones"
+ },
+ "miami-oh|ohio": {
+  "name": "Battle of the Bricks"
+ },
+ "michigan-state|notre-dame": {
+  "name": "Battle for the Megaphone",
+  "trophy": "Megaphone Trophy"
+ },
+ "michigan-state|penn-state": {
+  "name": "Battle for the Land Grant",
+  "trophy": "Land Grant Trophy"
+ },
+ "michigan|michigan-state": {
+  "name": "Battle for the Paul Bunyan Trophy",
+  "trophy": "Paul Bunyan Trophy"
+ },
+ "michigan|minnesota": {
+  "trophy": "Little Brown Jug"
+ },
+ "michigan|northwestern": {
+  "trophy": "George Jewett Trophy"
+ },
+ "michigan|ohio-state": {
+  "name": "The Game"
+ },
+ "middle-tennessee|troy": {
+  "name": "Battle for the Palladium",
+  "trophy": "The Palladium Trophy"
+ },
+ "middle-tennessee|western-kentucky": {
+  "name": "100 Miles of Hate"
+ },
+ "minnesota|nebraska": {
+  "trophy": "$5 Bits of Broken Chair Trophy"
+ },
+ "minnesota|penn-state": {
+  "trophy": "Governor's Victory Bell"
+ },
+ "minnesota|wisconsin": {
+  "trophy": "Paul Bunyan's Axe"
+ },
+ "mississippi-state|ole-miss": {
+  "name": "Egg Bowl",
+  "aka": [
+   "Battle for the Golden Egg"
+  ],
+  "trophy": "Golden Egg Trophy"
+ },
+ "missouri|nebraska": {
+  "trophy": "Victory Bell"
+ },
+ "missouri|oklahoma": {
+  "trophy": "Tiger–Sooner Peace Pipe"
+ },
+ "navy|notre-dame": {
+  "trophy": "Rip Miller Trophy"
+ },
+ "navy|smu": {
+  "trophy": "Gansz Trophy"
+ },
+ "nebraska|wisconsin": {
+  "trophy": "Freedom Trophy"
+ },
+ "nevada|unlv": {
+  "name": "Battle for Nevada",
+  "trophy": "Fremont Cannon"
+ },
+ "new-mexico-state|utep": {
+  "name": "Battle of I-10",
+  "trophy": "Silver Spade"
+ },
+ "new-mexico|new-mexico-state": {
+  "name": "Rio Grande Rivalry",
+  "aka": [
+   "Battle of I-25"
+  ],
+  "trophy": "The Roaster"
+ },
+ "north-carolina|south-carolina": {
+  "name": "Battle of the Carolinas"
+ },
+ "north-carolina|virginia": {
+  "name": "South's Oldest Rivalry"
+ },
+ "north-texas|smu": {
+  "name": "Safeway Bowl"
+ },
+ "notre-dame|purdue": {
+  "name": "Battle for the Shillelagh Trophy",
+  "trophy": "Shillelagh Trophy"
+ },
+ "notre-dame|stanford": {
+  "trophy": "Legends Trophy"
+ },
+ "notre-dame|usc": {
+  "trophy": "Jeweled Shillelagh"
+ },
+ "oklahoma-state|tulsa": {
+  "name": "Turnpike Classic"
+ },
+ "oklahoma|oklahoma-state": {
+  "name": "Bedlam Series",
+  "trophy": "Bedlam Bell"
+ },
+ "oklahoma|texas": {
+  "name": "Red River Rivalry",
+  "aka": [
+   "Red River Shootout",
+   "Red River Showdown"
+  ],
+  "trophy": "Golden Hat"
+ },
+ "ole-miss|vanderbilt": {
+  "name": "Khaki Bowl"
+ },
+ "oregon-state|washington-state": {
+  "trophy": "No Name Trophy"
+ },
+ "oregon|oregon-state": {
+  "name": "Civil War",
+  "trophy": "Platypus Trophy"
+ },
+ "penn-state|pittsburgh": {
+  "name": "Keystone Classic"
+ },
+ "pittsburgh|west-virginia": {
+  "name": "Backyard Brawl"
+ },
+ "rice|smu": {
+  "trophy": "Mayor's Cup"
+ },
+ "san-jose-state|stanford": {
+  "name": "Bill Walsh Legacy Game"
+ },
+ "smu|tcu": {
+  "name": "Battle for the Iron Skillet",
+  "trophy": "Iron Skillet"
+ },
+ "south-alabama|troy": {
+  "name": "Battle for the Belt",
+  "trophy": "The Belt"
+ },
+ "south-florida|ucf": {
+  "name": "War on I–4",
+  "trophy": "War on I–4 Trophy"
+ },
+ "southern-miss|tulane": {
+  "name": "Battle for the Bell",
+  "trophy": "The Bell"
+ },
+ "syracuse|west-virginia": {
+  "trophy": "Ben Schwartzwalder Trophy"
+ },
+ "tcu|texas-tech": {
+  "name": "West Texas Championship – Battle for the Saddle Trophy",
+  "trophy": "Saddle Trophy"
+ },
+ "texas-state|utsa": {
+  "name": "I-35 Rivalry"
+ },
+ "texas|texas-am": {
+  "name": "Lone Star Showdown"
+ },
+ "texas|texas-tech": {
+  "trophy": "Chancellor's Spurs"
+ },
+ "ucla|usc": {
+  "trophy": "Victory Bell"
+ },
+ "uconn|umass": {
+  "trophy": "Southwick Jug"
+ },
+ "utah-state|wyoming": {
+  "name": "Bridger's Battle",
+  "trophy": "Bridger Rifle"
+ },
+ "utah|utah-state": {
+  "name": "Battle of the Brothers"
+ },
+ "virginia-tech|west-virginia": {
+  "trophy": "Black Diamond Trophy"
+ },
+ "virginia|virginia-tech": {
+  "trophy": "Commonwealth Cup"
+ },
+ "washington|washington-state": {
+  "name": "Apple Cup",
+  "trophy": "Apple Cup Trophy"
+ }
+}

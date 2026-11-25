@@ -41,7 +41,8 @@ const { frontClaim, nextWords, frontHeading } = await vite.ssrLoadModule('/src/c
 const { AS_SLUGS, asPath, asH1, asTitle, asDescription, asLead } = await vite.ssrLoadModule('/src/lib/asTeam.ts')
 const { DEFAULT_CHIPS } = await vite.ssrLoadModule('/src/lib/definition.ts')
 const { seriesOf, seriesOpponents, SERIES_MIN } = await vite.ssrLoadModule('/src/lib/series.ts')
-const { seriesPath, seriesH1, seriesTitle, seriesLead, seriesDescription } = await vite.ssrLoadModule('/src/lib/seriesWords.ts')
+const { seriesPath, seriesH1, seriesTitle, seriesLead, seriesDescription, seriesKicker } = await vite.ssrLoadModule('/src/lib/seriesWords.ts')
+const { rivalryOf } = await vite.ssrLoadModule('/src/lib/rivalry.ts')
 const { claim } = await vite.ssrLoadModule('/src/lib/sentence.ts')
 const { mineRaw, mineCrowns, mineBroken, encodeMined } = await vite.ssrLoadModule('/src/lib/crowns.ts')
 const { encodeCrowns, decodeCrowns } = await vite.ssrLoadModule('/src/lib/crownsFile.ts')
@@ -725,8 +726,10 @@ const llmsSeries = [] // each series once, from the side that leads it, for llms
       const url = `${SITE}${seriesPath(t.id, o.id)}`
       const lead = seriesLead(t.name, o.name, s.rec, s.games.length, s.since, s.now, s.games[s.games.length - 1])
       const h1 = seriesH1(t.name, o.name)
-      const title = `${seriesTitle(t.name, o.name, s.rec, s.since)} · ${config.title}`
-      const description = seriesDescription(lead, t.name, o.name)
+      // what the rivalry is called, "Iron Bowl": in the title, the description and the llms.txt line
+      const rivalry = rivalryOf(t.id, o.id), kicker = seriesKicker(rivalry)
+      const title = `${seriesTitle(t.name, o.name, s.rec, s.since, rivalry)} · ${config.title}`
+      const description = seriesDescription(lead, t.name, o.name, rivalry)
       const { html } = page({
         initial: { series: { ti, oi } },
         url, title, description,
@@ -744,7 +747,7 @@ const llmsSeries = [] // each series once, from the side that leads it, for llms
       fs.mkdirSync(dir_, { recursive: true })
       fs.writeFileSync(path.join(dir_, 'index.html'), html)
       urls.push(url)
-      if (s.rec[0] > s.rec[1] || (s.rec[0] === s.rec[1] && t.name < o.name)) llmsSeries.push({ h1, url, lead })
+      if (s.rec[0] > s.rec[1] || (s.rec[0] === s.rec[1] && t.name < o.name)) llmsSeries.push({ h1: kicker ? `${h1} (${kicker})` : h1, url, lead })
       n++
     }
   }
