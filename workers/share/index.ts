@@ -3,8 +3,7 @@
 // one HTML for every query string; this is the piece that makes 24 million
 // definitions each read as their own page.
 //
-//   <head> rewrite  a definition board (?c=...&dir=...) or a matchup
-//                   (?vs=...) gets its own title, description and og tags,
+//   <head> rewrite  a definition board (?c=...&dir=...) gets its own title, description and og tags,
 //                   worded by src/lib/shareWords.ts (pure) plus
 //                   dist/share/meta.json, published by the prerender.
 //   /games/<season>/..., /breakers/<season>/...
@@ -16,8 +15,10 @@
 //                   from the season file (dist/games/<season>.json); a
 //                   prerendered page passes through with its card.
 //   /game/<date>/<teams>/
-//                   a running-season game is prerendered and passes through
-//                   with its card. An older game has no file and no head
+//                   a running-season game is prerendered; its card.json has
+//                   both teams and the streak on the line or the final result.
+//                   An old /team/<id>/?vs= link redirects to the scheduled game.
+//                   An older game has no file and no head
 //                   here: the origin's 404 (the app shell, which still opens
 //                   the game in a browser) passes through untouched. Wording
 //                   one took the whole model, 300-800 ms of CPU on a cold
@@ -44,11 +45,11 @@ import { dirWord, yy, siteWord, monthDay } from '../../src/lib/format.ts';
 import { parseDir } from '../../src/lib/outcome.ts';
 import { BREAK, breakCat, breakPoints, rankOrder } from '../../src/lib/breakScore.ts';
 import { isTrivia } from '../../src/lib/trivia.ts';
-import { renderCard, renderSeriesCard } from './card.ts';
+import { renderCard, renderGameCard, renderSeriesCard } from './card.ts';
 import { createSeries } from '../../src/lib/seriesCore.ts';
 import { seriesLead } from '../../src/lib/seriesWords.ts';
 import early from '../../src/data/series-early.json';
-import type { CardRow } from './card.ts';
+import type { CardRow, GameCard } from './card.ts';
 
 // Set per request from the deploy's vars: `pnpm run worker:dev` points it at a
 // local vite preview (ORIGIN) and silences the analytics (NO_REPORT); the
@@ -140,7 +141,7 @@ const urlProps = (url: URL) => {
 };
 
 /** Bump on any change to what the card draws or how a URL reads; it keys the edge cache. */
-const CARD_VERSION = '2026-11-21b';
+const CARD_VERSION = '2026-11-26';
 
 const edge = (ttl: number) => ({ cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': ttl, '400-599': 30 } } }) as RequestInit;
 // a fresh cache key each UTC day: GitHub Pages ignores query strings, and a
@@ -183,7 +184,7 @@ interface WeeklyRow { count: string; team: string; bad: boolean; claim: string; 
 /** `total` is every row the digest holds (list and more), what the card's rows are the top of. */
 interface WeeklyCard { wk: number; lo: number; hi: number; ofNote?: number; total?: number; rows: WeeklyRow[] }
 interface BreakerCard { season: number; name: string; n: number; rank: number; rows: WeeklyRow[] }
-interface Weekly { builtAt: string; broken: Record<string, WeeklyCard>; atRisk: WeeklyCard | null; front?: { heading?: string; on: number; rows: WeeklyRow[] }; breakers?: { season: number; teams?: number; rows: WeeklyRow[] }; breaker?: Record<string, BreakerCard> }
+interface Weekly { builtAt: string; broken: Record<string, WeeklyCard>; atRisk: WeeklyCard | null; front?: { heading?: string; on: number; rows: WeeklyRow[] }; breakers?: { season: number; teams?: number; rows: WeeklyRow[] }; breaker?: Record<string, BreakerCard>; matchups?: Record<string, Record<string, string>> }
 const fmtN = (n: number) => n.toLocaleString('en-US');
 /** "+134 more broken", or nothing when the rows are all there is. */
 const moreLine = (total: number | undefined, shown: number, word: string) => (total != null && total > shown ? `+${fmtN(total - shown)} more ${word}` : null);
@@ -475,16 +476,32 @@ const ledeOf = (r: GameRowWords) => (r.everLen != null && r.len >= r.everLen
   ? ((r.everN ?? 1) > 1 ? 'now tied for the all-time longest' : 'now the all-time longest streak')
   : (r.tied ?? 1) > 1 ? 'was tied for the longest active streak' : 'was the longest active streak');
 
-/** A game card: the streaks the game ended and the leaders it made, from the season file. */
-async function gameCard(key: string): Promise<Response> {
-  const m = await loadModel();
-  const g = gameFromShare(`/game/${key}/`, await loadMeta());
+/** One small file from the same build as the game's head. The PNG and its inputs both change cache keys on a final. */
+async function gameCard(key: string, rev: string | null): Promise<Response> {
+  if (!/^\d{4}-\d\d-\d\d\/[a-z0-9:-]+-(?:at|vs)-[a-z0-9:-]+$/.test(key)) throw new Error('invalid game key');
+  const stamp = rev && /^[0-9a-f]{12}$/.test(rev) ? rev : dayKey();
+  const res = await fetch(`${ORIGIN}${BASE}/game/${key}/card.json?v=${CARD_VERSION}&rev=${stamp}`, { ...edge(3600), headers: { accept: 'application/json' } });
+  if (res.ok) {
+    const c = await res.json() as GameCard;
+    const [away, home] = await Promise.all([logoUri(c.away.espn), logoUri(c.home.espn)]);
+    return buffered(renderGameCard(c, away, home));
+  }
+  await res.body?.cancel();
+  if (res.status !== 404) throw new Error(`game card data ${res.status}`);
+  // An image shared in a previous season still works after its prerendered page is gone.
+  return pastGameCard(key);
+}
+
+async function pastGameCard(key: string): Promise<Response> {
+  const meta = await loadMeta();
+  const g = gameFromShare(`/game/${key}/`, meta);
   if (!g) throw new Error(`no game at ${key}`);
+  const m = await loadModel();
+  const score = gameScore(g, m);
+  if (!score) throw new Error(`no result for ${key}`);
   const rows = await gameRows(key, g.date);
   const ended = rows.filter((r) => !r.leader).length;
   const byId = new Map(m.teams.map((t) => [t.id, t]));
-  const score = gameScore(g, m);
-  const meta = await loadMeta();
   const cards: CardRow[] = [];
   const shown = rows.slice(0, 7);
   for (const r of shown) {
@@ -498,8 +515,8 @@ async function gameCard(key: string): Promise<Response> {
   }
   const away = teamName(meta, g.away) ?? g.away, home = teamName(meta, g.home) ?? g.home;
   const res = renderCard({
-    heading: score ? `${score.home > score.away ? `${home} ${score.home}, ${away} ${score.away}` : `${away} ${score.away}, ${home} ${score.home}`}` : `${away} ${g.neutral ? 'vs' : 'at'} ${home}`,
-    words: `${g.date} · ${ended ? `${fmtN(ended)} streak${ended === 1 ? '' : 's'} broken` : 'what it put on the line'}`,
+    heading: score.home > score.away ? `${home} ${score.home}, ${away} ${score.away}` : `${away} ${score.away}, ${home} ${score.home}`,
+    words: `${g.date} · ${fmtN(ended)} streak${ended === 1 ? '' : 's'} broken`,
     rows: cards,
     more: moreLine(ended, shown.filter((r) => !r.leader).length, 'broken'),
     dense: true,
@@ -649,7 +666,7 @@ export default {
           : series && /^[a-z0-9-]+$/.test(series) && /^[a-z0-9-]+$/.test(url.searchParams.get('vs') ?? '')
           ? await seriesCard(series, url.searchParams.get('vs')!)
           : game
-          ? await gameCard(game)
+          ? await gameCard(game, url.searchParams.get('rev'))
           : breakers
             ? await breakerCard(breaker, breakSe)
             : week != null && /^\d{1,2}$/.test(week)
@@ -669,9 +686,19 @@ export default {
     // worker and lands on GitHub Pages (and lets `wrangler dev` hit the live site).
     let res = await fetch(new Request(`${ORIGIN}${url.pathname}${url.search}`, request));
     try {
+      // A game's head is complete, even with a board or tracking param. An older game's 404 passes through too.
+      if (url.pathname.startsWith(`${BASE}/game/`)) return res;
+      const matchup = url.searchParams.has('vs') && /\/team\/([a-z0-9-]+)\/?$/.exec(url.pathname);
+      if (matchup && res.ok && (request.method === 'GET' || request.method === 'HEAD')) {
+        const games = (await loadWeekly()).matchups?.[matchup[1]];
+        const vs = url.searchParams.get('vs')!;
+        const key = games && (Object.hasOwn(games, vs) ? games[vs] : games.next);
+        if (!key) return res; // no scheduled game: the app shows the team page
+        if (request.method === 'GET') report(env, ctx, request, 'share unfurl', urlProps(url));
+        await res.body?.cancel();
+        return Response.redirect(`${url.origin}${BASE}/game/${key}/`, 302);
+      }
       if (request.method !== 'GET') return res;
-      // a game the build didn't prerender (any before the running season): the origin's 404, as it came
-      if (res.status === 404 && /\/game\//.test(url.pathname)) return res;
       const meta = await loadMeta();
       // a past season's schedule the prerender didn't write (every season since 1936 has pages; this is the fallback)
       const pastSeason = /\/games\/(\d{4})(?:\/week\/(\d{1,2}))?\/?$/.exec(url.pathname);

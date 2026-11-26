@@ -1,4 +1,4 @@
-// The share text for a board or matchup URL, built without the model: the
+// The share text for a board URL, built without the model: the
 // Cloudflare worker (workers/share) rewrites <head> per definition, and it
 // can't carry the 3.8MB payload, so the words come from the chip catalog
 // (pure) plus a small table file the prerender publishes
@@ -190,23 +190,11 @@ export function boardQuery(pathname: string, q: URLSearchParams): URLSearchParam
 }
 
 export function shareText(pathname: string, q: URLSearchParams, meta: ShareMeta): ShareText | null {
-  // a matchup: /team/<id>/?vs=<id>|next
-  const team = /\/team\/([a-z0-9-]+)\/?$/.exec(pathname)?.[1];
-  if (team) {
-    const vs = q.get('vs');
-    if (!vs || !meta.teams[team]) return null;
-    const name = meta.teams[team];
-    const opp = vs === 'next' ? null : meta.teams[vs];
-    if (vs !== 'next' && !opp) return null;
-    const title = opp ? `${name} vs ${opp} · ${meta.site}` : `${name}’s next game · ${meta.site}`;
-    return { title, description: `Every streak either side puts on the line in the game, with the line and both teams’ records.` };
-  }
-
   // a team's by-opponent page (asTeam.ts) is prerendered with its own head; a column open on one (?t=) is worded from its definition
   const asPage = asFromPath(pathname);
   if (asPage && (!meta.teams[asPage.id] || !q.has('t'))) return null;
   // the board: only its base path, and only when the URL says something
-  if (!asPage && (!/\/$/.test(pathname) || /\/(team|games)\//.test(pathname) || /\/games\/?$/.test(pathname))) return null;
+  if (!asPage && (!/\/$/.test(pathname) || /\/(team|games?)\//.test(pathname) || /\/games\/?$/.test(pathname))) return null;
   // a named definition's page (landing.ts) is prerendered with its own head; a panel open on it reads from its definition
   const landing = landingFromPath(pathname);
   if (landing && !['t', 'run', 'week'].some((k) => q.has(k))) return null;

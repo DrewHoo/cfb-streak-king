@@ -89,12 +89,8 @@ describe('shareWords', () => {
     expect(shareText(BASE, q('dir=W0'), meta)!.title).toMatch(/all-time winning streaks/);
   });
 
-  test('a matchup names both sides; the next game stands in for an unknown one', () => {
-    expect(shareText(BASE + 'team/alabama/', q('vs=mississippi-state'), meta)!.title)
-      .toBe('Alabama vs Mississippi State · College Football Streak King');
-    expect(shareText(BASE + 'team/alabama/', q('vs=next'), meta)!.title)
-      .toBe('Alabama’s next game · College Football Streak King');
-    expect(shareText(BASE + 'team/alabama/', q('vs=not-a-team'), meta)).toBeNull();
+  test('a board query on a game link cannot replace the game’s own head', () => {
+    expect(shareText(BASE + 'game/2026-11-28/auburn-at-alabama/', q('t=auburn'), meta)).toBeNull();
   });
 });
 

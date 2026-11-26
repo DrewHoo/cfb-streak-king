@@ -12,6 +12,7 @@ import { renderToString } from 'react-dom/server'
 import React from 'react'
 import fs from 'node:fs'
 import path from 'node:path'
+import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import config from '../site.config.js'
 import pkg from '../package.json' with { type: 'json' }
@@ -51,14 +52,14 @@ const { completedWeeks, brokenClaim, everText, brokenDigest, listBroken } = awai
 const { listCrowns, simpleRuns, standingCount } = await vite.ssrLoadModule('/src/lib/list.ts')
 const { atRiskWeek } = await vite.ssrLoadModule('/src/lib/atRisk.ts')
 const { listLeaders } = await vite.ssrLoadModule('/src/lib/seasonFile.ts')
-const { scheduledGames, rankText } = await vite.ssrLoadModule('/src/lib/team.ts')
+const { scheduledGames, rankText, lineText } = await vite.ssrLoadModule('/src/lib/team.ts')
 const { buildDigests, encodeDigests, decodeDigests } = await vite.ssrLoadModule('/src/lib/digests.ts')
 const { buildSeasons } = await vite.ssrLoadModule('/src/lib/seasons.ts')
 const { encodeSeason, decodeSeason } = await vite.ssrLoadModule('/src/lib/seasonFile.ts')
 const { breakersFromSeason, encodeBreakers, decodeBreakers, breakersSlice, breakRanking, breakRows, listBreaks } = await vite.ssrLoadModule('/src/lib/breakers.ts')
 const { seasonWeeks, keyString, gamePath, isoDate, scoreOf, slateWeek } = await vite.ssrLoadModule('/src/lib/game.ts')
 const { chipLabel } = await vite.ssrLoadModule('/src/lib/minedChips.ts')
-const { dirWord, marginWords, siteWord, spreadText, monthDay } = await vite.ssrLoadModule('/src/lib/format.ts')
+const { dirWord, gamesWord, marginWords, siteWord, spreadText, monthDay } = await vite.ssrLoadModule('/src/lib/format.ts')
 const { baseDir } = await vite.ssrLoadModule('/src/lib/outcome.ts')
 const { LANDINGS, leadSentence, leadRows } = await vite.ssrLoadModule('/src/lib/landing.ts')
 const { landingView } = await vite.ssrLoadModule('/src/lib/url.ts')
@@ -118,7 +119,7 @@ function page({ initial, body, url, title, description, image, imageAlt, jsonLd,
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${image}" />
+    <meta property="og:image" content="${esc(image)}" />
     <meta property="og:image:width" content="${imageSize(image)[0]}" />
     <meta property="og:image:height" content="${imageSize(image)[1]}" />
     <meta property="og:image:alt" content="${esc(imageAlt)}" />
@@ -126,7 +127,7 @@ function page({ initial, body, url, title, description, image, imageAlt, jsonLd,
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(title)}" />
     <meta name="twitter:description" content="${esc(description)}" />
-    <meta name="twitter:image" content="${image}" />
+    <meta name="twitter:image" content="${esc(image)}" />
 
     <!-- Cross-site chrome served by the index site: back bar, comments, analytics. -->
     <script src="${ORIGIN}/embed/back-bar.js" data-section="sports" data-read-next="cfb" async></script>
@@ -460,7 +461,18 @@ console.log(`prerendered ${weekUrls.length} week pages under dist/games/week/`)
 // (dist/404.html, below) as a 404, and the share worker lets that through ---
 const gameUrls = []
 {
-  const PAST_ENDED = { W: 'had won', L: 'had lost', C: 'had covered', N: 'had missed' }
+  // The old /team/<id>/?vs= links open a scheduled meeting, else that team's next game (url.ts).
+  weekly.matchups = {}
+  for (const g of scheduledGames()) {
+    const k = keyString(g)
+    for (const { ti, row } of g.sides) {
+      const byOpp = weekly.matchups[teams[ti].id] ??= {}
+      byOpp.next ??= k
+      if (fbsNow.has(row.oppIdx)) byOpp[teams[row.oppIdx].id] ??= k
+    }
+  }
+  const side = (ti) => ({ name: teams[ti].name, espn: teams[ti].espn ?? null })
+  const numberOf = (n, word) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`
   let n = 0
   for (const week of currentWeeks) {
     for (const item of week.games) {
@@ -469,37 +481,58 @@ const gameUrls = []
       const slice = seasonSlice(P.currentSeason, [ks])
       const raw = slice.rows.games.get(ks) ?? { ended: [], leaders: [] }
       // the game's rows as the page lists them (the list rule, shipped knobs)
-      const rows = { ended: listBroken(raw.ended), leaders: listLeaders(raw.leaders) }
+      const ended = listBroken(raw.ended).filter((r) => !r.subStreak)
+      const leaders = listLeaders(raw.leaders).filter((r) => !r.subStreak)
       const away = teams[key.away].name, home = teams[key.home].name
       const at = key.neutral ? 'vs' : 'at'
       const url = `${SITE}${gamePath(key)}`
-      let title, description
       const when = dateOf(key.ep)
+      const matchup = `${away} ${at} ${home}`
+      const card = {
+        away: side(key.away), home: side(key.home), neutral: key.neutral,
+        when, rivalry: rivalryOf(teams[key.away].id, teams[key.home].id)?.name ?? null,
+        score: null, line: null, label: '', claim: null, detail: null,
+      }
+      let title, description, imageAlt
       if (item.played) {
-        const [hs, as] = scoreOf(item.played)
+        card.score = scoreOf(item.played)
+        const [hs, as] = card.score
         const winner = hs > as ? `${home} ${hs}, ${away} ${as}` : as > hs ? `${away} ${as}, ${home} ${hs}` : `${away} ${as}, ${home} ${hs} (tie)`
         title = `${winner} (${when}) · ${config.title}`
-        const top = rows.ended.slice(0, 3).map((b) => `${teams[b.ti].name} ${PAST_ENDED[baseDir(b.dir)]} ${b.len}${b.unsure ? '†' : ''} straight${marginWords(b.dir)}${b.chips.length ? ` ${wordsOf(b.chips)}` : ''}`)
-        const leaders = rows.leaders.slice(0, 2).map((l) => `${teams[l.ti].name} now leads: ${l.len} straight${marginWords(l.dir)}${l.chips.length ? ` ${wordsOf(l.chips)}` : ''}`)
-        description = [...top, ...leaders].length
-          ? `${[...top, ...leaders].join('. ')}. Every streak this college football game ended, and every field it handed a new leader.`
-          : `${away} ${at} ${home}, ${when}: no streak that led its field ended in this college football game.`
+        const claims = [
+          ...ended.slice(0, 3).map(brokenClaim),
+          ...leaders.slice(0, 2).map((l) => `${teams[l.ti].name} took the lead with ${l.len}${l.unsure ? '†' : ''} straight ${gamesWord(l.dir, l.len)}${l.chips.length ? ` ${wordsOf(l.chips)}` : ''}`),
+        ]
+        card.label = `${numberOf(ended.length, 'streak')} broken${leaders.length ? ` · ${numberOf(leaders.length, 'new leader')}` : ''}`
+        card.claim = claims[0] ?? null
+        card.detail = ended.length > 1 ? `+${numberOf(ended.length - 1, 'more broken streak')}` : !ended.length && leaders.length > 1 ? `+${numberOf(leaders.length - 1, 'more new leader')}` : null
+        description = claims.length
+          ? `${claims.join('. ')}. Every streak this college football game ended, and every field it handed a new leader.`
+          : `${matchup}, ${when}: no streak that led its field ended in this college football game.`
+        imageAlt = `Final: ${winner}. ${card.label}.`
       } else {
         const g = item.scheduled
-        title = `${away} ${at} ${home}, ${when}: streaks on the line · ${config.title}`
+        title = `${matchup}, ${when}: streaks on the line · ${config.title}`
         const top = digests.onLine[g.i]
-        description = top
-          ? `${teams[top.ti].name} ${PRESENT[baseDir(top.s.dir)]} ${top.s.len}${top.s.unsure ? '†' : ''} straight${marginWords(top.s.dir)}${top.s.chips.length ? ` ${wordsOf(top.s.chips)}` : ''}. Every streak on the line when ${away} play${key.neutral ? '' : ' at'} ${home}, ${when}.`
-          : `Every streak on the line when ${away} play ${at} ${home}, ${when}.`
+        const line = lineText(g)
+        card.line = line && `${line} · line as of ${monthDay(builtEpochDay)}`
+        card.label = `${numberOf(top?.n ?? 0, 'streak')} on the line`
+        card.claim = top ? frontClaim(top.ti, top.s) : null
+        card.detail = top ? `Since ${top.s.since}${top.n > 1 ? ` · +${top.n - 1} more on the line` : ''}` : null
+        description = `${card.claim ? `${card.claim}. ` : ''}Every streak on the line for ${matchup}, ${when}.`
+        imageAlt = `${matchup}, ${when}: ${card.label}.`
       }
+      // Give unfurlers a fresh image URL when the line, streak or final changes.
+      const cardJson = JSON.stringify(card)
+      const rev = createHash('sha256').update(cardJson).digest('hex').slice(0, 12)
       const { html } = page({
         initial: { game: key, seasonRows: slice.rows },
         season: slice.file,
         url,
         title,
         description,
-        image: `${SITE}share/og.png?game=${encodeURIComponent(ks)}`,
-        imageAlt: `${away} ${at} ${home}: the streaks it ended, on a dark leaderboard.`,
+        image: `${SITE}share/og.png?game=${encodeURIComponent(ks)}&rev=${rev}`,
+        imageAlt: `${imageAlt}${card.claim ? ` ${card.claim}.` : ''}`,
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [webPage(url, title, description), breadcrumb([[config.domain, `${ORIGIN}/`], [config.title, SITE], ['Games', `${SITE}games/`], [`${away} ${at} ${home}`, url]]), sportsEvent(key, url, item.played)],
@@ -508,6 +541,7 @@ const gameUrls = []
       const dir = path.join(ROOT, 'dist', gamePath(key))
       fs.mkdirSync(dir, { recursive: true })
       fs.writeFileSync(path.join(dir, 'index.html'), html)
+      fs.writeFileSync(path.join(dir, 'card.json'), cardJson)
       gameUrls.push(url)
       n++
     }
@@ -946,6 +980,7 @@ ${items}
     ['crowns/&lt;team&gt;.json, crowns/&lt;team&gt;.all.json', `Every streak a team leads: its longest active runs (<code>.json</code>) and its longest ever (<code>.all.json</code>) under every definition of up to four conditions, each with its rank, the size of the field and the longest other run. One pair per current FBS team (${teamIds.length}). Format: <code>src/lib/crownsFile.ts</code>.`, [`${SITE}crowns/${ex}.json`, `${SITE}crowns/${ex}.all.json`]],
     [`breakers/${SEASON}.json`, 'The season\'s streak-breakers: every streak a team ended by beating its owner, whose it was, and the ranking they make. Format: <code>src/lib/breakers.ts</code>.', [`${SITE}breakers/${SEASON}.json`]],
     ['share/weekly.json', 'The rows the share cards draw: this week\'s broken and at-risk streaks and the breakers, with totals.', [`${SITE}share/weekly.json`]],
+    ['game/&lt;date&gt;/&lt;matchup&gt;/card.json', 'The teams, score or line, and featured streak on a running-season game’s share image.', gameUrls.slice(0, 1).map((u) => `${u}card.json`)],
   ]
   const chevron = '<svg viewBox="0 0 8 12" width="7" height="11" aria-hidden="true"><path d="M7 1 2 6l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
   const bar = `<div class="tpg-bar"><a class="crumb" href="${SITE}">${chevron} Streak King</a></div>`
