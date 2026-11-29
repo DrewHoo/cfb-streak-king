@@ -4,7 +4,7 @@
 import { describe, expect, test } from 'vitest';
 import type { Payload, Team } from './types.ts';
 import { createModel } from './createModel.ts';
-import { NO_HOUR, NO_LINE, RANK_UNKNOWN, UNKNOWN, PRESENT } from './schema.ts';
+import { FLAG, NO_HOUR, NO_LINE, RANK_UNKNOWN, UNKNOWN, PRESENT } from './schema.ts';
 
 const epOf = (iso: string) => Math.floor(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
 
@@ -124,4 +124,24 @@ describe('openers and finales', () => {
     const g = createModel(P).gamesOf(0);
     expect(g.map((x) => [!!x.opener, !!x.finale])).toEqual([[true, false], [false, false], [false, true]]);
   });
+});
+
+test.each([FLAG.post, FLAG.conferenceTitle])('a bowl loss does not break a regular-season streak; a scheduled championship or bowl (flag %i) cannot end it', (flag) => {
+  const P = payload([team('a'), team('b')], [
+    { date: '1959-12-05', home: 0, away: 1, hs: 14, as: 7 },
+    { date: '1959-12-19', home: 0, away: 1, hs: 7, as: 14 },
+    { date: '1960-09-10', home: 0, away: 1, hs: 21, as: 0 },
+  ]);
+  P.games.fl = [FLAG.conf | FLAG.neutral, FLAG.post | FLAG.neutral, 0];
+  const bowlDay = epOf('1960-12-17');
+  P.upcoming = { ep: [bowlDay], hi: [0], ai: [1], fl: [flag], hr: [0], ar: [0], hh: [NO_HOUR], rv: [0], wk: [1], vs: [0] };
+  const m = createModel(P);
+  const regular = [{ key: 'regularseason' }];
+  const today = bowlDay - 3;
+  expect(m.activeBoard([], 'W', today)[0]).toMatchObject({ ti: 0, s: { len: 1 }, onTheLine: true });
+  expect(m.activeBoard(regular, 'W', today)[0]).toMatchObject({ ti: 0, s: { len: 2 }, next: null, onTheLine: false });
+  expect(m.allTimeBoard(regular, 'W', today).map((r) => [r.ti, r.s.len])).toEqual([[0, 2]]);
+  expect(m.gamesOf(0).at(-1)?.finale).toBe(true);
+  expect(m.nextGame(0, [{ key: 'finale' }])).toBeNull();
+  expect(m.nextGame(0, [{ key: 'postseason' }])?.next.ep ?? null).toBe(flag === FLAG.post ? bowlDay : null);
 });

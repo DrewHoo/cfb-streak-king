@@ -117,6 +117,7 @@ export const CHIPS: Chip[] = [
   pre({ key: 'month', label: 'in [month]', group: 'calendar', param: 'month', test: (x, p) => x.month === p }),
   pre({ key: 'opener', label: 'season opener', group: 'calendar', test: (x) => !!x.opener }),
   pre({ key: 'finale', label: 'regular-season finale', group: 'calendar', test: (x) => !!x.finale }),
+  pre({ key: 'regularseason', label: 'regular season only', group: 'calendar', exclusive: true, test: (x) => x.regularSeason }),
   pre({ key: 'postseason', label: 'bowl or playoff game', group: 'calendar', exclusive: true, test: (x) => x.post }),
   // the previous game can still be unplayed when a scheduled game is decided
   post({ key: 'afterloss', label: 'after a loss', group: 'context', exclusive: true, test: (x) => x.prevR === 'L' }),

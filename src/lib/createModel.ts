@@ -108,6 +108,7 @@ export function createModel(P: Payload) {
       home,
       neutral: !!(cols.fl[i] & FLAG.neutral),
       conf: !!(cols.fl[i] & FLAG.conf),
+      regularSeason: !(cols.fl[i] & (FLAG.post | FLAG.conferenceTitle)),
       post: !!(cols.fl[i] & FLAG.post),
       oppIdx,
       oppRank: rank(home ? cols.ar[i] : cols.hr[i]),
@@ -173,22 +174,10 @@ export function createModel(P: Payload) {
     list.sort((a, b) => a.ep - b.ep);
     // context fields need the team's own timeline
     let prev: GameRow | null = null;
-    const bySeason = new Map<number, { first: GameRow; last: GameRow }>();
     for (const game of list) {
       game.prevR = prev && prev.se >= game.se - 1 ? prev.r : null;
       game.rest = prev ? game.ep - prev.ep : null;
       prev = game;
-      if (!game.post) {
-        const s = bySeason.get(game.se) ?? { first: game, last: game };
-        if (game.ep < s.first.ep) s.first = game;
-        if (game.ep > s.last.ep) s.last = game;
-        bySeason.set(game.se, s);
-      }
-    }
-    for (const [se, s] of bySeason) {
-      s.first.opener = true;
-      // a finale in the running season isn't known until the season ends
-      if (se < P.currentSeason) s.last.finale = true;
     }
   }
   const gamesOf = (ti: number): GameRow[] => byTeam.get(ti) ?? [];
@@ -217,14 +206,21 @@ export function createModel(P: Payload) {
     }
   }
   for (const arr of upcomingByTeam.values()) arr.sort((a, b) => a.ep - b.ep);
-  // openers and finales among scheduled games
-  for (const [ti, arr] of upcomingByTeam) {
-    const played = gamesOf(ti).filter((x) => x.se === P.currentSeason);
-    if (!played.length && arr.length) arr[0].opener = true;
-    const regs = arr.filter((x) => !x.post);
-    if (regs.length) regs[regs.length - 1].finale = true;
-  }
   const upcomingOf = (ti: number): UpcomingRow[] => upcomingByTeam.get(ti) ?? [];
+  // A team's last regular-season game can already be final with its title game still ahead.
+  for (const [ti, played] of byTeam) {
+    const bySeason = new Map<number, { first: GameContext; last: GameContext }>();
+    for (const g of [...played, ...upcomingOf(ti)]) {
+      if (!g.regularSeason) continue;
+      const ends = bySeason.get(g.se);
+      if (!ends) bySeason.set(g.se, { first: g, last: g });
+      else {
+        if (g.ep < ends.first.ep) ends.first = g;
+        if (g.ep > ends.last.ep) ends.last = g;
+      }
+    }
+    for (const { first, last } of bySeason.values()) { first.opener = true; last.finale = true; }
+  }
 
   // --- evaluating a definition ---
   function makeFilter(active: ChipRef[]) {

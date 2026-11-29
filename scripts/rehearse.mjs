@@ -14,10 +14,8 @@
 // a team with a game ahead passes all autumn and fails the first push of
 // January.
 //
-// The mine reads the games and never the schedule, so `offseason` keeps the
-// payload's build time and reads the build's mine (STREAK_MINED, when
-// data/build/mined.json is this payload's). `opening` changes the games, so it
-// mines again: about four minutes on a laptop.
+// Clearing the schedule can change which played games are regular-season
+// finales. Both rehearsal payloads need their own mine.
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,7 +27,7 @@ const payload = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'data', 'paylo
 const columns = (block, keep) => Object.fromEntries(Object.entries(block).map(([k, col]) => [k, col.filter((_, i) => keep(i))]));
 
 const STATES = {
-  offseason: (p) => ({ ...p, upcoming: columns(p.upcoming, () => false) }),
+  offseason: (p) => ({ ...p, upcoming: columns(p.upcoming, () => false), builtAt: new Date(Date.parse(p.builtAt) + 1).toISOString() }),
   opening: (p) => ({
     ...p,
     games: columns(p.games, (i) => p.games.se[i] !== p.currentSeason),
@@ -46,8 +44,7 @@ if (!STATES[state]) {
 const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'streak-king-rehearse-')), 'payload.json');
 fs.writeFileSync(file, JSON.stringify(STATES[state](payload)));
 
-const mined = path.join(ROOT, 'data', 'build', 'mined.json');
-const env = { ...process.env, PAYLOAD: file, ...(fs.existsSync(mined) ? { STREAK_MINED: mined } : {}) };
+const env = { ...process.env, PAYLOAD: file, STREAK_MINED: '' };
 const run = spawnSync('pnpm', ['run', process.argv.includes('--all') ? 'test' : 'test:live'], { cwd: ROOT, env, stdio: 'inherit' });
 fs.rmSync(path.dirname(file), { recursive: true });
 process.exit(run.status ?? 1);

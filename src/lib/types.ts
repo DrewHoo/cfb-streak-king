@@ -79,6 +79,8 @@ export interface GameContext {
   home: boolean;
   neutral: boolean;
   conf: boolean;
+  regularSeason: boolean;
+  /** Bowl or playoff game. Conference title games qualify for neither condition. */
   post: boolean;
   oppIdx: number;
   /** AP rank at kickoff, 0 unranked, null when no poll was in effect. */

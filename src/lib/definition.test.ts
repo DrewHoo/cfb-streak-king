@@ -54,6 +54,13 @@ describe('editing a definition', () => {
   test('an exclusive chip replaces its group-mate', () => {
     expect(withChip([{ key: 'home' }, { key: 'ranked' }], 'road')).toEqual([{ key: 'ranked' }, { key: 'road' }]);
   });
+  test('regular season and postseason swap without losing the month or opponent rank', () => {
+    const others = [{ key: 'month', param: 12 }, { key: 'top10' }];
+    const regular = [...others, { key: 'regularseason' }];
+    const bowl = [...others, { key: 'postseason' }];
+    expect(withChip(bowl, 'regularseason')).toEqual(regular);
+    expect(withChip(regular, 'postseason')).toEqual(bowl);
+  });
   test('a non-exclusive chip stacks', () => {
     expect(withChip([{ key: 'rivalry' }], 'instate')).toEqual([{ key: 'rivalry' }, { key: 'instate' }]);
   });

@@ -2,7 +2,7 @@
 // import this file directly; Node strips the types) and the client.
 
 /** Bits of games.fl and upcoming.fl. */
-export const FLAG = { neutral: 1, conf: 2, post: 4 } as const;
+export const FLAG = { neutral: 1, conf: 2, post: 4, conferenceTitle: 8 } as const;
 
 /** games.sp / upcoming.sp / upcoming.ou: no line. Lines are stored in half-points, spreads home side. */
 export const NO_LINE = 9999;

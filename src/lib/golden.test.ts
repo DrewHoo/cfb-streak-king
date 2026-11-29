@@ -25,6 +25,13 @@ function runEndedOn(chips: ChipRef[], dir: Dir, id: string, iso: string) {
 }
 
 describe('famous streaks', () => {
+  test('Georgia’s 42 regular-season wins ended at Alabama in 2024, not in either SEC title loss', () => {
+    expect(runEndedOn([{ key: 'regularseason' }], 'W', 'georgia', '2024-09-28').s.len).toBe(42);
+    const season = gamesOf(idx('georgia')).filter((g) => g.se === 2023);
+    expect(season.filter((g) => g.finale).map((g) => teams[g.oppIdx].id)).toEqual(['georgia-tech']);
+    expect(season.filter((g) => g.post).map((g) => teams[g.oppIdx].id)).toEqual(['florida-state']);
+    expect(season.find((g) => teams[g.oppIdx].id === 'alabama')).toMatchObject({ regularSeason: false, post: false, r: 'L' });
+  });
   test('Alabama won 100 straight against unranked opponents, ended by Texas A&M on 2021-10-09', () => {
     const r = runEndedOn([{ key: 'unranked' }], 'W', 'alabama', '2021-10-09');
     expect(r.s.len).toBe(100);
@@ -96,6 +103,11 @@ describe('famous streaks', () => {
 });
 
 describe('single games the pipeline had to correct', () => {
+  test('Army–Navy was Army’s 2024 regular-season finale after it won the American title', () => {
+    const season = gamesOf(idx('army')).filter((g) => g.se === 2024);
+    expect(season.filter((g) => g.finale).map((g) => teams[g.oppIdx].id)).toEqual(['navy']);
+    expect(season.find((g) => teams[g.oppIdx].id === 'tulane')).toMatchObject({ regularSeason: false, post: false });
+  });
   test('the 2011 title game: LSU 0, Alabama 21', () => {
     const g = gamesOf(idx('lsu')).filter((x) => x.ep === epOf('2012-01-09'));
     expect(g).toHaveLength(1);

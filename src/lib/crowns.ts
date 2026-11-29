@@ -468,7 +468,7 @@ const fnv = (s: string) => {
 
 /** What a raw mine depends on: the payload's build time, the chips walked (count and a hash of their keys), the keep floor and the history depth. */
 /** The mine's row shape; bump it when a reading gains a field, so an older file re-mines. */
-export const MINE_FORMAT = 8;
+export const MINE_FORMAT = 9;
 export const MINE_STAMP = `payload ${P.builtAt} · chips ${NP.length}/${fnv(NP.map((c) => c.key).join(','))} · keep ${KEEP_FLOOR} · hist ${HIST_CHIPS} · v${MINE_FORMAT}`;
 
 export const encodeMined = (m: Mined): MinedFile => ({ stamp: MINE_STAMP, teams: m.teams, active: [...m.active], all: [...m.all], broken: [...m.broken], leaders: [...m.leaders] });

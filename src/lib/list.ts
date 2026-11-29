@@ -120,7 +120,7 @@ export type Knobs = typeof LIST;
 // trivia.ts's list, not the trivia tier.
 const TIERS: Record<Tier, string[]> = {
   brag: ['home', 'road', 'confgame', 'ranked', 'top10', 'top5', 'rivalry', 'postseason', 'night', 'dog', 'dog7', 'dog14', 'afterloss', 'vsteam', 'vsconf'],
-  plain: ['unranked', 'whileranked', 'whileunranked', 'nonconf', 'power', 'member', 'instate', 'neutral', 'away', 'fav', 'close', 'curcoach', 'newcoach', 'opener', 'finale', 'leadhalf', 'trailhalf'],
+  plain: ['unranked', 'whileranked', 'whileunranked', 'nonconf', 'power', 'member', 'instate', 'neutral', 'away', 'fav', 'close', 'curcoach', 'newcoach', 'opener', 'finale', 'regularseason', 'leadhalf', 'trailhalf'],
   trivia: ['fullmoon', 'gta', 'weekday', 'weekend', 'vsnewcoach', 'afterbye', 'afterwin', 'vscolor', 'vsmascot', 'month', 'state'],
   ingame: ['wonpos', 'lostpos', 'onescore', 'shootout', 'struggle', 'overtime'],
 };

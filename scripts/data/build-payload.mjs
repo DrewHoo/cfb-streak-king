@@ -9,7 +9,7 @@
 //   rivals:  [{ n, a, b }]           (a/b = team indices)
 //   games:   { se, ep, hi, ai, hs, as, fl, sp, hr, ar, hh, rv }  parallel arrays
 //     se season; ep epoch day (UTC) of the local game date; hi/ai team idx;
-//     hs/as final scores; fl bits: 1 neutral, 2 confGame, 4 postseason;
+//     hs/as final scores; fl bits: 1 neutral, 2 confGame, 4 bowl/playoff, 8 conference title;
 //     sp homeSpread*2 (negative = home favored) or 9999 unlined;
 //     hr/ar AP rank 1-25 at kickoff, 0 unranked; hh local start hour, 31 unknown;
 //     rv 1+rivalry idx, 0 none; ot overtime periods, -1 unknown (2001+).
@@ -20,6 +20,7 @@ import path from 'node:path';
 import { ROOT, ensureDir } from '../lib/util.mjs';
 import { display } from '../lib/names.mjs';
 import { buildStints, markInterim } from '../lib/coach.mjs';
+import { markHowellConferenceTitles } from '../lib/conferenceTitle.mjs';
 import { FIRST_SEASON } from '../lib/window.mjs';
 import { activeRun } from '../../src/lib/streaks.ts';
 import { FLAG, NO_LINE, NO_HOUR, UNKNOWN, UNRANKED, RANK_UNKNOWN } from '../../src/lib/schema.ts';
@@ -500,6 +501,7 @@ console.log(`extra games: ${extraGames.length - extraDupes} added, ${extraDupes}
 // sort all columns by epoch day
 const order = cols.ep.map((_, i) => i).sort((a, b) => cols.ep[a] - cols.ep[b] || a - b);
 for (const k of Object.keys(cols)) cols[k] = order.map((i) => cols[k][i]);
+console.log(`conference title games: ${markHowellConferenceTitles(cols, teams, jhGames, LAST_BASE_SEASON)}`);
 
 // conference intervals per team (run-length over seasons)
 const confs = [];

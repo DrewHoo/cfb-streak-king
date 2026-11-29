@@ -300,7 +300,8 @@ for (let r of rows.sort((a, b) => (a.start ?? '').localeCompare(b.start ?? '')))
   const hi = teamIdx(r.home, r.homeRaw, r.espnHome);
   const ai = teamIdx(r.away, r.awayRaw, r.espnAway);
   const fl =
-    (r.neutral ? FLAG.neutral : 0) | (r.confGameRaw ? FLAG.conf : 0) | (r.seasonType === 'postseason' ? FLAG.post : 0);
+    (r.neutral ? FLAG.neutral : 0) | (r.confGameRaw ? FLAG.conf : 0) |
+    (r.conferenceTitle ? FLAG.conferenceTitle : r.seasonType === 'postseason' ? FLAG.post : 0);
   const rv = rivalByPair.get([r.home, r.away].sort().join('|'));
   if (r.completed && Number.isFinite(r.homeScore)) {
     cols.se.push(SEASON);

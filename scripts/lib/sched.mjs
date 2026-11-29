@@ -2,6 +2,7 @@
 // parse-schedules.mjs (bulk 2002-2026) and build-current.mjs (fresh 2026).
 
 import { canon, slug } from './names.mjs';
+import { isConferenceTitle } from './conferenceTitle.mjs';
 
 export function mapScheduleRow(r) {
   const home = r.home_team && (canon(r.home_team, 'cfbfastr') ?? `x:${slug(r.home_team)}`);
@@ -22,6 +23,7 @@ export function mapScheduleRow(r) {
     season,
     week: Number(r.week),
     seasonType: r.season_type === 'postseason' ? 'postseason' : 'regular',
+    conferenceTitle: isConferenceTitle(r.notes),
     start,
     timeKnown,
     neutral: r.neutral_site === 'TRUE',

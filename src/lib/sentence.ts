@@ -94,6 +94,7 @@ export const SLOTS: Record<string, SlotRow> = {
   struggle: ['noun', 'rock fights', 'in rock fights'],
   opener: ['noun', 'season openers', 'in season openers'],
   finale: ['noun', 'regular-season finales', 'in regular-season finales'],
+  regularseason: ['when', 'in the regular season'],
   postseason: ['noun', 'bowl and playoff games', 'in bowl and playoff games'],
   curcoach: ['coach', 'under the current head coach'],
   newcoach: ['coach', 'in a coach’s first season'],

@@ -225,14 +225,14 @@ describe('crowns agree with the boards', () => {
 });
 
 describe('near-universal chips', () => {
-  test('on a weekend keeps nearly every game; on a weekday doesn\'t', () => {
-    expect([...nearUniversalChips()].map((i) => PLAIN_CHIPS[i].key)).toEqual(['weekend']);
+  test('regular season only and on a weekend each keep nearly every game', () => {
+    expect([...nearUniversalChips()].map((i) => PLAIN_CHIPS[i].key)).toEqual(['regularseason', 'weekend']);
   });
 
   test('never names a run', async () => {
     const m = await mineRaw();
     for (const scope of ['active', 'all'] as const) {
-      for (const list of m[scope].values()) for (const c of list) expect(c.chips).not.toContain('weekend');
+      for (const list of m[scope].values()) for (const c of list) expect(c.chips.some((k) => k === 'regularseason' || k === 'weekend')).toBe(false);
     }
   }, 600000);
 });
