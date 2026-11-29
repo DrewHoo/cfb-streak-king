@@ -50,6 +50,7 @@ import { createSeries } from '../../src/lib/seriesCore.ts';
 import { seriesLead } from '../../src/lib/seriesWords.ts';
 import early from '../../src/data/series-early.json';
 import type { CardRow, GameCard } from './card.ts';
+import { reportAiFetch } from './ai.ts';
 
 // Set per request from the deploy's vars: `pnpm run worker:dev` points it at a
 // local vite preview (ORIGIN) and silences the analytics (NO_REPORT); the
@@ -685,6 +686,8 @@ export default {
     // than the prerendered page could. A same-zone subrequest skips the
     // worker and lands on GitHub Pages (and lets `wrangler dev` hit the live site).
     let res = await fetch(new Request(`${ORIGIN}${url.pathname}${url.search}`, request));
+    // an assistant reading the page for someone: the one trace a citation leaves (ai.ts)
+    reportAiFetch(ctx, request, res, { site: 'cfb-streak-king', base: BASE, token: MIXPANEL_TOKEN, off: !!env.NO_REPORT });
     try {
       // A game's head is complete, even with a board or tracking param. An older game's 404 passes through too.
       if (url.pathname.startsWith(`${BASE}/game/`)) return res;
