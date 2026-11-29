@@ -14,6 +14,12 @@ The menu and the selected condition say “regular season only.” A team’s cl
 
 The builder counts it as one plain condition, like the regular-season finale. Regular-season games make up more than 90% of the games the miner reads. Under the existing [near-universal chip rule](../src/lib/crowns.ts), readers can build this board, but the miner won’t use the condition to name streaks on team or game pages.
 
+## Which boards have their own URL
+
+Regular-season winning, losing and cover streaks each have an active page and an all-time page. Four two-condition boards have the same pair: home wins, wins and losses against AP-ranked opponents, and losses against AP top-10 opponents. The cover pages start in 1978, the first season with closing lines.
+
+`/longest-regular-season-home-win-streaks/` shows the active board. Its `-ever/` twin shows the all-time board. A reader who picks home first gets the same URL as one who picks regular season first. Both pages link from “Longest streaks by category.” The HTML includes the leader, the count and which games are excluded. The sitemap, `llms.txt` and the push’s IndexNow submission include both URLs.
+
 ## Why conference title games are separate
 
 [ESPN’s 2023 Georgia schedule](https://www.espn.com/college-football/team/schedule/_/id/61/season/2023) lists the SEC Championship Game under “Regular Season.” But [Georgia’s own game notes](https://georgiadogs.com/news/2024/9/28/football-georgia-alabama-postgame-notes) and [the AP recap](https://www.espn.com/college-football/recap/_/gameId/401628374) give Georgia 42 straight regular-season wins going into the Alabama game on September 28, 2024. Excluding its 2021, 2022 and 2023 SEC title games reproduces 42 from our scores. `golden.test.ts` checks the streak and Georgia Tech as Georgia’s 2023 finale.

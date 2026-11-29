@@ -189,6 +189,15 @@ describe('url', () => {
       expect(landingOf(v)?.slug).toBe(l.slug);
     }
   });
+
+  test('regular-season losses vs top-10 teams have one address in either chip order', () => {
+    const base = '/cfb-streak-king/';
+    const path = `${base}longest-regular-season-losing-streaks-vs-top-10-teams-ever/`;
+    for (const chips of ['top10,regularseason', 'regularseason,top10']) {
+      expect(hrefOf(base, toUrl(parseUrl(`${base}build/`, `?c=${chips}&dir=L&t=georgia`)))).toBe(`${path}?t=georgia`);
+    }
+    expect(parseUrl(path, '')).toMatchObject({ active: [{ key: 'regularseason' }, { key: 'top10' }], dir: 'L', scope: 'all' });
+  });
 });
 
 describe('url: the by-opponent board ("as [team]", asTeam.ts)', () => {
@@ -236,4 +245,3 @@ describe('url: a series (series.ts)', () => {
     expect(toUrl({ ...DEFAULT_VIEW, series: al, seriesOpp: ut, team: al }).params.t).toBeNull();
   });
 });
-

@@ -58,11 +58,31 @@ const GTA = 'Games only count if played in the seven days following a mainline G
 const GTA_WINS: LeadWords = { thing: 'win streak in a GTA release-week', game: ['win', 'wins'] };
 const GTA_LOSSES: LeadWords = { thing: 'losing streak in a GTA release-week', game: ['loss', 'losses'] };
 const ANIMAL = 'An animal mascot is a creature: Bulldogs, Tigers, Gators, Eagles; not Volunteers, Rebels or Sun Devils.';
+const REGULAR = 'Conference championship games, bowls and playoff games do not count.';
+const REGULAR_RANKED = `${REGULAR} Opponent ranks come from the AP poll at kickoff.`;
+function regularSeasonPages(scope: Scope): Row[] {
+  const page = (c: string, dir: 'W' | 'L' | 'C', what: string, note = REGULAR): Row => {
+    const slug = `longest-${what.replaceAll(' ', '-')}${scope === 'all' ? '-ever' : ''}`;
+    const game: LeadWords['game'] = dir === 'W' ? ['win', 'wins'] : dir === 'L' ? ['loss', 'losses'] : ['cover', 'covers'];
+    const title = dir !== 'C' ? undefined : scope === 'active' ? 'Current longest regular-season cover streaks (ATS) in college football' : 'Longest regular-season cover streaks (ATS) in college football history';
+    return [slug, c, dir, scope, what, note, title, dir === 'C' ? 1978 : FIRST, { thing: singular(what), game }];
+  };
+  return [
+    page('regularseason', 'W', 'regular-season win streaks'),
+    page('regularseason', 'L', 'regular-season losing streaks'),
+    page('regularseason', 'C', 'regular-season cover streaks', `${REGULAR} ${COVER}`),
+    page('regularseason,home', 'W', 'regular-season home win streaks'),
+    page('regularseason,ranked', 'W', 'regular-season win streaks vs ranked teams', REGULAR_RANKED),
+    page('regularseason,ranked', 'L', 'regular-season losing streaks vs ranked teams', REGULAR_RANKED),
+    page('regularseason,top10', 'L', 'regular-season losing streaks vs top-10 teams', REGULAR_RANKED),
+  ];
+}
 const ROWS: Row[] = [
   // active
   ['longest-active-win-streaks', 'all', 'W', 'active', 'win streaks'],
   ['longest-active-losing-streaks', 'all', 'L', 'active', 'losing streaks'],
   ['longest-active-unbeaten-streaks', 'all', 'U', 'active', 'unbeaten streaks'],
+  ...regularSeasonPages('active'),
   ['longest-double-digit-win-streaks', 'all', 'W10', 'active', 'win streaks by 10+ points', BY10, 'Current longest streaks of double-digit wins in college football'],
   ['longest-home-win-streaks', 'home', 'W', 'active', 'home win streaks'],
   ['longest-home-losing-streaks', 'home', 'L', 'active', 'home losing streaks'],
@@ -94,6 +114,7 @@ const ROWS: Row[] = [
   ['longest-win-streaks-in-college-football-history', 'all', 'W', 'all', 'win streaks'],
   ['longest-losing-streaks-in-college-football-history', 'all', 'L', 'all', 'losing streaks'],
   ['longest-unbeaten-streaks-in-college-football-history', 'all', 'U', 'all', 'unbeaten streaks'],
+  ...regularSeasonPages('all'),
   ['longest-double-digit-win-streaks-ever', 'all', 'W10', 'all', 'win streaks by 10+ points', BY10, 'Longest streaks of double-digit wins in college football history'],
   ['longest-home-win-streaks-ever', 'home', 'W', 'all', 'home win streaks'],
   ['longest-home-losing-streaks-ever', 'home', 'L', 'all', 'home losing streaks'],
@@ -214,7 +235,11 @@ export function landingFromPath(pathname: string): Landing | null {
   return (m && landingBySlug.get(m[1])) ?? null;
 }
 
-/** The landing for a definition, by its `c` spelling ('all' for none), direction and scope; null when it has no page. */
+// A reader can pick a named board's conditions in either order.
+const definitionKey = (c: string, dir: Dir, scope: Scope) => `${c.split(',').sort().join(',')}|${dir}|${scope}`;
+const byDefinition = new Map(LANDINGS.map((l) => [definitionKey(l.c, l.dir, l.scope), l]));
+
+/** The landing for a definition ('all' for no conditions); null when it has no page. */
 export function landingFor(c: string, dir: Dir, scope: Scope): Landing | null {
-  return LANDINGS.find((l) => l.c === c && l.dir === dir && l.scope === scope) ?? null;
+  return byDefinition.get(definitionKey(c, dir, scope)) ?? null;
 }
