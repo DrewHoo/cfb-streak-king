@@ -245,9 +245,11 @@ async function renderTeam(ti, W, H) {
   // undefeated crown often repeats a winning one
   y += 40
   for (const cr of held.filter((c) => c.dir !== 'U').slice(0, 3)) {
-    const words = [marginWords(cr.dir).trim(), ...cr.chips.map(chipLabel)].filter(Boolean).join(' · ') || 'all games'
+    // a run against the spread says so: without it "9 on the road" in cream reads as nine road wins (UTEP's, 2026-11-30, nine missed covers)
+    const spread = { C: 'covers', N: 'missed covers' }[baseDir(cr.dir)] ?? ''
+    const words = [spread, marginWords(cr.dir).trim(), ...cr.chips.map(chipLabel)].filter(Boolean).join(' · ') || 'all games'
     parts.push(line([
-      { str: `${cr.len}${cr.unsure ? '†' : ''}`, font: 'Graduate', size: 19, fill: baseDir(cr.dir) === 'L' ? RUST : CREAM },
+      { str: `${cr.len}${cr.unsure ? '†' : ''}`, font: 'Graduate', size: 19, fill: baseDir(cr.dir) === 'L' || cr.dir === 'N' ? RUST : CREAM },
       { str: `  ${words}`, font: 'Mono', size: 15, fill: FAINT },
     ], { x: 64, y }))
     y += 30
