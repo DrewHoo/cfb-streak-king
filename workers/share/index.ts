@@ -45,7 +45,7 @@ import { dirWord, yy, siteWord, monthDay } from '../../src/lib/format.ts';
 import { parseDir } from '../../src/lib/outcome.ts';
 import { BREAK, breakCat, breakPoints, rankOrder } from '../../src/lib/breakScore.ts';
 import { isTrivia } from '../../src/lib/trivia.ts';
-import { renderCard, renderGameCard, renderSeriesCard } from './card.ts';
+import { ADDRESS, renderCard, renderGameCard, renderSeriesCard } from './card.ts';
 import { createSeries } from '../../src/lib/seriesCore.ts';
 import { seriesLead } from '../../src/lib/seriesWords.ts';
 import early from '../../src/data/series-early.json';
@@ -142,7 +142,7 @@ const urlProps = (url: URL) => {
 };
 
 /** Bump on any change to what the card draws or how a URL reads; it keys the edge cache. */
-const CARD_VERSION = '2026-11-29';
+const CARD_VERSION = '2026-11-29b';
 
 const edge = (ttl: number) => ({ cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': ttl, '400-599': 30 } } }) as RequestInit;
 // a fresh cache key each UTC day: GitHub Pages ignores query strings, and a
@@ -187,6 +187,8 @@ interface WeeklyCard { wk: number; lo: number; hi: number; ofNote?: number; tota
 interface BreakerCard { season: number; name: string; n: number; rank: number; rows: WeeklyRow[] }
 interface Weekly { builtAt: string; broken: Record<string, WeeklyCard>; atRisk: WeeklyCard | null; front?: { heading?: string; on: number; rows: WeeklyRow[] }; breakers?: { season: number; teams?: number; rows: WeeklyRow[] }; breaker?: Record<string, BreakerCard>; matchups?: Record<string, Record<string, string>> }
 const fmtN = (n: number) => n.toLocaleString('en-US');
+/** A card's footer: the seasons and the games the site counts, and its address. */
+const footerOf = (m: Model) => `${m.firstSeason}–${m.P.currentSeason} · ${fmtN(m.P.games.se.length)} games · ${ADDRESS}`;
 /** "+134 more broken", or nothing when the rows are all there is. */
 const moreLine = (total: number | undefined, shown: number, word: string) => (total != null && total > shown ? `+${fmtN(total - shown)} more ${word}` : null);
 // keyed by the card version too: a push that changes a card's rows the day they were built (a pinned front row) bumps it,
@@ -272,7 +274,7 @@ async function weekCard(kind: 'broken' | 'risk', wk: number): Promise<Response> 
     rows,
     more: moreLine(card.total, rows.length, kind === 'risk' ? 'at stake' : 'broken'),
     dense: true,
-    footer: `${m.firstSeason}–${m.P.currentSeason} · ${m.P.games.se.length.toLocaleString('en-US')} games · drewhoover.com`,
+    footer: footerOf(m),
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -296,7 +298,7 @@ async function frontCard(): Promise<Response> {
     rows,
     more: null,
     dense: true,
-    footer: `${m.firstSeason}–${m.P.currentSeason} · ${m.P.games.se.length.toLocaleString('en-US')} games · drewhoover.com`,
+    footer: footerOf(m),
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -431,7 +433,8 @@ async function pastBreakerCard(id: string | null, se: number): Promise<Response>
     rows,
     more: own ? moreLine(own.n, rows.length, 'broken') : moreLine(list.length, rows.length, 'teams'),
     dense: true,
-    footer: `${se} · definitions of up to two conditions · drewhoover.com`,
+    // the heading says the season; with it here too the line runs past the card's 720px column
+    footer: `definitions of up to two conditions · ${ADDRESS}`,
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -465,7 +468,7 @@ async function breakerCard(id: string | null, se: number | null = null): Promise
     rows,
     more: own ? moreLine(own.n, rows.length, 'broken') : moreLine(teamsN ?? undefined, rows.length, 'teams'),
     dense: true,
-    footer: `${m.firstSeason}–${m.P.currentSeason} · ${m.P.games.se.length.toLocaleString('en-US')} games · drewhoover.com`,
+    footer: footerOf(m),
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -521,7 +524,7 @@ async function pastGameCard(key: string): Promise<Response> {
     rows: cards,
     more: moreLine(ended, shown.filter((r) => !r.leader).length, 'broken'),
     dense: true,
-    footer: `${m.firstSeason}–${m.P.currentSeason} · ${m.P.games.se.length.toLocaleString('en-US')} games · drewhoover.com`,
+    footer: footerOf(m),
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -557,7 +560,7 @@ async function seriesCard(id: string, oppId: string): Promise<Response> {
     sub: `All-time series since ${s.since} · ${s.games.length} games`,
     words: lead.slice(lead.indexOf('. ') + 2),
     last: s.games.slice(-10).map((g) => ({ winner: g.r === 'W' ? 0 : g.r === 'L' ? 1 : null, year: g.se })),
-    footer: 'drewhoover.com/cfb-streak-king',
+    footer: ADDRESS,
   }));
 }
 /** render, buffered: workers-og streams lazily, and a mid-stream failure would otherwise ship a 200 with an empty body */
@@ -567,7 +570,27 @@ async function buffered(res: Response): Promise<Response> {
   return new Response(png, { headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=3600, s-maxage=43200' } });
 }
 
-/** The board card for a definition URL's og image; with `as`, the by-opponent board of that team (asTeam.ts), its columns the opponents. */
+/** The rows a board card has room for. */
+const BOARD_CARD_ROWS = 6;
+
+/** ?run=<the first day of one of a team's runs> on an all-time board, where a team has a row for every run; null on an active board, where it has one. */
+const openRunOf = (q: URLSearchParams): number | null => (q.get('scope') !== 'active' && /^-?\d+$/.test(q.get('run') ?? '') ? Number(q.get('run')) : null);
+
+/**
+ * The row a board address has open, as App.jsx picks it: ?t= names the
+ * column's team (the opponent on a by-opponent board) and ?run= one of its
+ * runs; without a run, the team's longest.
+ */
+function openRowOf(board: BoardRow[], m: Model, q: URLSearchParams): BoardRow | null {
+  const id = q.get('t');
+  const ti = id ? m.teams.findIndex((t) => t.id === id) : -1;
+  if (ti < 0) return null;
+  const ofTeam = board.filter((r) => (r.vs ?? r.ti) === ti);
+  const run = openRunOf(q);
+  return ofTeam.find((r) => r.s.start?.ep === run) ?? ofTeam[0] ?? null;
+}
+
+/** The board card for a definition URL's og image; with `as`, the by-opponent board of that team (asTeam.ts), its columns the opponents. With `t`, the open team's row is lit, and takes the last row when it stands further down. */
 async function ogCard(q: URLSearchParams): Promise<Response> {
   const m = await loadModel();
   const tables = { teamIds: m.teams.map((t) => t.id), mascots: m.P.mascots ?? [], colors: m.P.colors ?? [] };
@@ -579,24 +602,31 @@ async function ogCard(q: URLSearchParams): Promise<Response> {
   const dir: Dir = parseDir(q.get('dir')) ?? 'W';
   const scope = q.get('scope') === 'active' ? 'active' : 'all';
   const todayEp = Math.floor(Date.now() / 86400000);
-  const rows = (asTi >= 0 ? m.asBoard(asTi, refs, dir, scope, todayEp) : scope === 'all' ? m.allTimeBoard(refs, dir, todayEp) : m.activeBoard(refs, dir, todayEp)).slice(0, 6);
+  const board: BoardRow[] = asTi >= 0 ? m.asBoard(asTi, refs, dir, scope, todayEp) : scope === 'all' ? m.allTimeBoard(refs, dir, todayEp) : m.activeBoard(refs, dir, todayEp);
+  const open = openRowOf(board, m, q);
+  // where the open row stands, said on its row when it isn't one of the first six: the board's order no longer shows it
+  const openAt = open ? board.indexOf(open) : -1;
+  const place = openAt >= BOARD_CARD_ROWS ? `#${fmtN(openAt + 1)} of ${fmtN(board.length)}` : null;
+  const rows = place ? [...board.slice(0, BOARD_CARD_ROWS - 1), open!] : board.slice(0, BOARD_CARD_ROWS);
   const meta: ShareMeta = { site: '', teams: {}, mascots: tables.mascots, colors: tables.colors };
   for (const t of m.teams) if (t.major) meta.teams[t.id] = t.name;
   const words = defWords(asTi >= 0 ? q.get('c') ?? 'all' : q.get('c') ?? DEFAULT_C, meta) ?? [];
   const cardRows: CardRow[] = [];
-  for (const r of rows as BoardRow[]) {
+  for (const r of rows) {
     const live = scope === 'active' || !!r.live;
     const startEp = r.s.start?.ep ?? r.qual[r.qual.length - r.s.len].ep;
     const endEp = r.s.end?.ep ?? r.s.last.ep;
-    // a live run's next qualifying game, when one is scheduled
-    const nx = live && r.next ? r.next : null;
+    const itsPlace = r === open ? place : null;
+    // a live run's next qualifying game, when one is scheduled; a row that says its place has no room for it
+    const nx = live && r.next && !itsPlace ? r.next : null;
     // a by-opponent board's row is named for the opponent
     const who = m.teams[r.vs ?? r.ti];
     cardRows.push({
       count: `${r.s.len}${r.s.unsure ? '†' : ''}`,
       name: who.name,
-      span: live ? `since ${yy(startEp)}` : `${yy(startEp)}–${yy(endEp)}`,
+      span: `${itsPlace ? `${itsPlace} · ` : ''}${live ? `since ${yy(startEp)}` : `${yy(startEp)}–${yy(endEp)}`}`,
       live,
+      open: r === open,
       logo: await logoUri(who.espn),
       initial: who.name[0] ?? '?',
       next: nx ? { word: siteWord(nx), logo: await logoUri(m.teams[nx.oppIdx]?.espn), initial: m.teams[nx.oppIdx]?.name[0] ?? '?', date: monthDay(nx.ep) } : null,
@@ -613,7 +643,9 @@ async function ogCard(q: URLSearchParams): Promise<Response> {
     words: named ? '' : asTi >= 0 ? `${m.teams[asTi].name} against each opponent · ${words.length ? words.join(' · ') : 'all games'}` : words.length ? words.join(' · ') : 'all games, no conditions',
     logo: asTi >= 0 ? await logoUri(m.teams[asTi].espn) : null,
     rows: cardRows,
-    footer: `${m.firstSeason}–${m.P.currentSeason} · ${m.P.games.se.length.toLocaleString('en-US')} games · drewhoover.com`,
+    // a streak list is only true on its day: the page's dateline says "updated <the build's date>", and so does its card
+    updated: `updated ${String(m.P.builtAt).slice(0, 10)}`,
+    footer: footerOf(m),
   });
   // buffer the render: workers-og streams lazily, and a failure mid-stream
   // would otherwise ship a 200 with an empty body
@@ -632,6 +664,11 @@ function ogImageUrl(q: URLSearchParams): string {
   const d = parseDir(q.get('dir'));
   if (d && d !== 'W') out.set('dir', d);
   if (q.get('scope') === 'active') out.set('scope', 'active');
+  // the open team, whose row the card lights, and on an all-time board which of its runs
+  const t = q.get('t');
+  const run = openRunOf(q);
+  if (t) out.set('t', t);
+  if (t && run != null) out.set('run', String(run));
   const s = out.toString();
   return `${ORIGIN}${BASE}/share/og.png${s ? `?${s}` : ''}`;
 }
@@ -723,7 +760,7 @@ export default {
           : `${ORIGIN}${BASE}/og.png`;
         const pageUrl = `${ORIGIN}${url.pathname}`;
         // the shell's JSON-LD describes the root; this page's describes itself
-        const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': pageUrl, url: pageUrl, name: text.title, description: text.description, isPartOf: { '@type': 'WebSite', url: `${ORIGIN}/`, name: 'drewhoover.com' } });
+        const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': pageUrl, url: pageUrl, name: text.title, description: text.description, isPartOf: { '@type': 'WebSite', url: `${ORIGIN}${BASE}/`, name: meta.site } });
         return new HTMLRewriter()
           .on('title', { element(e) { e.setInnerContent(text.title); } })
           .on('meta[name="description"]', content(text.description))
@@ -742,7 +779,8 @@ export default {
       const text = shareText(url.pathname, url.searchParams, meta);
       if (!text) return res;
       report(env, ctx, request, 'share unfurl', urlProps(url));
-      const board = !/\/team\//.test(url.pathname);
+      // a team's own page keeps its card; a by-opponent page with a column open (?t=) is a board, and its card lights that column
+      const board = !/\/team\//.test(url.pathname) || !!asFromPath(url.pathname);
       let out = new HTMLRewriter()
         .on('title', { element(e) { e.setInnerContent(text.title); } })
         .on('meta[name="description"]', content(text.description))

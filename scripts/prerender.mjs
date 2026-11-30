@@ -115,7 +115,7 @@ function page({ initial, body, url, title, description, image, imageAlt, jsonLd,
     <link rel="alternate" type="application/rss+xml" title="${esc(config.title)}: weekly posts" href="${FEED}" />
 
     <meta property="og:type" content="${ogType}" />
-    <meta property="og:site_name" content="${esc(config.domain)}" />
+    <meta property="og:site_name" content="${esc(config.title)}" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(description)}" />
     <meta property="og:url" content="${url}" />
@@ -159,7 +159,8 @@ const breadcrumb = (items) => ({
 })
 const webPage = (url, name, description) => ({
   '@type': 'WebPage', '@id': url, url, name, description,
-  isPartOf: { '@type': 'WebSite', url: `${ORIGIN}/`, name: config.domain },
+  // the site a page is part of is this one, by its name: the cards and a credit say Streak King, not the domain
+  isPartOf: { '@type': 'WebSite', url: SITE, name: config.title },
 })
 /** A ranked list for a leaderboard page: [name, url?][] in order. */
 const itemList = (name, items) => ({

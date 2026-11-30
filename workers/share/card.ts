@@ -18,6 +18,9 @@ const LINE = '#453a42';
 const CREAM = '#f3e2bc';
 const RUST = '#c36c36';
 
+/** The site's address as a card's footer prints it, so an image saved off the page still says where it came from. */
+export const ADDRESS = 'drewhoover.com/cfb-streak-king';
+
 export interface CardRow {
   count: string;
   name: string;
@@ -35,13 +38,15 @@ export interface CardRow {
   next?: { word: string; logo: string | null; initial: string; date: string } | null;
   /** A dense row's team chips at its right: a mark and a count each (whose streaks a breaker broke). */
   chips?: { logo: string | null; initial: string; n: number }[];
+  /** The open team's row on a board (?t=): lit as the page lights its column. */
+  open?: boolean;
 }
 
 export interface Card {
   heading: string;
   words: string;
   rows: CardRow[];
-  /** "1936–2026 · 63,855 games · drewhoover.com" */
+  /** "1936–2026 · 63,855 games · drewhoover.com/cfb-streak-king" */
   footer: string;
   /** Rows that are a claim with small print under it (a week's broken or at-risk streaks), not a name and a span. */
   dense?: boolean;
@@ -49,11 +54,18 @@ export interface Card {
   logo?: string | null;
   /** A line under the rows for what they leave out: "+134 more broken". */
   more?: string | null;
+  /** A board's line under its rows, the day its streaks are true on, as the page's dateline says it: "updated 2026-11-29". */
+  updated?: string | null;
 }
 
 // satori reads the text as-is, entities included, so only the characters
 // that would open a tag or close an attribute are escaped; "A&M" stays "A&M"
 const esc = (s: string) => s.replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+// The open team's row, lit as the page lights its column (styles.css,
+// .colbtn.hi): a cream wash inside a rust line. It reaches 10px past the
+// column on each side, so what the row holds stays where every row has it.
+const LIT = `margin:0 -10px; padding:7px 10px; border-radius:4px; background-color:rgba(243,226,188,0.1); box-shadow:0 0 0 1px ${RUST};`;
 
 const mark = (src: string | null, name: string, size: number) => (src
   ? `<img src="${src}" width="${size}" height="${size}" />`
@@ -90,7 +102,7 @@ export function renderCard(card: Card): Response {
         </div>`).join('')}</div>` : ''}
     </div>`).join('')
     : card.rows.map((r) => `
-    <div style="display:flex; flex-direction:row; align-items:center; gap:16px; padding:7px 0; border-bottom:1px dashed ${LINE};">
+    <div style="display:flex; flex-direction:row; align-items:center; gap:16px; border-bottom:1px dashed ${LINE}; ${r.open ? LIT : 'padding:7px 0;'}">
       <div style="display:flex; justify-content:flex-end; width:80px; font-family:'Graduate'; font-size:28px; color:${CREAM};">${esc(r.count)}</div>
       ${r.logo
         ? `<img src="${r.logo}" width="38" height="38" />`
@@ -103,6 +115,9 @@ export function renderCard(card: Card): Response {
           : `<span style="font-family:'Graduate'; font-size:13px; color:${MUTED};">${esc(r.next.initial)}</span>`}<span>${esc(r.next.date)}</span>` : ''}
       </div>
     </div>`).join('');
+
+  // one small line under the rows: what they leave out, or the day a board is true on
+  const underRows = card.more ?? card.updated;
 
   // every meaningful glyph stays inside the centered 720px column: Reddit's
   // compact feed center-crops the 1.91:1 card to a near-square thumbnail,
@@ -117,7 +132,7 @@ export function renderCard(card: Card): Response {
     </div>
     <div style="display:flex; font-family:'Source Serif 4'; font-size:22px; color:${MUTED}; margin-top:2px; max-width:720px;">${esc(card.words)}</div>
     <div style="display:flex; flex-direction:column; margin-top:12px; flex-grow:1; width:720px;">${rows}
-      ${card.more ? `<div style="display:flex; justify-content:center; font-family:'IBM Plex Mono'; font-size:13px; letter-spacing:2px; color:${MUTED}; margin-top:8px;">${esc(card.more.toUpperCase())}</div>` : ''}
+      ${underRows ? `<div style="display:flex; justify-content:center; font-family:'IBM Plex Mono'; font-size:13px; letter-spacing:2px; color:${MUTED}; margin-top:8px;">${esc(underRows.toUpperCase())}</div>` : ''}
     </div>
     <div style="display:flex; font-family:'IBM Plex Mono'; font-size:14px; letter-spacing:2px; color:${FAINT}; margin-top:10px;">${esc(card.footer.toUpperCase())}</div>
   </div>`;
@@ -163,7 +178,7 @@ export function renderGameCard(c: GameCard, awayLogo: string | null, homeLogo: s
         ${c.claim ? `<div style="display:flex; justify-content:center; font-family:'Source Serif 4'; font-size:${c.claim.length > 95 ? 30 : 36}px; line-height:1.16; color:${CREAM}; margin-top:12px;">${esc(c.claim)}</div>` : ''}
         ${c.detail ? `<div style="display:flex; font-family:'IBM Plex Mono'; font-size:15px; color:${MUTED}; margin-top:12px;">${esc(c.detail.toUpperCase())}</div>` : ''}
       </div>
-      <div style="display:flex; font-family:'IBM Plex Mono'; font-size:14px; letter-spacing:2px; color:${FAINT};">DREWHOOVER.COM/CFB-STREAK-KING</div>
+      <div style="display:flex; font-family:'IBM Plex Mono'; font-size:14px; letter-spacing:2px; color:${FAINT};">${ADDRESS.toUpperCase()}</div>
     </div>`);
 }
 
