@@ -724,8 +724,9 @@ const llmsAs = [] // each team's two pages and their lead sentences, for llms.tx
       const { html } = page({
         initial: { as: ti, asDir: dir },
         url, title, description,
-        // (the head writes the image raw, so the & is escaped here)
-        image: `${SITE}share/og.png?as=${t.id}${dir === 'W' ? '' : `&amp;dir=${dir}`}`,
+        // the head escapes the image's & itself: escaped here too it was &amp;amp;, which a link preview read as a
+        // parameter named "amp;dir", so the losing page unfurled as the winning one (until 2026-11-30)
+        image: `${SITE}share/og.png?as=${t.id}${dir === 'W' ? '' : `&dir=${dir}`}`,
         imageAlt: `${h1} ${t.name}'s streaks by opponent, on a dark leaderboard.`,
         jsonLd: {
           '@context': 'https://schema.org',
@@ -768,7 +769,8 @@ const llmsSeries = [] // each series once, from the side that leads it, for llms
       const { html } = page({
         initial: { series: { ti, oi } },
         url, title, description,
-        image: `${SITE}share/og.png?series=${t.id}&amp;vs=${o.id}`,
+        // the head escapes the & (escaped here too, a link preview lost `vs` and unfurled the default board, until 2026-11-30)
+        image: `${SITE}share/og.png?series=${t.id}&vs=${o.id}`,
         imageAlt: `${h1}: ${t.name} and ${o.name}'s record, and their last ten games, on a dark board.`,
         jsonLd: {
           '@context': 'https://schema.org',
