@@ -187,7 +187,7 @@ function NextMeeting({ ti, oi, u, onGame }) {
 const span = (run) => (run.from === run.to ? String(run.from) : `${run.from}–${run.to}`);
 const recTotal = ([w, l, t]) => w + l + t;
 
-export function SeriesPage({ ti, oi, isMobile, copied, on, nav }) {
+export function SeriesPage({ ti, oi, isMobile, copied, on, nav, save }) {
   const s = useMemo(() => seriesOf(ti, oi), [ti, oi]);
   const t = teams[ti], o = teams[oi];
   const last = s.games[s.games.length - 1];
@@ -210,7 +210,7 @@ export function SeriesPage({ ti, oi, isMobile, copied, on, nav }) {
     <div className="tpg ser">
       <div className="tpg-bar">
         <button className="crumb" onClick={on.board}><Chevron left /> Streak King</button>
-        <NavIcons here="series" nav={nav} onShare={() => on.share(ti, oi)} shareLabel={`Share ${t.name} vs ${o.name}`} copied={copied} isMobile={isMobile} />
+        <NavIcons here="series" nav={nav} onShare={() => on.share(ti, oi)} shareLabel={`Share ${t.name} vs ${o.name}`} copied={copied} isMobile={isMobile} save={save} />
       </div>
 
       {kicker && <p className="ser-kick">{kicker}</p>}

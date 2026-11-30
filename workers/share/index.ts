@@ -34,7 +34,7 @@
 // Anything else — and anything that goes wrong — passes through untouched:
 // this worker must never be the reason the site is down.
 
-import { shareText, boardQuery, defWords, decodeRefs, gameFromShare, rowWords, teamName, pastWeekText, isTriviaBoard } from '../../src/lib/shareWords.ts';
+import { shareText, defWords, decodeRefs, gameFromShare, rowWords, teamName, pastWeekText, isTriviaBoard } from '../../src/lib/shareWords.ts';
 import { landingFor, landingFromPath } from '../../src/lib/landing.ts';
 import { asFromPath } from '../../src/lib/asTeam.ts';
 import type { GameRowWords } from '../../src/lib/shareWords.ts';
@@ -51,6 +51,7 @@ import { seriesLead } from '../../src/lib/seriesWords.ts';
 import early from '../../src/data/series-early.json';
 import type { CardRow, GameCard } from './card.ts';
 import { reportAiFetch } from './ai.ts';
+import { boardCard, breakersCard, cardFileName } from '../../src/lib/cardPaths.ts';
 
 // Set per request from the deploy's vars: `pnpm run worker:dev` points it at a
 // local vite preview (ORIGIN) and silences the analytics (NO_REPORT); the
@@ -95,13 +96,27 @@ const AGENTS: [RegExp, string][] = [
 const agentOf = (ua: string | null): string => AGENTS.find(([re]) => re.test(ua ?? ''))?.[1] ?? 'browser';
 const PREVIEWS = new Set(['slack', 'discord', 'telegram', 'whatsapp', 'linkedin', 'reddit', 'bluesky', 'mastodon', 'google-messages', 'imessage', 'twitter', 'facebook']);
 
-/** Reports a link preview's request; a browser's or a crawler's reports nothing. */
-function report(env: Env, ctx: ExecutionContext, request: Request, event: string, props: Record<string, unknown>) {
+/**
+ * How a request for a card says it was made (`Sec-Fetch-Dest`): `image` for a picture on a page (the "Save image"
+ * preview's), `fetch` for a script's (the preview reading the file for a phone's share sheet), `navigation` for the
+ * card's address opened by itself (the page's link with no script, or a typed address), `bare` where it doesn't say,
+ * as a link preview's fetcher doesn't.
+ */
+const howOf = (request: Request): string => {
+  const dest = request.headers.get('sec-fetch-dest');
+  return dest === 'image' ? 'image' : dest === 'empty' ? 'fetch' : dest === 'document' ? 'navigation' : 'bare';
+};
+
+/**
+ * Reports a link preview's request; a browser's or a crawler's reports nothing. `browsers` lets a browser's through
+ * too: a person's browser asks for a card only to save it, so that's the one place one counts.
+ */
+function report(env: Env, ctx: ExecutionContext, request: Request, event: string, props: Record<string, unknown>, browsers = false) {
   if (env.NO_REPORT) return; // a local run never reaches the project
   try {
     const ua = request.headers.get('user-agent');
     const agent = agentOf(ua);
-    if (!PREVIEWS.has(agent)) return;
+    if (!PREVIEWS.has(agent) && !(browsers && agent === 'browser')) return;
     const body = [{
       event,
       properties: {
@@ -656,22 +671,8 @@ async function ogCard(q: URLSearchParams): Promise<Response> {
   });
 }
 
-/** The og image URL for a board URL, from its own params, in one stable order. */
-function ogImageUrl(q: URLSearchParams): string {
-  const out = new URLSearchParams();
-  if (q.get('as') != null) out.set('as', q.get('as')!);
-  if (q.get('c') != null) out.set('c', q.get('c')!);
-  const d = parseDir(q.get('dir'));
-  if (d && d !== 'W') out.set('dir', d);
-  if (q.get('scope') === 'active') out.set('scope', 'active');
-  // the open team, whose row the card lights, and on an all-time board which of its runs
-  const t = q.get('t');
-  const run = openRunOf(q);
-  if (t) out.set('t', t);
-  if (t && run != null) out.set('run', String(run));
-  const s = out.toString();
-  return `${ORIGIN}${BASE}/share/og.png${s ? `?${s}` : ''}`;
-}
+/** The og image URL for a board URL: its card with the open team lit (cardPaths.ts). */
+const ogImageUrl = (pathname: string, q: URLSearchParams): string => `${ORIGIN}${BASE}/${boardCard(pathname, q, true)}`;
 
 const content = (text: string) => ({
   element(e: Element) { e.setAttribute('content', text); },
@@ -697,7 +698,7 @@ export default {
         // the season: ?breakers=<season>, or a team's ?breaker=<id>&season=<season>; absent, the running one
         const seParam = url.searchParams.get('season') ?? url.searchParams.get('breakers');
         const breakSe = seParam && /^\d{4}$/.test(seParam) ? Number(seParam) : null;
-        report(env, ctx, request, 'share card', { ...urlProps(url), cached: !!cached, kind: url.searchParams.has('front') ? 'front' : series ? 'series' : game ? 'game' : breakers ? 'breakers' : url.searchParams.has('risk') ? 'risk' : url.searchParams.has('broken') ? 'broken' : 'board' });
+        report(env, ctx, request, 'share card', { ...urlProps(url), cached: !!cached, how: howOf(request), kind: url.searchParams.has('front') ? 'front' : series ? 'series' : game ? 'game' : breakers ? 'breakers' : url.searchParams.has('risk') ? 'risk' : url.searchParams.has('broken') ? 'broken' : 'board' }, true);
         if (cached) return cached;
         const res = url.searchParams.has('front')
           ? await frontCard()
@@ -718,6 +719,10 @@ export default {
         return Response.redirect(`${ORIGIN}${BASE}/og.png`, 302);
       }
     }
+
+    // a team page's card is a file the origin serves as it is; counted here as the drawn cards are
+    const teamCard = /\/og\/team\/([a-z0-9-]+)\.png$/.exec(url.pathname);
+    if (teamCard) report(env, ctx, request, 'share card', { ...urlProps(url), team: teamCard[1], how: howOf(request), kind: 'team' }, true);
 
     // everything else: origin, with <head> rewritten where the URL says more
     // than the prerendered page could. A same-zone subrequest skips the
@@ -756,7 +761,7 @@ export default {
           ? await pastBreakersText(bkSe!, bkId, meta)
           : pastWeekText(Number(pastSeason![1]), pastSeason![2] ? Number(pastSeason![2]) : null, meta);
         const img = bk
-          ? `${ORIGIN}${BASE}/share/og.png?${bkId ? `breaker=${bkId}&season=${bkSe}` : `breakers=${bkSe}`}`
+          ? `${ORIGIN}${BASE}/${breakersCard(bkSe!, false, bkId)}`
           : `${ORIGIN}${BASE}/og.png`;
         const pageUrl = `${ORIGIN}${url.pathname}`;
         // the shell's JSON-LD describes the root; this page's describes itself
@@ -790,11 +795,21 @@ export default {
         .on('meta[name="twitter:title"]', content(text.title))
         .on('meta[name="twitter:description"]', content(text.description));
       if (board) {
-        const img = ogImageUrl(boardQuery(url.pathname, url.searchParams));
+        const img = ogImageUrl(url.pathname, url.searchParams);
         out = out
           .on('meta[property="og:image"]', content(img))
           .on('meta[name="twitter:image"]', content(img))
-          .on('meta[property="og:image:alt"]', content(`${text.title}, on a dark leaderboard.`));
+          .on('meta[property="og:image:alt"]', content(`${text.title}, on a dark leaderboard.`))
+          // the page's "Save image" link, for a reader with no script and for a fetcher reading the HTML: the HTML is
+          // the prerendered board's, and this address's board is its definition. The open team is the panel's own
+          // link, which only script draws, so the page's stays unlit
+          .on('a.save-image', { element(e) {
+            e.setAttribute('href', `${BASE}/${boardCard(url.pathname, url.searchParams, false)}`);
+            const page = new URLSearchParams(url.searchParams);
+            page.delete('t');
+            page.delete('run');
+            e.setAttribute('download', cardFileName(`${url.pathname.slice(BASE.length + 1)}${page.size ? `?${page}` : ''}`));
+          } });
       }
       return out.transform(res);
     } catch (e) {

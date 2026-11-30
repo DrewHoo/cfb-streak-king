@@ -2,6 +2,8 @@
 // NavIcons is that bar on every page: find a team, the schedule, the
 // streak-breakers, the blog, ko-fi and share, less the icon for the page
 // it's on; the star saves a board's definition, so only the board has it.
+// On a page whose lead is centered, "Save image" is the row's last item, with
+// its words (Drew, 2026-11-30, over the button beside a centered sentence).
 
 import { P, firstSeason } from '../lib/model.ts';
 import { track } from '../lib/analytics.ts';
@@ -11,8 +13,8 @@ import { KOFI_URL } from './Notes.jsx';
 
 const BLOG_URL = `${import.meta.env.BASE_URL}blog/`;
 
-/** `here`: 'board', 'team page', 'game', 'games', 'breakers' or 'breaker' (also the `from` its clicks report). */
-export function NavIcons({ here, nav, star, onShare, shareLabel = 'Share', copied, isMobile }) {
+/** `here`: 'board', 'team page', 'game', 'games', 'breakers' or 'breaker' (also the `from` its clicks report). `save`: the page's "Save image", where its lead is centered. */
+export function NavIcons({ here, nav, star, onShare, shareLabel = 'Share', copied, isMobile, save = null }) {
   return (
     <span className="dateline-acts">
       {here !== 'team page' && (
@@ -30,6 +32,7 @@ export function NavIcons({ here, nav, star, onShare, shareLabel = 'Share', copie
       <a className="ico" href={BLOG_URL} onClick={() => track('blog', { from: here })} aria-label="The blog"><BlogIcon /></a>
       <a className="ico" href={KOFI_URL} onClick={() => track('kofi', { from: `icons ${here}` })} aria-label="Buy me a coffee"><CoffeeIcon /></a>
       <button className="ico" onClick={onShare} aria-label={shareLabel}><ShareIcon /></button>
+      {save}
       {copied && <span className="toast">copied</span>}
     </span>
   );

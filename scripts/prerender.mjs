@@ -68,6 +68,7 @@ const { seasons } = await vite.ssrLoadModule('/src/lib/game.ts')
 const { brokenFromRows } = await vite.ssrLoadModule('/src/components/GamesPage.jsx')
 const { longDate: longIso } = await vite.ssrLoadModule('/src/lib/shareWords.ts')
 const { setBaked, punSlug } = await vite.ssrLoadModule('/src/lib/readNext.ts')
+const { FRONT_CARD, teamCard, seriesCard, gameCard, weekCard, breakersCard, boardCard } = await vite.ssrLoadModule('/src/lib/cardPaths.ts')
 
 // What to read next, baked: the sport's list on every page, a team's own on its page (scripts/lib/readNext.mjs)
 const readNextFbs = [...fbsNow]
@@ -99,6 +100,20 @@ if (!/<title>[^<]*<\/title>/.test(template)) {
 const imageSize = (image) => (image.includes('/share/og.png') ? [1200, 630] : [1600, 840])
 
 /**
+ * A page's "Save image" links the card its head names (src/lib/cardPaths.ts, the same function on both sides), and
+ * its footer says how to credit a number; a page that unfurls as the site's own card has neither, since that image
+ * doesn't say what the page says. A page that breaks either fails the build.
+ */
+function sameCard(url, image, appHtml) {
+  const saved = /<a class="save-image[^"]*" href="([^"]+)"/.exec(appHtml)?.[1]?.replace(/&amp;/g, '&') ?? null
+  const own = image === `${SITE}og.png` ? null : `/${SLUG}/${image.slice(SITE.length)}`
+  const credit = appHtml.includes('<p class="credit">')
+  if (saved !== own || credit !== (own != null)) {
+    throw new Error(`prerender: ${url} names ${image} as its card, but its "Save image" links ${saved ?? 'nothing'} and its footer ${credit ? 'has' : 'has no'} credit line`)
+  }
+}
+
+/**
  * One page: the app rendered with `initial`, and a head whose title,
  * description, canonical and image are the page's own. With `body`, a
  * static page instead (a post): that markup in the root, the site's styles,
@@ -109,6 +124,7 @@ function page({ initial, body, url, title, description, image, imageAlt, jsonLd,
   setBaked(body == null ? readNext : [])
   // the shell (dist/404.html) carries no markup: the app boots from an empty root on whatever address reached it
   const appHtml = body ?? (shell ? '' : renderToString(React.createElement(App, { initial })))
+  if (body == null && !shell) sameCard(url, image, appHtml)
   const head = `
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${url}" />
@@ -195,8 +211,9 @@ const ROOT_TITLE = `${config.title}: longest winning and losing streaks`
     url,
     title,
     description: config.description,
-    image: `${SITE}og.png`,
-    imageAlt: config.ogImageAlt,
+    // the board it shows, the default definition's, drawn by the worker with the day it's true on
+    image: `${SITE}${boardCard('/build/', new URLSearchParams(), false)}`,
+    imageAlt: `${config.title}: the longest all-time winning streaks against unranked opponents, on a dark leaderboard.`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -301,7 +318,7 @@ const frontOn = frontRows.filter((r) => frontNext(r.ti, r.s, builtEpochDay).kind
     url: SITE,
     title: ROOT_TITLE,
     description,
-    image: `${SITE}share/og.png?front=1`,
+    image: `${SITE}${FRONT_CARD}`,
     imageAlt: `${frontHeading()}: the college football streaks this week's games can end, on a dark leaderboard.`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -396,7 +413,7 @@ for (const n of [...weekNums].sort((a, b) => a - b)) {
     url,
     title,
     description,
-    image: broken ? `${SITE}share/og.png?broken=${n}` : `${SITE}og.png`,
+    image: broken ? `${SITE}${weekCard('broken', n)}` : `${SITE}og.png`,
     imageAlt: broken ? `The streaks broken in Week ${n}, on a dark leaderboard.` : `${config.title}: the default board.`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -437,7 +454,7 @@ console.log(`prerendered ${weekUrls.length} week pages under dist/games/week/`)
       url,
       title,
       description,
-      image: `${SITE}share/og.png?risk=${wk}`,
+      image: `${SITE}${weekCard('risk', wk)}`,
       imageAlt: `Week ${wk}'s streaks most at risk, on a dark leaderboard.`,
       jsonLd: {
         '@context': 'https://schema.org',
@@ -527,12 +544,12 @@ const gameUrls = []
       const cardJson = JSON.stringify(card)
       const rev = createHash('sha256').update(cardJson).digest('hex').slice(0, 12)
       const { html } = page({
-        initial: { game: key, seasonRows: slice.rows },
+        initial: { game: key, gameRev: rev, seasonRows: slice.rows },
         season: slice.file,
         url,
         title,
         description,
-        image: `${SITE}share/og.png?game=${encodeURIComponent(ks)}&rev=${rev}`,
+        image: `${SITE}${gameCard(ks, rev)}`,
         imageAlt: `${imageAlt}${card.claim ? ` ${card.claim}.` : ''}`,
         jsonLd: {
           '@context': 'https://schema.org',
@@ -607,7 +624,7 @@ fs.writeFileSync(path.join(ROOT, 'dist', 'breakers', `${P.currentSeason}.json`),
     initial: { breakers: true, breaks: decodeBreakers(breakersFile) },
     breakers: breakersFile,
     url, title, description,
-    image: `${SITE}share/og.png?breakers=${P.currentSeason}`, imageAlt: `The ${P.currentSeason} streak-breakers, on a dark leaderboard.`,
+    image: `${SITE}${breakersCard(P.currentSeason, true, null)}`, imageAlt: `The ${P.currentSeason} streak-breakers, on a dark leaderboard.`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -648,7 +665,7 @@ fs.writeFileSync(path.join(ROOT, 'dist', 'breakers', `${P.currentSeason}.json`),
       initial: { breakers: true, breaker: s.ti, breaks: decodeBreakers(sliceFile) },
       breakers: sliceFile,
       url, title, description,
-      image: `${SITE}share/og.png?breaker=${t.id}`, imageAlt: `The streaks ${t.name} broke in ${P.currentSeason}, on a dark leaderboard.`,
+      image: `${SITE}${breakersCard(P.currentSeason, true, t.id)}`, imageAlt: `The streaks ${t.name} broke in ${P.currentSeason}, on a dark leaderboard.`,
       jsonLd: { '@context': 'https://schema.org', '@graph': [webPage(url, title, description), breadcrumb([[config.domain, `${ORIGIN}/`], [config.title, SITE], ['Streak-breakers', `${SITE}breakers/`], [t.name, url]])] },
     })
     const dir = path.join(ROOT, 'dist', 'breakers', t.id)
@@ -684,7 +701,7 @@ for (const ti of [...fbsNow].sort((a, b) => teams[a].name.localeCompare(teams[b]
     url,
     title,
     description,
-    image: hasImage ? `${SITE}og/team/${t.id}.png` : `${SITE}og.png`,
+    image: hasImage ? `${SITE}${teamCard(t.id)}` : `${SITE}og.png`,
     imageAlt: hasImage ? `${t.name}'s longest streaks, on a dark leaderboard.` : config.ogImageAlt,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -724,9 +741,8 @@ const llmsAs = [] // each team's two pages and their lead sentences, for llms.tx
       const { html } = page({
         initial: { as: ti, asDir: dir },
         url, title, description,
-        // the head escapes the image's & itself: escaped here too it was &amp;amp;, which a link preview read as a
-        // parameter named "amp;dir", so the losing page unfurled as the winning one (until 2026-11-30)
-        image: `${SITE}share/og.png?as=${t.id}${dir === 'W' ? '' : `&dir=${dir}`}`,
+        // the head escapes the image's & (it wrote &amp;amp; here until 2026-11-30, so the losing page's card was the winning one's)
+        image: `${SITE}${boardCard(`/${asPath(t.id, dir)}`, new URLSearchParams(), false)}`,
         imageAlt: `${h1} ${t.name}'s streaks by opponent, on a dark leaderboard.`,
         jsonLd: {
           '@context': 'https://schema.org',
@@ -769,8 +785,7 @@ const llmsSeries = [] // each series once, from the side that leads it, for llms
       const { html } = page({
         initial: { series: { ti, oi } },
         url, title, description,
-        // the head escapes the & (escaped here too, a link preview lost `vs` and unfurled the default board, until 2026-11-30)
-        image: `${SITE}share/og.png?series=${t.id}&vs=${o.id}`,
+        image: `${SITE}${seriesCard(t.id, o.id)}`,
         imageAlt: `${h1}: ${t.name} and ${o.name}'s record, and their last ten games, on a dark board.`,
         jsonLd: {
           '@context': 'https://schema.org',
@@ -805,13 +820,10 @@ const llmsBoards = [] // each page's h1, address and lead sentence, for llms.txt
     const title = `${l.title} (${l.scope === 'all' ? `since ${l.since}` : SEASON}) · ${config.title}`
     const lead = leadSentence(l, leadRows(board, (ti) => teams[ti].name))
     const description = `${lead ? `${lead} ` : ''}${l.description}`
-    const img = new URLSearchParams({ c: l.c })
-    if (l.dir !== 'W') img.set('dir', l.dir)
-    if (l.scope === 'active') img.set('scope', 'active')
     const { html } = page({
       initial: { landing: l.slug },
       url, title, description,
-      image: `${SITE}share/og.png?${img}`,
+      image: `${SITE}${boardCard(`/${l.slug}/`, new URLSearchParams(), false)}`,
       imageAlt: `${l.h1}, on a dark leaderboard.`,
       jsonLd: {
         '@context': 'https://schema.org',

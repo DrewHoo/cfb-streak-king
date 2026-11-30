@@ -9,6 +9,7 @@ import { decodeDigests } from './lib/digests.ts'
 import { decodeBreakers } from './lib/breakers.ts'
 import { decodeFront } from './lib/front.ts'
 import { setBaked } from './lib/readNext.ts'
+import { preloadPreview } from './components/SaveImage.jsx'
 import './styles.css'
 
 // The markup is already in the HTML: scripts/prerender.mjs bakes it in at
@@ -33,9 +34,12 @@ const frontRuns = document.getElementById('front-data')
 const asPage = page == null && !game ? asTeamFromPath(window.location.pathname) : null
 // a team page's embed: its active file and its all-time simple list's runs (scripts/prerender.mjs)
 const crownsOf = ({ active, allSimple }) => ({ active: decodeCrowns(active).rows, allSimple: allSimple ? { rows: decodeCrowns(allSimple).rows, trivia: allSimple.trivia ?? 0 } : null, all: null })
+// a running-season game's card is named for its card.json's hash (scripts/prerender.mjs), which only the head knows
+const gameRev = game ? new URL(document.querySelector('meta[property="og:image"]')?.content ?? '', window.location.href).searchParams.get('rev') : null
 const initial = {
   page,
   game,
+  gameRev,
   games: page == null && !game && gamesFromPath(window.location.pathname),
   bwk: page == null && !game ? weekFromPath(window.location.pathname) : null,
   risk: page == null && !game && riskFromPath(window.location.pathname),
@@ -69,3 +73,5 @@ const app = (
 )
 if (root.firstChild) hydrateRoot(root, app)
 else createRoot(root).render(app)
+// the "Save image" preview's code, in idle time on a page that has the button
+;(window.requestIdleCallback ?? ((f) => setTimeout(f, 2000)))(preloadPreview)

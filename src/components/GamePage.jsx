@@ -59,7 +59,7 @@ function Rows({ title, rows, cap, empty, keyOf, render, trivia, triviaWhat }) {
  * `found` is what the address names (game.ts findGame); `season` that
  * season's rows, null while loading; `todayEp` the day the page is read.
  */
-export function GamePage({ found, season, todayEp, isMobile, copied, on, nav }) {
+export function GamePage({ found, season, todayEp, isMobile, copied, on, nav, save }) {
   const { key, played, scheduled } = found;
   const cap = isMobile ? CAP.phone : CAP.desk;
   const home = teams[key.home], away = teams[key.away];
@@ -110,6 +110,7 @@ export function GamePage({ found, season, todayEp, isMobile, copied, on, nav }) 
       </div>
       <h1 className="gp-h1">{away.name} {key.neutral ? 'vs' : 'at'} {home.name}</h1>
       <p className="gp-when">
+        {save}
         {when}{key.neutral ? ' · neutral site' : ''}
         {wk != null && <> · <button className="lnk gp-wk" onClick={() => on.week(seasonOf, wk)}>Week {wk}, {seasonOf}</button></>}
       </p>

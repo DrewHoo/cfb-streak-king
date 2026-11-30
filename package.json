@@ -18,6 +18,7 @@
     "coverage": "node scripts/data/coverage-report.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.1.23",
     "@radix-ui/react-dropdown-menu": "^2.1.24",
     "d3-array": "^3.2.4",
     "d3-scale": "^4.0.2",

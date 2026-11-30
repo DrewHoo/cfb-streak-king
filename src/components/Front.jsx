@@ -103,12 +103,12 @@ export function FrontList({ rows, more, todayEp, on }) {
 export const frontHeading = () => { const wk = frontWeek(); return wk != null ? `On the line in Week ${wk}` : 'On the line this week'; };
 
 /** The page at /. */
-export function FrontPage({ rows, more, todayEp, on, nav, onShare, copied, isMobile, landings }) {
+export function FrontPage({ rows, more, todayEp, on, nav, onShare, copied, isMobile, landings, save }) {
   return (
     <>
       <div className="dateline">
         <span>drewhoover.com · {firstSeason}–{P.currentSeason}<span className="dateline-upd"> · updated {String(P.builtAt).slice(0, 10)}</span></span>
-        <NavIcons here="front" nav={nav} onShare={onShare} copied={copied} isMobile={isMobile} />
+        <NavIcons here="front" nav={nav} onShare={onShare} copied={copied} isMobile={isMobile} save={save} />
       </div>
       <h1>Streak King</h1>
       <p className="landing-line fr-lede">Every college football streak you can possibly think of. Win, lose, draw, or cover!</p>

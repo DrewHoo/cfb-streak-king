@@ -21,7 +21,7 @@ const card = async (query: string) => (await get(`share/og.png?${query}`)).text(
 class HeadRewrite {
   set: Record<string, string> = {};
   on(selector: string, handler: { element(e: { setAttribute(k: string, v: string): void; setInnerContent(v: string): void }): void }) {
-    handler.element({ setAttribute: (_k, v) => { this.set[selector] = v; }, setInnerContent: (v) => { this.set[selector] = v; } });
+    handler.element({ setAttribute: (k, v) => { this.set[selector] = v; this.set[`${selector}[${k}]`] = v; }, setInnerContent: (v) => { this.set[selector] = v; } });
     return this;
   }
   transform() { return Response.json(this.set); }
@@ -114,4 +114,44 @@ test('a board address with a team open points its og:image at that team’s card
   expect(await ogImage(`longest-active-losing-streaks/?t=${id}`)).toBe(`${origin}${base}/share/og.png?c=all&dir=L&scope=active&t=${id}`);
   const [a, b] = losing.map(idOf);
   expect(await ogImage(`team/${a}/losing-streaks-by-opponent/?t=${b}`)).toBe(`${origin}${base}/share/og.png?as=${a}&dir=L&t=${b}`);
+});
+
+test("the page's \"Save image\" link, in the HTML the board's address gets, is that board's card with no team lit", async () => {
+  const id = idOf(losing[0]);
+  const head = async (path: string) => (await (await get(path)).json()) as Record<string, string>;
+  // the open team is the panel's own link, which only script draws; the page's link and the file it saves are the board's
+  const built = await head(`build/?c=road,ranked&dir=L&t=${id}`);
+  expect(built['a.save-image[href]']).toBe(`${base}/share/og.png?c=road%2Cranked&dir=L`);
+  expect(built['a.save-image[download]']).toBe('streak-king-build-c-road-2Cranked-dir-L.png');
+  expect(built['meta[property="og:image"]']).toBe(`${origin}${base}/share/og.png?c=road%2Cranked&dir=L&t=${id}`);
+  const named = await head(`longest-active-losing-streaks/?t=${id}`);
+  expect(named['a.save-image[href]']).toBe(`${base}/share/og.png?c=all&dir=L&scope=active`);
+  expect(named['a.save-image[download]']).toBe('streak-king-longest-active-losing-streaks.png');
+});
+
+test('a card request counts how it was asked for: a browser saving it as well as a link preview, never a crawler or a local run', async () => {
+  const sent: Record<string, unknown>[] = [];
+  vi.stubGlobal('fetch', async (input: Request | string, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input.url;
+    if (url.startsWith('https://api.mixpanel.com')) { sent.push(JSON.parse(String(init!.body))[0].properties); return new Response('1'); }
+    if (new URL(url).pathname === `${base}/share/payload.json`) return Response.json(payload);
+    return new Response(null, { status: 404 });
+  });
+  const ask = (ua: string, dest: string | null, env: Record<string, string> = {}) => {
+    const headers: Record<string, string> = { 'user-agent': ua };
+    if (dest) headers['sec-fetch-dest'] = dest;
+    return worker.fetch(new Request(`https://share.example${base}/share/og.png?${LOSING}`, { headers }), { ORIGIN: origin, ...env }, ctx);
+  };
+  const chrome = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36';
+  await ask(chrome, 'image', { NO_REPORT: '1' });
+  expect(sent).toEqual([]);
+  await ask('Mozilla/5.0 (compatible; Googlebot/2.1)', null);
+  expect(sent).toEqual([]);
+  await ask(chrome, 'image');
+  await ask(chrome, 'empty');
+  await ask(chrome, 'document');
+  await ask('Slackbot-LinkExpanding 1.0', null);
+  expect(sent.map((p) => [p.agent, p.how, p.kind])).toEqual([
+    ['browser', 'image', 'board'], ['browser', 'fetch', 'board'], ['browser', 'navigation', 'board'], ['slack', 'bare', 'board'],
+  ]);
 });
