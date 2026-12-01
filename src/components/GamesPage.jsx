@@ -259,7 +259,7 @@ export function defaultWeek(season, weeks) {
   return weeks[0]?.wk ?? null;
 }
 
-export function GamesPage({ digests, seasonRows, season, bwk, risk, copied, on, nav, isMobile }) {
+export function GamesPage({ digests, seasonRows, season, bwk, risk, copied, on, nav, isMobile, save }) {
   const weeks = useMemo(() => seasonWeeks(season), [season]);
   // the selected week: its broken runs (once played) or its at-risk streaks (the running week), and its games
   const sel = bwk ?? defaultWeek(season, weeks);
@@ -287,6 +287,7 @@ export function GamesPage({ digests, seasonRows, season, bwk, risk, copied, on, 
         )}
       </h1>
       <p className="tpg-note">
+        {save}
         {current
           ? <>Every game with an FBS team, the line as of {monthDay(Math.floor(Date.parse(P.builtAt) / 86400000))}, and the streak most on the line in it. Results land with the weekly rebuild. Who’s setting records this week: <a href={PUN_CFB} onClick={() => track('pun', { from: 'games' })}>Putting Up Numbers</a>.</>
           : <>Every game with a current FBS team, and the streaks it ended: the runs of up to two conditions whose team led the field.</>}

@@ -9,7 +9,7 @@ import { renderToString } from 'react-dom/server';
 import { hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
 import { P, teams, gamesOf, upcomingOf } from './lib/model.ts';
-import { inSlate, seasonWeeks } from './lib/game.ts';
+import { inSlate, seasonWeeks, keyOf } from './lib/game.ts';
 import { CTX, LIST } from './lib/list.ts';
 import { FRONT, frontList } from './lib/front.ts';
 import { matchingGames } from './components/GamesPage.jsx';
@@ -397,6 +397,116 @@ describe('prerender + hydrate', () => {
       expect(b.root.querySelector('.gp')).not.toBeNull();
       expect(b.root.textContent).toContain('On the line');
       await b.unmount();
+    }
+  });
+});
+
+// "Save image" hands over the page's card, the image its link unfurls as (puttingupnumbers' specs/shareable-images.spec.md,
+// chunk 6). The prerender fails a page whose button and og:image disagree; these pin each kind's address, where the
+// button isn't, and what the open team's and the preview do.
+describe('Save image', () => {
+  /** the page as the prerender writes it: its button, and the footer's credit line */
+  const prerendered = (initial) => {
+    const box = document.createElement('div');
+    box.innerHTML = renderToString(<App initial={initial} />);
+    const save = box.querySelector('a.save-image');
+    return { href: save?.getAttribute('href') ?? null, file: save?.getAttribute('download') ?? null, credit: box.querySelector('footer .credit')?.textContent ?? null };
+  };
+  const creditFor = (address) => `Using a number from this page? Credit it as “Source: Streak King, ${address}”.`;
+  const al = teams.findIndex((t) => t.id === 'alabama'), ut = teams.findIndex((t) => t.id === 'tennessee'), au = teams.findIndex((t) => t.id === 'auburn');
+
+  test('a page whose card says what the page says has the button in its HTML as a plain link to that card, and the credit line', () => {
+    const pages = [
+      [{ page: null }, '/share/og.png', 'streak-king-build.png', 'drewhoover.com/cfb-streak-king/build'],
+      [{ landing: 'longest-home-win-streaks' }, '/share/og.png?c=home&scope=active', 'streak-king-longest-home-win-streaks.png', 'drewhoover.com/cfb-streak-king/longest-home-win-streaks'],
+      [{ as: au, asDir: 'L' }, '/share/og.png?as=auburn&dir=L', 'streak-king-team-auburn-losing-streaks-by-opponent.png', 'drewhoover.com/cfb-streak-king/team/auburn/losing-streaks-by-opponent'],
+      [{ page: al, crowns: { active: [], all: [] } }, '/og/team/alabama.png', 'streak-king-team-alabama.png', 'drewhoover.com/cfb-streak-king/team/alabama'],
+      [{ series: { ti: al, oi: ut } }, '/share/og.png?series=alabama&vs=tennessee', 'streak-king-team-alabama-vs-tennessee.png', 'drewhoover.com/cfb-streak-king/team/alabama/vs/tennessee'],
+      [{ front: true, frontRuns: new Map() }, '/share/og.png?front=1', 'streak-king.png', 'drewhoover.com/cfb-streak-king'],
+      [{ breakers: true, breaks: { season: P.currentSeason, builtAt: '', complete: true, teams: new Map(), ranks: new Map() } }, `/share/og.png?breakers=${P.currentSeason}`, 'streak-king-breakers.png', 'drewhoover.com/cfb-streak-king/breakers'],
+    ];
+    for (const [initial, href, file, address] of pages) {
+      expect(prerendered(initial)).toEqual({ href, file, credit: creditFor(address) });
+    }
+  });
+
+  test('a page with a centered lead has its button in the icon row; one with a left-aligned lead has it beside the lead', () => {
+    const where = (initial) => {
+      const box = document.createElement('div');
+      box.innerHTML = renderToString(<App initial={initial} />);
+      const save = box.querySelector('a.save-image');
+      return save.closest('.dateline-acts') ? 'row' : save.parentElement.className;
+    };
+    expect(where({ page: null })).toBe('row');
+    expect(where({ landing: 'longest-home-win-streaks' })).toBe('row');
+    expect(where({ as: au, asDir: 'L' })).toBe('row');
+    expect(where({ front: true, frontRuns: new Map() })).toBe('row');
+    expect(where({ series: { ti: al, oi: ut } })).toBe('row');
+    expect(where({ page: al, crowns: { active: [], all: [] } })).toBe('tpg-pun');
+    expect(where({ breakers: true, breaks: { season: P.currentSeason, builtAt: '', complete: true, teams: new Map(), ranks: new Map() } })).toBe('tpg-note');
+  });
+
+  test("a running-season game's button names its card by the hash its head carries, and without one by the day", () => {
+    const game = { ep: 20736, home: al, away: teams.findIndex((t) => t.id === 'georgia'), neutral: false };
+    expect(prerendered({ game, gameRev: 'abcdef012345', seasonRows: null }).href).toBe('/share/og.png?game=2026-10-10%2Fgeorgia-at-alabama&rev=abcdef012345');
+    expect(prerendered({ game, seasonRows: null }).href).toBe('/share/og.png?game=2026-10-10%2Fgeorgia-at-alabama');
+  });
+
+  test("no button and no credit line where the page unfurls as the site's own card", () => {
+    const old = gamesOf(al).find((g) => g.se === 2019);
+    const none = { href: null, file: null, credit: null };
+    // the schedule with no week, a past season's week, a game before this season, a team that broke no streak
+    expect(prerendered({ games: true })).toEqual(none);
+    expect(prerendered({ games: true, season: 1995, bwk: 3, seasonRows: null })).toEqual(none);
+    expect(prerendered({ game: keyOf(al, old), seasonRows: null })).toEqual(none);
+    expect(prerendered({ breakers: true, breaker: ut, breaks: { season: P.currentSeason, builtAt: '', complete: false, teams: new Map(), ranks: new Map() } })).toEqual(none);
+  });
+
+  test("the open team's button is the board's card with its row lit, the page's stays the board's, on a desktop and in a phone's sheet", async () => {
+    const desk = await hydrate({ page: null }, '/build/?t=alabama');
+    expect(desk.errors).toEqual([]);
+    expect(desk.root.querySelector('.card .panel > a.save-image').getAttribute('href')).toBe('/share/og.png?t=alabama');
+    expect(desk.root.querySelector('.card .panel > a.save-image').getAttribute('download')).toBe('streak-king-build-t-alabama.png');
+    expect(desk.root.querySelector('.dateline a.save-image').getAttribute('href')).toBe('/share/og.png');
+    await desk.unmount();
+    const wide = window.matchMedia;
+    window.matchMedia = (query) => ({ matches: /max-width: 640px/.test(query), media: query, addEventListener() {}, removeEventListener() {} });
+    try {
+      const phone = await hydrate({ page: null }, '/build/?t=alabama');
+      expect(document.querySelector('.sheet.streak .panel > a.save-image').getAttribute('href')).toBe('/share/og.png?t=alabama');
+      expect(phone.root.querySelector('.dateline a.save-image').getAttribute('href')).toBe('/share/og.png');
+      await phone.unmount();
+    } finally {
+      window.matchMedia = wide;
+    }
+  });
+
+  test('a tap shows the card first, with Save image, Copy link and the credit, counts it, and Escape hands the keyboard back', async () => {
+    const tracked = [];
+    window.dhAnalytics = { track: (name, props) => tracked.push([name, props]) };
+    try {
+      const { root, unmount } = await hydrate({ landing: 'longest-home-win-streaks' }, '/longest-home-win-streaks/');
+      const button = root.querySelector('a.save-image');
+      await act(async () => { button.click(); });
+      // the preview's code arrives on the first tap
+      await act(() => new Promise((r) => setTimeout(r, 100)));
+      const box = document.querySelector('.preview.box');
+      expect(box).not.toBeNull();
+      expect(box.querySelector('img').getAttribute('src')).toBe('/share/og.png?c=home&scope=active');
+      const save = box.querySelector('a.preview-btn.first');
+      expect([save.textContent, save.getAttribute('href'), save.getAttribute('download')]).toEqual(['Save image', '/share/og.png?c=home&scope=active', 'streak-king-longest-home-win-streaks.png']);
+      expect(box.querySelector('button.preview-btn').textContent).toBe('Copy link');
+      // the rule between the two phrases is drawn, so a reader of the text gets a space
+      expect(box.querySelector('.preview-credit').textContent).toBe('Source: Streak King drewhoover.com/cfb-streak-king');
+      expect(document.activeElement).toBe(save);
+      expect(tracked.find(([name]) => name === 'save image')).toEqual(['save image', { step: 'preview', from: 'page', chips: 'home', dir: 'W' }]);
+      await act(async () => { document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+      await act(() => new Promise((r) => setTimeout(r, 50)));
+      expect(document.querySelector('.preview.box')).toBeNull();
+      expect(document.activeElement).toBe(button);
+      await unmount();
+    } finally {
+      delete window.dhAnalytics;
     }
   });
 });

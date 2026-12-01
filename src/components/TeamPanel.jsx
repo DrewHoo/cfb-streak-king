@@ -128,7 +128,8 @@ function Ledger({ row, edge, cover, onGame }) {
 }
 
 /** `vs`: on a by-opponent board, the opponent whose column is open; the run is `ti`'s against it, and the claim says so. */
-export function TeamPanel({ ti, row, rank, field, active, dir, scope, edge, vs, onShare, onClose, onTeam, onGame }) {
+/** `save`: the "Save image" button for the board's card with this row lit, at the right of the claim, which runs around it. */
+export function TeamPanel({ ti, row, rank, field, active, dir, scope, edge, vs, onShare, onClose, onTeam, onGame, save }) {
   const t = teams[ti];
   const def = vs != null ? [...active.filter((a) => a.key !== 'vsteam'), { key: 'vsteam', param: vs }] : active;
   const sentence = row ? claim(row, def, dir) : noClaim(ti, def, dir);
@@ -145,6 +146,8 @@ export function TeamPanel({ ti, row, rank, field, active, dir, scope, edge, vs, 
         <button className="ico" onClick={() => onShare(sentence)} aria-label={`Share ${t.name}`}><ShareIcon /></button>
         <button className="ico panel-close" onClick={onClose} aria-label="Close team view"><CloseIcon /></button>
       </div>
+      {/* a float before the claim, which runs around it, so the claim's own text is the sentence alone */}
+      {row && save}
       <p className="claim">{sentence}</p>
       {row && (
         <p className="claim-meta">

@@ -88,7 +88,7 @@ function Row({ s, skr, onBreaker }) {
 }
 
 /** One team's broken streaks: whose they were (a tap filters), then the list, the all-time longest first. */
-export function BreakerPage({ ti, season, breakers, copied, on, nav, isMobile }) {
+export function BreakerPage({ ti, season, breakers, copied, on, nav, isMobile, save }) {
   const t = teams[ti];
   const [victim, setVictim] = useState(null);
   const knobs = useKnobs();
@@ -105,6 +105,7 @@ export function BreakerPage({ ti, season, breakers, copied, on, nav, isMobile })
       </div>
       <h1 className="gpg-h1 bkr-h1">{t.espn ? <TeamMark ti={ti} className="bkr-logo" /> : null}<span>Streaks {t.name} broke <YearPicker season={season} onYear={on.year} /></span></h1>
       <p className="tpg-note bkr-note">
+        {save}
         {sum && sum.n > 0
           ? <>{t.name} ended <b>{sum.n}</b> {sum.n === 1 ? 'streak' : 'streaks'} by winning: {sum.by.alltime} all-time longest, {sum.by.leading} longest active{rank != null ? <>. Streak King Rank <b>#{rank}</b> <SkrInfo /></> : ''}. </>
           : sum ? <>{t.name} didn’t break a streak {season === P.currentSeason ? 'this season' : `in ${season}`}. </> : null}
@@ -137,7 +138,7 @@ const SORTS = {
   team: (a, b) => teams[a.ti].name.localeCompare(teams[b.ti].name),
 };
 
-export function BreakersPage({ season, breakers, copied, on, nav, isMobile }) {
+export function BreakersPage({ season, breakers, copied, on, nav, isMobile, save }) {
   const [sort, setSort] = useState({ key: 'skr', rev: false });
   const [all, setAll] = useState(false);
   const knobs = useKnobs();
@@ -162,6 +163,7 @@ export function BreakersPage({ season, breakers, copied, on, nav, isMobile }) {
       </div>
       <h1 className="gpg-h1">Top Streak-Breakers <YearPicker season={season} onYear={on.year} /></h1>
       <p className="tpg-note">
+        {save}
         {season === P.currentSeason
           ? 'Which fanbases are having the best time this season: every team that ended an all-time longest or the longest active streak by winning the game.'
           : `Which fanbases had the best time in ${season}: every team that ended an all-time longest or the longest active streak by winning the game.`}

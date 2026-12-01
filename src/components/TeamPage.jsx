@@ -194,7 +194,7 @@ function StreakSection({ title, scope, trivia, count, onTrivia, onIntent, note, 
   );
 }
 
-export function TeamPage({ ti, todayEp, initial, breakers, focus, isMobile, copied, on, nav }) {
+export function TeamPage({ ti, todayEp, initial, breakers, focus, isMobile, copied, on, nav, save }) {
   const t = teams[ti];
   // which sections show their trivia streaks, by team and scope ("12|all"); the all-time file loads at the first sign of wanting them
   const [shown, setShown] = useState(() => new Set());
@@ -267,6 +267,7 @@ export function TeamPage({ ti, todayEp, initial, breakers, focus, isMobile, copi
         <span><b>{rank == null ? '—' : rank > 0 ? `#${rank}` : 'NR'}</b>AP poll</span>
       </div>
       <p className="tpg-pun">
+        {save}
         <a href={punTeamUrl(t.id)} onClick={() => track('pun', { from: 'team page' })}>{t.name} record book ›</a>{' '}
         the most in a career, a season and a game, on Putting Up Numbers
       </p>

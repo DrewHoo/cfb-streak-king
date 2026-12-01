@@ -31,8 +31,11 @@ import { fileURLToPath } from 'node:url'
 import { createServer } from 'vite'
 import opentype from 'opentype.js'
 import sharp from 'sharp'
+import config from '../site.config.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+// the site's address as every card prints it, so an image saved off the page still says where it came from (the share worker's cards end on the same words)
+const ADDRESS = `${config.domain}/${JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).name}`.toUpperCase()
 const FONTS = resolve(ROOT, 'data', 'raw', 'fonts')
 if (!existsSync(resolve(FONTS, 'Graduate-Regular.ttf'))) {
   throw new Error('fonts missing: fetch Graduate/IBMPlexMono/SourceSerif4 TTFs into data/raw/fonts (see header)')
@@ -205,7 +208,8 @@ async function renderBoard(W, H) {
   ${text('King', { x: 60, y: midY + 44, font: 'Title', size: 88, fill: CREAM, spacing: 1.5 })}
   ${text('Longest all-time winning streaks', { x: 64, y: midY + 96, font: 'SerifItalic', size: 23, fill: MUTED })}
   ${text('vs unranked opponents.', { x: 64, y: midY + 128, font: 'SerifItalic', size: 23, fill: MUTED })}
-  ${text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES`, { x: 64, y: H - 56, font: 'Mono', size: 15, spacing: 2, fill: FAINT })}
+  ${text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES`, { x: 64, y: H - 80, font: 'Mono', size: 15, spacing: 2, fill: FAINT })}
+  ${/* on a line of its own: beside the games it would run under the board's columns */ text(ADDRESS, { x: 64, y: H - 56, font: 'Mono', size: 15, spacing: 2, fill: FAINT })}
   ${cols.join('\n')}`)
 }
 
@@ -241,14 +245,16 @@ async function renderTeam(ti, W, H) {
   // undefeated crown often repeats a winning one
   y += 40
   for (const cr of held.filter((c) => c.dir !== 'U').slice(0, 3)) {
-    const words = [marginWords(cr.dir).trim(), ...cr.chips.map(chipLabel)].filter(Boolean).join(' · ') || 'all games'
+    // a run against the spread says so: without it "9 on the road" in cream reads as nine road wins (UTEP's, 2026-11-30, nine missed covers)
+    const spread = { C: 'covers', N: 'missed covers' }[baseDir(cr.dir)] ?? ''
+    const words = [spread, marginWords(cr.dir).trim(), ...cr.chips.map(chipLabel)].filter(Boolean).join(' · ') || 'all games'
     parts.push(line([
-      { str: `${cr.len}${cr.unsure ? '†' : ''}`, font: 'Graduate', size: 19, fill: baseDir(cr.dir) === 'L' ? RUST : CREAM },
+      { str: `${cr.len}${cr.unsure ? '†' : ''}`, font: 'Graduate', size: 19, fill: baseDir(cr.dir) === 'L' || cr.dir === 'N' ? RUST : CREAM },
       { str: `  ${words}`, font: 'Mono', size: 15, fill: FAINT },
     ], { x: 64, y }))
     y += 30
   }
-  parts.push(text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES`, { x: 64, y: H - 48, font: 'Mono', size: 15, spacing: 2, fill: FAINT }))
+  parts.push(text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES · ${ADDRESS}`, { x: 64, y: H - 48, font: 'Mono', size: 15, spacing: 2, fill: FAINT }))
   if (row) {
     // rank on the default board, then the column
     const rank = rows.indexOf(row) + 1
@@ -311,7 +317,7 @@ async function renderWeek(broken, W, H) {
   if (broken.list.length > shown.length) {
     parts.push(text(`+${broken.list.length - shown.length} MORE`, { x: L + 122, y: y + 4, font: 'Mono', size: 13, spacing: 2, fill: FAINT }))
   }
-  parts.push(text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES`, { x: W / 2, y: H - 30, font: 'Mono', size: 14, spacing: 2, fill: FAINT, anchor: 'middle' }))
+  parts.push(text(`${firstSeason}–${P.currentSeason} · ${P.games.se.length.toLocaleString('en-US')} GAMES · ${ADDRESS}`, { x: W / 2, y: H - 30, font: 'Mono', size: 14, spacing: 2, fill: FAINT, anchor: 'middle' }))
   return frame(W, H, parts.join('\n'))
 }
 

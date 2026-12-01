@@ -40,6 +40,8 @@ import { Notes, KOFI_URL } from './components/Notes.jsx';
 import { Tuner } from './components/Tuner.jsx';
 import { TuneContext, readTuneOn, readOverrides, writeOverrides, knobsOf } from './tune.ts';
 import { setSubject } from './lib/readNext.ts';
+import { FRONT_CARD, SITE_ADDRESS, CREDIT_NAME, teamCard, seriesCard, gameCard, weekCard, breakersCard, boardCard, cardFileName } from './lib/cardPaths.ts';
+import { SaveImage } from './components/SaveImage.jsx';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -271,10 +273,12 @@ export default function App({ initial } = {}) {
     dispatch({ type: 'streak', chips: v.active, dir: v.dir, scope: v.scope, team: null });
     track('lead apply', { chips: l.c, dir: l.dir, scope: l.scope, from: 'landing' });
   }
+  // the board in words, and its state for an event. No "trivia" off the page (Drew, 2026-11-21), so only a share's own text says it
+  const boardWords = (trivia = false) => `Longest ${scope === 'all' ? 'all-time' : 'active'} ${dirWord(dir)} ${trivia && isTrivia({ chips: active.map((a) => a.key), dir }) ? 'trivia ' : ''}streaks in ${definitionPhrase(active, dir)}${as != null ? ` as ${teams[as].name}` : ''}`;
+  const boardProps = () => ({ chips: encodeChips(active) || 'overall', dir, ...(as != null ? { as: teams[as].id } : {}) });
   function shareView(sentence) {
-    const text = sentence || `Longest ${scope === 'all' ? 'all-time' : 'active'} ${dirWord(dir)} ${isTrivia({ chips: active.map((a) => a.key), dir }) ? 'trivia ' : ''}streaks in ${definitionPhrase(active, dir)}${as != null ? ` as ${teams[as].name}` : ''}`;
-    track('share', { chips: encodeChips(active) || 'overall', dir, team: team != null ? teams[team].id : null, ...(as != null ? { as: teams[as].id } : {}) });
-    share(text, window.location.href);
+    track('share', { ...boardProps(), team: team != null ? teams[team].id : null });
+    share(sentence || boardWords(true), window.location.href);
   }
   function shareTeam(ti) {
     track('share', { team: teams[ti].id, page: true });
@@ -310,12 +314,61 @@ export default function App({ initial } = {}) {
   // the icon bar on every page (NavIcons in Dateline.jsx)
   const nav = { team: openTeam, games: openGames, breakers: (from) => openBreakers(from) };
 
+  // The page's card: what its "Save image" hands over and its og:image names, with the share event's props for the
+  // count. Null where the page unfurls as the site's own card, since an image has to say what the page says: the
+  // schedule with no week, a scheduled week, a past season's week, a game before this season (the prerender writes
+  // none of those a card). scripts/prerender.mjs fails a page whose button and og:image disagree.
+  // the page's address under the site's base, with no team open ("build/?c=road"), and as the screen has it ("build/?c=road&t=utep")
+  const pageAddress = hrefOf('', toUrl({ ...view, team: null, run: null }));
+  const openAddress = hrefOf('', toUrl(view));
+  const boardCardAt = (address, open) => {
+    const [path, query = ''] = address.split('?');
+    return boardCard(`/${path}`, new URLSearchParams(query), open);
+  };
+  const pageCard = (() => {
+    if (page != null) return fbsNow.has(page) ? { href: teamCard(teams[page].id), alt: `${teams[page].name}'s longest streaks, on a dark leaderboard.`, props: { team: teams[page].id, page: true } } : null;
+    if (series != null) return seriesOpp == null ? null : { href: seriesCard(teams[series].id, teams[seriesOpp].id), alt: `${seriesH1(teams[series].name, teams[seriesOpp].name)}: each team's wins and the last ten meetings.`, props: { series: true, team: teams[series].id, opp: teams[seriesOpp].id } };
+    if (game != null) {
+      // the prerender writes each of the running season's games, with its card; an older game is the app's shell
+      if (gameSeason !== P.currentSeason || !(found?.played || found?.scheduled)) return null;
+      const rev = initial?.game && keyString(initial.game) === keyString(game) ? initial.gameRev ?? null : null;
+      return { href: gameCard(keyString(game), rev), alt: `${teams[game.away].name} ${game.neutral ? 'vs' : 'at'} ${teams[game.home].name}: ${found.played ? 'the streaks it ended' : 'every streak on the line'}.`, props: { game: true, team: teams[game.home].id, opp: teams[game.away].id } };
+    }
+    if (breakers) {
+      const ti = breaker;
+      // a team's card has its broken streaks to draw, and one that broke none has no card
+      if (ti != null && !breaks?.ranks.has(ti)) return null;
+      return { href: breakersCard(breakSeason, breakSeason === P.currentSeason, ti != null ? teams[ti].id : null), alt: ti != null ? `The streaks ${teams[ti].name} broke in ${breakSeason}, on a dark leaderboard.` : `The ${breakSeason} streak-breakers, on a dark leaderboard.`, props: { breakers: true, season: breakSeason, ...(ti != null ? { team: teams[ti].id } : {}) } };
+    }
+    if (games) {
+      if (risk) return digests?.atRisk ? { href: weekCard('risk', digests.atRisk.wk), alt: `Week ${digests.atRisk.wk}'s streaks most at risk, on a dark leaderboard.`, props: { games: true, section: 'risk', wk: digests.atRisk.wk } } : null;
+      return season == null && bwk != null && digests?.broken?.[bwk] ? { href: weekCard('broken', bwk), alt: `The streaks broken in Week ${bwk}, on a dark leaderboard.`, props: { games: true, section: 'broken', wk: bwk } } : null;
+    }
+    if (front) return { href: FRONT_CARD, alt: `${frontHeading()}: the college football streaks this week's games can end, on a dark leaderboard.`, props: { front: true } };
+    return { href: boardCardAt(pageAddress, false), alt: `${boardWords()}, on a dark leaderboard.`, props: boardProps() };
+  })();
+  // a board's lead, the front page's and a series' are centered, so their button is in the icon row; the other pages'
+  // leads are left-aligned and it sits at their right (Drew, 2026-11-30)
+  const inRow = page == null && game == null && !games && !breakers;
+  const pageSave = pageCard && (
+    <SaveImage inRow={inRow} href={`${BASE}${pageCard.href}`} file={cardFileName(pageAddress)} alt={pageCard.alt} from="page" props={pageCard.props} isMobile={isMobile} />
+  );
+  // the open team's: the board's card with its row lit, which the page's own button isn't
+  const panelSave = team != null && teamRow && (
+    <SaveImage
+      href={`${BASE}${boardCardAt(openAddress, true)}`} file={cardFileName(openAddress)}
+      alt={`${boardWords()}, ${teams[columnOf(teamRow)].name}'s row lit, on a dark leaderboard.`} from="panel" props={{ ...boardProps(), team: teams[team].id }} isMobile={isMobile}
+    />
+  );
+  // the footer's line on crediting a number, with the page's own address, on every page that hands over its card
+  const creditAddress = `${SITE_ADDRESS}/${pageAddress}`.replace(/\/(?=\?|$)/, '');
+
   // on a by-opponent board the open column is an opponent's; the streak, and the panel, are the board's team's
   const panel = team != null && (
     <TeamPanel
       ti={as ?? team} vs={as != null ? team : undefined} row={teamRow} rank={teamRow ? rows.indexOf(teamRow) + 1 : 0} field={rows.length}
       active={active} dir={dir} scope={scope} edge={edgeFor(as ?? team)}
-      onShare={shareView} onClose={() => close({ type: 'close' })}
+      onShare={shareView} onClose={() => close({ type: 'close' })} save={panelSave}
       onTeam={(ti) => openTeam(ti, 'panel')} onGame={(ti, g) => openGame(ti, g, 'panel')}
     />
   );
@@ -336,7 +389,7 @@ export default function App({ initial } = {}) {
       <Tuner />
       {page != null ? (
         <TeamPage
-          ti={page} todayEp={todayEp} initial={initial} breakers={breaks} focus={teamFocus} isMobile={isMobile} copied={copied}
+          ti={page} todayEp={todayEp} initial={initial} breakers={breaks} focus={teamFocus} isMobile={isMobile} copied={copied} save={pageSave}
           on={{
             board: () => dispatch({ type: 'board' }),
             team: (ti) => openTeam(ti, 'picker'),
@@ -353,7 +406,7 @@ export default function App({ initial } = {}) {
         />
       ) : series != null ? (
         <SeriesPage
-          ti={series} oi={seriesOpp} todayEp={todayEp} isMobile={isMobile} copied={copied}
+          ti={series} oi={seriesOpp} todayEp={todayEp} isMobile={isMobile} copied={copied} save={pageSave}
           on={{
             board: () => dispatch({ type: 'board' }),
             team: (ti) => openTeam(ti, 'series'),
@@ -366,7 +419,7 @@ export default function App({ initial } = {}) {
         />
       ) : game != null ? (
         <GamePage
-          found={found} season={seasonRows} todayEp={todayEp} isMobile={isMobile} copied={copied}
+          found={found} season={seasonRows} todayEp={todayEp} isMobile={isMobile} copied={copied} save={pageSave}
           on={{
             board: () => dispatch({ type: 'board' }),
             team: (ti) => openTeam(ti, 'game'),
@@ -378,17 +431,17 @@ export default function App({ initial } = {}) {
         />
       ) : breaker != null ? (
         <BreakerPage
-          ti={breaker} season={breakSeason} breakers={breaks} copied={copied} nav={nav} isMobile={isMobile}
+          ti={breaker} season={breakSeason} breakers={breaks} copied={copied} nav={nav} isMobile={isMobile} save={pageSave}
           on={{ breakers: () => openBreakers('breaker', breakSeason), year: (se) => openBreaker(breaker, 'breaker year', se), team: (ti) => openTeam(ti, 'breaker'), streak: (s, ti) => openStreak(s, ti, 'breaker'), allTime: (b) => openAllTime(b, 'breaker all-time'), share: shareBreaker }}
         />
       ) : breakers ? (
         <BreakersPage
-          season={breakSeason} breakers={breaks} copied={copied} nav={nav} isMobile={isMobile}
+          season={breakSeason} breakers={breaks} copied={copied} nav={nav} isMobile={isMobile} save={pageSave}
           on={{ board: () => dispatch({ type: 'board' }), breaker: (ti) => openBreaker(ti, 'breakers', breakSeason), year: (se) => openBreakers('breakers year', se), share: shareBreakers }}
         />
       ) : games ? (
         <GamesPage
-          digests={digests} seasonRows={seasonRows} season={season ?? P.currentSeason} bwk={bwk} risk={risk} copied={copied} nav={nav} isMobile={isMobile}
+          digests={digests} seasonRows={seasonRows} season={season ?? P.currentSeason} bwk={bwk} risk={risk} copied={copied} nav={nav} isMobile={isMobile} save={pageSave}
           on={{
             board: () => dispatch({ type: 'board' }),
             game: (key) => openGameKey(key, 'games'),
@@ -401,11 +454,11 @@ export default function App({ initial } = {}) {
           }}
         />
       ) : front ? (
-        <FrontPage rows={frontRows} more={frontRowsAll?.more ?? null} todayEp={todayEp} on={frontOn} nav={nav} onShare={shareFront} copied={copied} isMobile={isMobile} landings={landingList} />
+        <FrontPage rows={frontRows} more={frontRowsAll?.more ?? null} todayEp={todayEp} on={frontOn} nav={nav} onShare={shareFront} copied={copied} isMobile={isMobile} landings={landingList} save={pageSave} />
       ) : (
         <>
           {/* the star saves a definition, which a by-opponent board isn't */}
-          <Dateline nav={nav} star={as != null ? null : star} onShare={() => shareView()} copied={copied} isMobile={isMobile} />
+          <Dateline nav={nav} star={as != null ? null : star} onShare={() => shareView()} copied={copied} isMobile={isMobile} save={pageSave} />
           <h1 className={landing || asPage ? 'landing-h1' : undefined}>{landing ? landing.h1 : asPage ? asH1(teams[as].name, asPage) : 'Streak King'}</h1>
           {landing && <p className="landing-line">{leadSentence(landing, leadRows(rows, (ti) => teams[ti].name))} {landing.description}</p>}
           {asLine && <p className="landing-line">{asLine}</p>}
@@ -430,6 +483,7 @@ export default function App({ initial } = {}) {
       <Notes />
 
       <footer>
+        {pageCard && <p className="credit">Using a number from this page? Credit it as “Source: {CREDIT_NAME}, {creditAddress}”.</p>}
         <a href="https://drewhoover.com/">drewhoover.com</a> · <a href={`${BASE}blog/`}>weekly posts</a> · data rebuilt weekly in season ·{' '}
         <a href="https://github.com/DrewHoo/cfb-streak-king">source & receipts</a> ·{' '}
         <a href={KOFI_URL} onClick={() => track('kofi', { from: 'footer' })}>buy me a coffee</a>
