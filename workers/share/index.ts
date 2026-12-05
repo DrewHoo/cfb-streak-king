@@ -45,9 +45,8 @@ import { dirWord, yy, siteWord, monthDay } from '../../src/lib/format.ts';
 import { parseDir } from '../../src/lib/outcome.ts';
 import { BREAK, breakCat, breakPoints, rankOrder } from '../../src/lib/breakScore.ts';
 import { isTrivia } from '../../src/lib/trivia.ts';
-import { ADDRESS, renderCard, renderGameCard, renderSeriesCard } from './card.ts';
+import { renderCard, renderGameCard, renderSeriesCard } from './card.ts';
 import { createSeries } from '../../src/lib/seriesCore.ts';
-import { seriesLead } from '../../src/lib/seriesWords.ts';
 import early from '../../src/data/series-early.json';
 import type { CardRow, GameCard } from './card.ts';
 import { reportAiFetch } from './ai.ts';
@@ -157,7 +156,7 @@ const urlProps = (url: URL) => {
 };
 
 /** Bump on any change to what the card draws or how a URL reads; it keys the edge cache. */
-const CARD_VERSION = '2026-11-29b';
+const CARD_VERSION = '2026-12-05c';
 
 const edge = (ttl: number) => ({ cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': ttl, '400-599': 30 } } }) as RequestInit;
 // a fresh cache key each UTC day: GitHub Pages ignores query strings, and a
@@ -202,8 +201,8 @@ interface WeeklyCard { wk: number; lo: number; hi: number; ofNote?: number; tota
 interface BreakerCard { season: number; name: string; n: number; rank: number; rows: WeeklyRow[] }
 interface Weekly { builtAt: string; broken: Record<string, WeeklyCard>; atRisk: WeeklyCard | null; front?: { heading?: string; on: number; rows: WeeklyRow[] }; breakers?: { season: number; teams?: number; rows: WeeklyRow[] }; breaker?: Record<string, BreakerCard>; matchups?: Record<string, Record<string, string>> }
 const fmtN = (n: number) => n.toLocaleString('en-US');
-/** A card's footer: the seasons and the games the site counts, and its address. */
-const footerOf = (m: Model) => `${m.firstSeason}–${m.P.currentSeason} · ${fmtN(m.P.games.se.length)} games · ${ADDRESS}`;
+/** The seasons and games the site counts, before its address in the card footer. */
+const footerOf = (m: Model) => `${m.firstSeason}–${m.P.currentSeason} · ${fmtN(m.P.games.se.length)} games`;
 /** "+134 more broken", or nothing when the rows are all there is. */
 const moreLine = (total: number | undefined, shown: number, word: string) => (total != null && total > shown ? `+${fmtN(total - shown)} more ${word}` : null);
 // keyed by the card version too: a push that changes a card's rows the day they were built (a pinned front row) bumps it,
@@ -448,8 +447,7 @@ async function pastBreakerCard(id: string | null, se: number): Promise<Response>
     rows,
     more: own ? moreLine(own.n, rows.length, 'broken') : moreLine(list.length, rows.length, 'teams'),
     dense: true,
-    // the heading says the season; with it here too the line runs past the card's 720px column
-    footer: `definitions of up to two conditions · ${ADDRESS}`,
+    footer: 'definitions of up to two conditions',
   });
   const png = await res.arrayBuffer();
   if (!png.byteLength) throw new Error('empty render');
@@ -567,15 +565,16 @@ async function seriesCard(id: string, oppId: string): Promise<Response> {
   const s = ti >= 0 && oi >= 0 && S.hasSeries(ti, oi) ? S.seriesOf(ti, oi) : null;
   if (!s) throw new Error(`no series ${id} vs ${oppId}`);
   const t = m.teams[ti], o = m.teams[oi];
-  const last = s.games[s.games.length - 1];
-  const lead = seriesLead(t.name, o.name, s.rec, s.games.length, s.since, s.now, last);
+  const winner = s.now.r === 'W' ? t.name : o.name;
+  const recent = !s.now.len ? null
+    : s.now.r === 'T' ? 'last meeting was a tie'
+    : s.now.len === 1 ? `${winner} won the last game`
+    : `${winner} has won the last ${s.now.len}`;
   return buffered(renderSeriesCard({
     name: t.name, opp: o.name, logo: await logoUri(t.espn), oppLogo: await logoUri(o.espn),
     rec: s.rec,
-    sub: `All-time series since ${s.since} · ${s.games.length} games`,
-    words: lead.slice(lead.indexOf('. ') + 2),
+    summary: [`All-time series since ${s.since}`, `${fmtN(s.games.length)} games`, recent].filter(Boolean).join(' · '),
     last: s.games.slice(-10).map((g) => ({ winner: g.r === 'W' ? 0 : g.r === 'L' ? 1 : null, year: g.se })),
-    footer: ADDRESS,
   }));
 }
 /** render, buffered: workers-og streams lazily, and a mid-stream failure would otherwise ship a 200 with an empty body */

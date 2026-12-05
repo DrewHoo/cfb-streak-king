@@ -156,11 +156,13 @@ the scoreboard link each team's page.
 
 ### 6. The share card
 
-`renderSeriesCard` follows the page: each win count beside its team's mark instead of one
-`60-34-4`, the leader-first sentence, and the last ten meetings as the winner's mark over
-the year. "UTAH'S SIDE" goes away. The card uses the color marks it already draws at the
-head, since ten marks at 56px have room for color and the worker needs no tinting. Bump
-`CARD_VERSION`.
+Drew picked the bar over numbers between the teams and one row per team in the iPhone
+preview review. `renderSeriesCard` puts each win count under its team name. The bar
+shows each team's share of wins. Ties are counted below it.
+
+One line names the first year, total meetings, and who has won the last few. The last
+ten meetings are two rows of five, each with the winner's color mark over the year.
+Years and win counts use the same numerals. Bump `CARD_VERSION` when the drawing changes.
 
 ## What doesn't change
 
