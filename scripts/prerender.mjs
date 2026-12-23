@@ -415,7 +415,7 @@ const enderWords = (b) => {
 // runs and results, a scheduled week's at-risk streaks and games
 const weekUrls = []
 const weekNums = new Set(scheduledGames().map((g) => g.wk))
-for (const w of completedWeeks()) if (w.wk != null) weekNums.add(w.wk)
+for (const w of completedWeeks()) weekNums.add(w.wk)
 for (const n of [...weekNums].sort((a, b) => a - b)) {
   // the week's digest under the shipped knobs, as the page shows it
   const broken = digests.broken[n] ? brokenDigest(digests.broken[n]) : null

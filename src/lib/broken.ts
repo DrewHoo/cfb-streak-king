@@ -47,8 +47,8 @@ export const everText = (b: { len: number; everLen: number; everN: number }): st
 
 /** A week's broken runs as the build keeps them. */
 export interface BrokenWeekRows {
-  /** The schedule's number for the week; null when no scheduled game pins one down. */
-  wk: number | null;
+  /** The schedule's number for the week, including Week 0. */
+  wk: number;
   /** The week's first and last completed game. */
   lo: number;
   hi: number;
@@ -57,7 +57,7 @@ export interface BrokenWeekRows {
 
 /** A week's broken digest, as the page shows it. */
 export interface BrokenWeek {
-  wk: number | null;
+  wk: number;
   lo: number;
   hi: number;
   /** The runs worth placing, the furthest past chance first. */
@@ -137,7 +137,6 @@ export function brokenInput(r: BrokenRun, gs: readonly GameRow[]): BrokenInput {
  * Every completed week's rows, by the week's schedule number, from the
  * miner's broken runs: one row per run (the miner kept each team,
  * direction and ender's fewest-conditions definition), the ones a list could admit.
- * A week no scheduled game numbers is left out.
  */
 export function brokenWeeks(mined: { broken: Map<number, BrokenRun[]>; teams: number }): Map<number, BrokenWeekRows> {
   const weeks = completedWeeks();
@@ -153,7 +152,6 @@ export function brokenWeeks(mined: { broken: Map<number, BrokenRun[]>; teams: nu
   }
   const out = new Map<number, BrokenWeekRows>();
   for (const win of weeks) {
-    if (win.wk == null) continue;
     out.set(win.wk, { wk: win.wk, lo: win.lo, hi: win.hi, rows: byWeek.get(win.w)! });
   }
   return out;

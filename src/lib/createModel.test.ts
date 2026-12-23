@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest';
 import type { Payload, Team } from './types.ts';
 import { createModel } from './createModel.ts';
 import { FLAG, NO_HOUR, NO_LINE, RANK_UNKNOWN, UNKNOWN, PRESENT } from './schema.ts';
+import { weekIdx, weekOffset } from './weekNumber.ts';
 
 const epOf = (iso: string) => Math.floor(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
 
@@ -27,6 +28,17 @@ function payload(teams: Team[], games: G[], extra: Partial<Payload> = {}): Paylo
   };
 }
 const team = (id: string, major: [number, number][] | null = [[1900, PRESENT]]): Team => ({ id, name: id, major });
+
+test('a bowl keeps its week when it goes final and the schedule empties', () => {
+  const P = payload([team('a'), team('b')], [], { currentSeason: 2026 });
+  const bowl = epOf('2026-12-23');
+  P.upcoming = { ep: [bowl], hi: [0], ai: [1], fl: [FLAG.post], hr: [0], ar: [0], hh: [NO_HOUR], rv: [0], wk: [1], vs: [0] };
+  expect(createModel(P).upcomingOf(0)[0].wk).toBe(17);
+  P.upcoming = payload([], []).upcoming;
+  const offset = weekOffset(P);
+  expect(['2026-08-29', '2026-09-07', '2026-09-08', '2026-12-23', '2027-01-02']
+    .map((date) => weekIdx(epOf(date)) + offset)).toEqual([0, 1, 2, 17, 18]);
+});
 
 describe('before 1970', () => {
   const P = payload([team('a'), team('b')], [

@@ -108,8 +108,8 @@ describe('brokenWeeks', () => {
     if (!list.length) return;
     for (let i = 1; i < list.length; i++) expect(list[i].w).toBeGreaterThan(list[i - 1].w);
     expect(list.at(-1)!.hi).toBe(P.games.ep[P.games.ep.length - 1]);
-    for (const w of list.filter((x) => x.wk != null)) {
-      const d = weeks.get(w.wk!)!;
+    for (const w of list) {
+      const d = weeks.get(w.wk)!;
       expect(d.wk).toBe(w.wk);
       for (const b of d.rows) {
         expect(b.ender.ep).toBeGreaterThanOrEqual(w.lo);

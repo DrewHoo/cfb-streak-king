@@ -49,8 +49,7 @@ describe('a season’s weeks', () => {
     const weeks = seasonWeeks(P.currentSeason);
     expect(weeks.length).toBeGreaterThan(1);
     for (let i = 1; i < weeks.length; i++) expect(weeks[i].wk).toBeGreaterThan(weeks[i - 1].wk);
-    const done = completedWeeks().filter((w) => w.wk != null);
-    for (const w of done) expect(weeks.find((x) => x.wk === w.wk)?.games.some((g) => g.played)).toBe(true);
+    for (const w of completedWeeks()) expect(weeks.find((x) => x.wk === w.wk)?.games.some((g) => g.played)).toBe(true);
     const scheduled = weeks.filter((w) => w.games.some((g) => g.scheduled));
     expect(scheduled.length > 0).toBe(ahead != null);
     // every game once, in date order, with a score or a line

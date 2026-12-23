@@ -5,6 +5,7 @@
 
 import type { BoardRow, ChipRef, Dir, GameContext, GameRow, NextGame, NextHow, Payload, Stint, UpcomingRow } from './types.ts';
 import { FLAG, NO_LINE, RANK_UNKNOWN, UNKNOWN } from './schema.ts';
+import { weekIdx, weekOffset } from './weekNumber.ts';
 import { chipByKey, qualifies, qualifiesPregame } from './chips.ts';
 import { activeRun, runsOf, decided, matches, againstSpread } from './streaks.ts';
 import { underFullMoon } from './moon.ts';
@@ -184,6 +185,7 @@ export function createModel(P: Payload) {
 
   // --- scheduled games of the running season ---
   const upc = P.upcoming;
+  const offset = weekOffset(P);
   const upcomingByTeam = new Map<number, UpcomingRow[]>();
   for (let i = 0; i < (upc?.ep.length ?? 0); i++) {
     for (const home of [true, false]) {
@@ -196,7 +198,9 @@ export function createModel(P: Payload) {
       const arr = upcomingByTeam.get(ti) ?? [];
       arr.push({
         ...ctx,
-        wk: upc.wk[i],
+        // The feed numbers the postseason separately. A bowl keeps the same
+        // week on the schedule when its result replaces the scheduled game.
+        wk: ctx.post ? weekIdx(ctx.ep) + offset : upc.wk[i],
         sp: lineOf(upc.sp?.[i], home),
         hcCur: known(own),
         hcNew: known(own) && !own[3] && firstSeasonOf(own) === P.currentSeason,

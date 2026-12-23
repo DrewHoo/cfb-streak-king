@@ -13,6 +13,18 @@ const ctx = { waitUntil() {} } as unknown as ExecutionContext;
 const get = (path: string) => worker.fetch(new Request(`https://share.example${base}/${path}`), { ORIGIN: origin, NO_REPORT: '1' }, ctx);
 afterEach(() => vi.unstubAllGlobals());
 
+test('the first published Buffalo bowl link goes to the result, with its query intact', async () => {
+  const current = 'game/2026-12-15/buffalo-vs-north-texas/';
+  vi.stubGlobal('fetch', (request: Request) => new Response(null, {
+    status: new URL(request.url).pathname === `${base}/${current}` ? 200 : 404,
+  }));
+  const old = await get('game/2026-12-15/north-texas-vs-buffalo/?ref=link');
+  expect(old.status).toBe(301);
+  expect(old.headers.get('location')).toBe(`https://share.example${base}/${current}?ref=link`);
+  expect((await get(current)).status).toBe(200);
+  expect((await get('game/2025-12-15/north-texas-vs-buffalo/')).status).toBe(404);
+});
+
 test('the same game can unfurl before kickoff and after a shutout without reusing the pregame image', async () => {
   let card: GameCard = {
     away: { name: 'Auburn', espn: null }, home: { name: 'Alabama', espn: null },

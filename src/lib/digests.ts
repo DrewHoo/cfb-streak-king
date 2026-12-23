@@ -67,7 +67,7 @@ type RiskRow = [number, CrownRow, number, number];
 export interface DigestsFile {
   v: 2;
   builtAt: string;
-  broken: Record<number, { wk: number | null; lo: number; hi: number; rows: BrokenRow[] }>;
+  broken: Record<number, { wk: number; lo: number; hi: number; rows: BrokenRow[] }>;
   atRisk: { wk: number; lo: number; hi: number; rows: RiskRow[] } | null;
   onLine: Record<number, [number, CrownRow, number]>;
 }

@@ -156,7 +156,7 @@ const urlProps = (url: URL) => {
 };
 
 /** Bump on any change to what the card draws or how a URL reads; it keys the edge cache. */
-const CARD_VERSION = '2026-12-05c';
+const CARD_VERSION = '2026-12-23';
 
 const edge = (ttl: number) => ({ cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': ttl, '400-599': 30 } } }) as RequestInit;
 // a fresh cache key each UTC day: GitHub Pages ignores query strings, and a
@@ -681,6 +681,14 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     ORIGIN = env.ORIGIN ?? 'https://drewhoover.com';
     const url = new URL(request.url);
+
+    // Bing still has the Dec 8 schedule's URL. The feed switched the listed
+    // home team from Buffalo to North Texas on Dec 10.
+    if ((request.method === 'GET' || request.method === 'HEAD') &&
+        url.pathname.replace(/\/$/, '') === `${BASE}/game/2026-12-15/north-texas-vs-buffalo`) {
+      url.pathname = `${BASE}/game/2026-12-15/buffalo-vs-north-texas/`;
+      return Response.redirect(url.href, 301);
+    }
 
     // the dynamic card, cached at the edge under this deploy's version, so a
     // card an older worker drew for the same URL (one that didn't know a new

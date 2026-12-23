@@ -59,7 +59,7 @@ describe('prerender + hydrate', () => {
   });
 
   // a team's current runs, as the front page's file keeps them: any will do, front.test covers the rule. No conditions, so the
-  // team's next game puts each on the line, for teams that play in the page's week; a postseason run's next game is a bowl, so it isn't.
+  // team's next game puts each on the line, for teams that play in the page's week.
   // The week is the slate's, not the next eight days: a Saturday build has Friday's teams a week from their next game, and a
   // fixture that took them expected four rows where the page had two (2026-11-21, the refresh failed on it)
   const builtEp = Math.floor(Date.parse(P.builtAt) / 86400000);
@@ -74,8 +74,8 @@ describe('prerender + hydrate', () => {
       [b, [crown([], 'L', 25, { p: 0.4 })]],
       [c, [crown([], 'W', 12)]],
       [d, [crown([], 'W', 6)]],
-      // not on the line this week, however long
-      [e, [crown(['postseason'], 'W', 90, { p: 0.3 })]],
+      // Pick a condition the next game can't meet, even during bowl season.
+      [e, [crown([upcomingOf(e)[0]?.post ? 'regularseason' : 'postseason'], 'W', 90, { p: 0.3 })]],
     ].filter(([ti]) => ti != null));
   };
 
