@@ -16,6 +16,9 @@ description: One or two sentences for the search snippet and the feed. The first
 ---
 ```
 
+For a headline over 70 characters, add `htmlTitle:` with a shorter version for search results.
+The page heading, shared link and feed keep the full headline.
+
 Optional: `image: /cfb-streak-king/og/week/8.png` (an absolute path or URL for the social card;
 the default is the site's board image), `draft: true` (skipped by the build).
 

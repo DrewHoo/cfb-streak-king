@@ -26,7 +26,7 @@ function frontmatter(src) {
 }
 
 /**
- * Every post, newest first: { slug, title, date, description, image?, html,
+ * Every post, newest first: { slug, title, htmlTitle?, date, description, image?, html,
  * text }. `html` is the body rendered; `text` the body's words, for the feed
  * and a word count.
  */
@@ -46,6 +46,7 @@ export function readPosts(dir) {
     posts.push({
       slug,
       title: fm.data.title,
+      htmlTitle: fm.data.htmlTitle,
       date: fm.data.date,
       description: fm.data.description,
       image: fm.data.image || null,

@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url'
 import config from '../site.config.js'
 import pkg from '../package.json' with { type: 'json' }
 import { readPosts, longDate, rfc822 } from './lib/posts.mjs'
+import { writeSitemap, fingerprint } from './lib/sitemap.mjs'
 import { readNextLinks, readNextMany, bakeReadNext, READ_NEXT_ORIGIN } from './lib/readNext.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -80,6 +81,26 @@ console.log(`read next: ${READ_NEXT.length} baked from ${READ_NEXT_ORIGIN}/cfb/l
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const FEED = `${SITE}blog/feed.xml`
 const SEASON = P.currentSeason
+const fingerprints = new Map()
+const titles = new Map()
+
+// Keep the full title for shared links. In search results the teams, scope and
+// season distinguish one page from its neighbors better than a repeated suffix.
+function boardTitle(l) {
+  const title = l.title.replace(/^Current longest /, 'Longest active ')
+  const since = l.scope === 'all' && l.since !== 1936 ? ` since ${l.since}` : ''
+  const short = title.replace(/ in college football( history)?$/, '')
+  return [title + since, `${short} in FBS${since}`, short + since].find(t => t.length <= 70)
+}
+
+function matchupTitle(name, opp, rivalry) {
+  if (!rivalry) return seriesH1(name, opp)
+  const teams = `${name} vs ${opp}`
+  // Texas Tech and TCU's rivalry has two names joined by a dash.
+  const game = rivalry.split(' – ')[0]
+  return [`${teams} (${game}) all-time record`, `${teams}: ${game} record`, `${teams}: ${game}`]
+    .find(t => t.length <= 70) ?? seriesH1(name, opp)
+}
 /** "Oct 18, 2026" from an epoch day. */
 const dateOf = (ep) => longIso(isoDate(ep))
 
@@ -119,12 +140,22 @@ function sameCard(url, image, appHtml) {
  * static page instead (a post): that markup in the root, the site's styles,
  * and no app script, so nothing hydrates over it.
  */
-function page({ initial, body, url, title, description, image, imageAlt, jsonLd, embed, digests, season, breakers, front, shell = false, ogType = 'website', readNext = READ_NEXT, subject = null }) {
+function page({ initial, body, url, title, htmlTitle, description, image, imageAlt, jsonLd, embed, digests, season, breakers, front, shell = false, ogType = 'website', readNext = READ_NEXT, subject = null }) {
   // What to read next renders from the baked list, and main.jsx hydrates from the same list in the page
   setBaked(body == null ? readNext : [])
   // the shell (dist/404.html) carries no markup: the app boots from an empty root on whatever address reached it
   const appHtml = body ?? (shell ? '' : renderToString(React.createElement(App, { initial })))
   if (body == null && !shell) sameCard(url, image, appHtml)
+  const suffix = ` · ${config.title}`
+  htmlTitle ??= title.length > 70 && title.endsWith(suffix) ? title.slice(0, -suffix.length) : title
+  if (!shell) {
+    if (!htmlTitle) throw new Error(`Missing HTML title for ${url}`)
+    // A new matchup with two long team names shouldn't hold up the scores.
+    if (htmlTitle.length > 70) console.warn(`::warning::Check the HTML title of ${url}: ${htmlTitle}`)
+    if (titles.has(htmlTitle)) console.warn(`::warning::${url} shares its title with ${titles.get(htmlTitle)}: ${htmlTitle}`)
+    titles.set(htmlTitle, url)
+    fingerprints.set(url, fingerprint(htmlTitle, description, appHtml))
+  }
   const head = `
     <meta name="description" content="${esc(description)}" />
     <link rel="canonical" href="${url}" />
@@ -155,7 +186,7 @@ function page({ initial, body, url, title, description, image, imageAlt, jsonLd,
   let html = template
   // a team page names its team for the back-bar embed before the app runs (App.jsx keeps it after), so the bar's first draw is the team's
   if (subject) html = html.replace(/<html([^>]*)>/, `<html$1 data-dh-subject="${esc(subject)}">`)
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(htmlTitle)}</title>`)
   html = html.replace('</head>', head)
   // a static page keeps the styles and drops the app: main.jsx would otherwise hydrate the board over it
   if (body != null) {
@@ -548,6 +579,7 @@ const gameUrls = []
         season: slice.file,
         url,
         title,
+        htmlTitle: title.split(' · ')[0].length > 70 ? `${matchup}, ${when}` : undefined,
         description,
         image: `${SITE}${gameCard(ks, rev)}`,
         imageAlt: `${imageAlt}${card.claim ? ` ${card.claim}.` : ''}`,
@@ -698,6 +730,7 @@ for (const ti of [...fbsNow].sort((a, b) => teams[a].name.localeCompare(teams[b]
     breakers: encodeBreakers(breakersSlice(breakers, ti)),
     readNext: bakeReadNext(readNextTeams.get(ti), readNextNational),
     subject: `team:${punSlug(t.id)}`,
+    htmlTitle: `${t.name} football: winning and losing streaks since ${since}`,
     url,
     title,
     description,
@@ -740,6 +773,7 @@ const llmsAs = [] // each team's two pages and their lead sentences, for llms.tx
       for (const r of rows) { if (top.length < 10 && !top.some((x) => x.vs === r.vs)) top.push(r) }
       const { html } = page({
         initial: { as: ti, asDir: dir },
+        htmlTitle: h1,
         url, title, description,
         // the head escapes the image's & (it wrote &amp;amp; here until 2026-11-30, so the losing page's card was the winning one's)
         image: `${SITE}${boardCard(`/${asPath(t.id, dir)}`, new URLSearchParams(), false)}`,
@@ -784,6 +818,7 @@ const llmsSeries = [] // each series once, from the side that leads it, for llms
       const description = seriesDescription(lead, t.name, o.name, rivalry)
       const { html } = page({
         initial: { series: { ti, oi } },
+        htmlTitle: matchupTitle(t.name, o.name, kicker),
         url, title, description,
         image: `${SITE}${seriesCard(t.id, o.id)}`,
         imageAlt: `${h1}: ${t.name} and ${o.name}'s record, and their last ten games, on a dark board.`,
@@ -822,6 +857,7 @@ const llmsBoards = [] // each page's h1, address and lead sentence, for llms.txt
     const description = `${lead ? `${lead} ` : ''}${l.description}`
     const { html } = page({
       initial: { landing: l.slug },
+      htmlTitle: boardTitle(l),
       url, title, description,
       image: `${SITE}${boardCard(`/${l.slug}/`, new URLSearchParams(), false)}`,
       imageAlt: `${l.h1}, on a dark leaderboard.`,
@@ -869,6 +905,7 @@ const llmsBoards = [] // each page's h1, address and lead sentence, for llms.txt
           : `Every Week ${w.wk} game of the ${se} college football season with a current FBS team, and the streaks each one ended.`
         const { html } = page({
           initial: { games: true, bwk: root ? null : w.wk, season: se, seasonRows: slice.rows },
+          htmlTitle: root ? `${se} college football season: scores and streaks broken` : `Week ${w.wk}, ${se} college football: scores and streaks broken`,
           season: slice.file,
           url, title, description,
           image: `${SITE}og.png`,
@@ -910,7 +947,7 @@ const posts = readPosts(path.join(ROOT, 'content', 'posts'))
     const body = `<main class="post">${bar}<article><h1 class="post-h1">${esc(p.title)}</h1><p class="post-meta">${longDate(p.date)} · Drew Hoover</p><div class="post-body">${p.html}</div></article>${nav}${foot}</main>`
     const image = p.image ? (p.image.startsWith('http') ? p.image : `${ORIGIN}${p.image}`) : `${SITE}og.png`
     const { html } = page({
-      body, url, title: `${p.title} · ${config.title}`, description: p.description, image, imageAlt: config.ogImageAlt, ogType: 'article',
+      body, url, title: `${p.title} · ${config.title}`, htmlTitle: p.htmlTitle, description: p.description, image, imageAlt: config.ogImageAlt, ogType: 'article',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -1034,16 +1071,7 @@ ${items}
   console.log(`data page: ${files.length} file families under dist/data/`)
 }
 
-// Sitemap: every prerendered page, with lastmod.
-const lastmod = new Date().toISOString().slice(0, 10)
-fs.writeFileSync(
-  path.join(ROOT, 'dist/sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map((u) => `  <url>\n    <loc>${u}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`).join('\n')}
-</urlset>
-`,
-)
+await writeSitemap(SITE, path.join(ROOT, 'dist'), new Map(urls.map(url => [url, fingerprints.get(url)])))
 // llms.txt (llmstxt.org): the site in plain markdown for a language model
 // that reads it, the way a person reads the board: what it is, then one
 // line per definition page with its leader, then the rest. Said the way the

@@ -1,5 +1,6 @@
 ---
 title: "Streaks at stake in Week 7: Indiana's 22 straight, Notre Dame's 16 by double digits, and Kansas's 24-game rivalry skid"
+htmlTitle: "Week 7, 2026: Indiana, Notre Dame and Kansas streaks at stake"
 date: 2026-10-16
 description: Indiana carries the longest active win streak in FBS into Ohio State as a 3-point home underdog. Notre Dame has won 16 straight by 10 or more, and BYU has covered 7 straight at home against ranked teams. Kansas hasn't won a rivalry game since 2008. Every streak Week 7 can end, with the odds from the line.
 image: https://drewhoover.com/cfb-streak-king/share/og.png?risk=7

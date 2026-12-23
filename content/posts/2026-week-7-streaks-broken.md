@@ -1,5 +1,6 @@
 ---
 title: "Streaks broken in Week 7: a first in Austin, a record in Athens, and a win streak that went to Utah"
+htmlTitle: "Week 7, 2026: college football streaks broken in Austin and Athens"
 date: 2026-10-18
 description: Jon Sumrall's Florida did what no unranked team with a first-year coach had done in Austin. Auburn ended Georgia's 50-game reign of terror against animal mascots. By Saturday night, the longest win streak in the country was both lost and claimed in Utah.
 image: https://drewhoover.com/cfb-streak-king/share/og.png?broken=7
